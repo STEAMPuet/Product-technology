@@ -775,6 +775,12 @@ footer{text-align:center; color:var(--ink-soft); font-family:var(--f-mono); font
 
 /* миски протертих супів */
 .bowls svg{width:100%; max-width:140px; height:auto; display:block; margin:0 auto 8px;}
+/* значки заголовків розділів: цілком у панелі, хвостики видно в обох темах */
+.sec-deco{ right:-8px; }
+@media(max-width:760px){ .sec-deco{ right:-40px; } }
+.sec-deco{ --sc:color-mix(in srgb, var(--acc) 55%, #000); }
+[data-theme="dark"] .sec-deco{ --sc:color-mix(in srgb, var(--acc) 55%, #fff); }
+
 </style>
 </head><body>
 

@@ -769,6 +769,12 @@ footer{text-align:center; color:var(--ink-soft); font-family:var(--f-mono); font
 .seg-k > div{padding:10px 12px; color:#fff; min-width:120px;}
 .seg-k b{display:block; font-family:var(--f-display); font-size:17px; line-height:1.2;}
 .seg-k span{display:block; font-size:12px; font-weight:600; line-height:1.35;}
+/* значки заголовків розділів: цілком у панелі, хвостики видно в обох темах */
+.sec-deco{ right:-8px; }
+@media(max-width:760px){ .sec-deco{ right:-40px; } }
+.sec-deco{ --sc:color-mix(in srgb, var(--acc) 55%, #000); }
+[data-theme="dark"] .sec-deco{ --sc:color-mix(in srgb, var(--acc) 55%, #fff); }
+
 </style>
 </head><body>
 
@@ -1010,6 +1016,10 @@ footer{text-align:center; color:var(--ink-soft); font-family:var(--f-mono); font
       <g style="fill:none;stroke:var(--sa);stroke-width:4.5;stroke-linecap:round"><path d="M38 60C34 72 28 80 24 94M44 60C42 74 40 84 40 96M50 60V96M56 60C58 74 60 84 60 96M62 60C66 72 72 80 76 94"/></g>
       <circle cx="43" cy="54" r="3" style="fill:var(--sb)"/><circle cx="57" cy="54" r="3" style="fill:var(--sb)"/>
     </symbol>
+
+  <symbol id="d-fillet" viewBox="0 0 100 100"><circle cx="78" cy="22" r="13" style="fill:var(--sc)"/><circle cx="78" cy="22" r="9" style="fill:none;stroke:var(--sb);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/><path d="M78 13L78 31M69 22L87 22M72 16L84 28M84 16L72 28" style="fill:none;stroke:var(--sb);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"/><path d="M5 60C6 40 26 32 46 34C66 36 84 46 97 62C84 68 66 76 44 78C24 80 4 76 5 60Z" style="fill:var(--sa)"/><path d="M22 42C17 52 18 66 24 77M38 36C33 48 34 64 40 78M54 38C49 50 50 64 56 76M70 44C66 53 66 63 70 71M84 53C81 58 81 63 83 67" style="fill:none;stroke:var(--sb);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0.8"/></symbol>
+  <symbol id="d-fishbone" viewBox="0 0 100 100"><path d="M7 50C13 33 31 31 35 50C31 69 13 67 7 50Z" style="fill:var(--sa)"/><circle cx="19" cy="46" r="3.2" style="fill:var(--sb)"/><path d="M27 40C30 46 30 54 27 60" style="fill:none;stroke:var(--sb);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M35 50L82 50" style="fill:none;stroke:var(--sa);stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/><path d="M45 50C43 41 46 34 50 30M57 50C55 41 58 34 62 30M69 50C67 42 70 36 73 33M45 50C43 59 46 66 50 70M57 50C55 59 58 66 62 70M69 50C67 58 70 64 73 67" style="fill:none;stroke:var(--sa);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round"/><path d="M80 50L96 35L92 50L96 65Z" style="fill:var(--sa)"/></symbol>
+  <symbol id="d-fishplate" viewBox="0 0 100 100"><ellipse cx="50" cy="68" rx="47" ry="21" style="fill:var(--sc)"/><ellipse cx="50" cy="68" rx="37" ry="14" style="fill:none;stroke:var(--sb);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0.6"/><path d="M16 64C28 47 60 47 72 64C60 81 28 81 16 64Z" style="fill:var(--sa)"/><path d="M71 64L88 51L84 64L88 77Z" style="fill:var(--sa)"/><circle cx="27" cy="61" r="3" style="fill:var(--sb)"/><path d="M36 54C39 60 39 68 36 74" style="fill:none;stroke:var(--sb);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/><path d="M46 60L58 60M46 68L58 68" style="fill:none;stroke:var(--sb);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0.6"/><path d="M38 40C32 34 44 28 38 20" style="fill:none;stroke:var(--sc);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/><path d="M52 40C46 34 58 28 52 20" style="fill:none;stroke:var(--sc);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/><path d="M66 40C60 34 72 28 66 20" style="fill:none;stroke:var(--sc);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/></symbol>
 </defs></svg>
 
 <!-- паралакс-фон -->
@@ -1221,7 +1231,7 @@ footer{text-align:center; color:var(--ink-soft); font-family:var(--f-mono); font
   <!-- ================= S2 · ОБРОБЛЯННЯ ================= -->
   <section class="panel" id="s2">
     <header class="sec-head">
-      <div class="sec-deco" data-rot="-1"><svg viewBox="0 0 100 100"><use href="#f-fish"/></svg></div>
+      <div class="sec-deco" data-rot="-1"><svg viewBox="0 0 100 100"><use href="#d-fillet"/></svg></div>
       <div class="sec-idx">02</div>
       <div>
         <span class="sec-kicker">Розділ 2 / 6</span>
@@ -1298,7 +1308,7 @@ footer{text-align:center; color:var(--ink-soft); font-family:var(--f-mono); font
   <!-- ================= S3 · НАПІВФАБРИКАТИ ================= -->
   <section class="panel" id="s3">
     <header class="sec-head">
-      <div class="sec-deco" data-rot="1"><svg viewBox="0 0 100 100"><use href="#f-fish"/></svg></div>
+      <div class="sec-deco" data-rot="1"><svg viewBox="0 0 100 100"><use href="#d-fishbone"/></svg></div>
       <div class="sec-idx">03</div>
       <div>
         <span class="sec-kicker">Розділ 3 / 6</span>
@@ -1502,7 +1512,7 @@ footer{text-align:center; color:var(--ink-soft); font-family:var(--f-mono); font
   <!-- ================= S5 · СТРАВИ З РИБИ ================= -->
   <section class="panel" id="s5">
     <header class="sec-head">
-      <div class="sec-deco" data-rot="1"><svg viewBox="0 0 100 100"><use href="#f-fish"/></svg></div>
+      <div class="sec-deco" data-rot="1"><svg viewBox="0 0 100 100"><use href="#d-fishplate"/></svg></div>
       <div class="sec-idx">05</div>
       <div>
         <span class="sec-kicker">Розділ 5 / 6</span>

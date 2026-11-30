@@ -796,6 +796,12 @@ footer{text-align:center; color:var(--ink-soft); font-family:var(--f-mono); font
 @media(max-width:600px){ .vessel{grid-template-columns:minmax(0,1fr);} .vessel > svg{max-width:200px; margin:0 auto;} }
 .vessel > svg{width:100%; height:auto; display:block; overflow:visible;}
 .vessel text{font-family:var(--f-display); font-weight:700; font-size:14px; fill:var(--ink);}
+/* значки заголовків розділів: цілком у панелі, хвостики видно в обох темах */
+.sec-deco{ right:-8px; }
+@media(max-width:760px){ .sec-deco{ right:-40px; } }
+.sec-deco{ --sc:color-mix(in srgb, var(--acc) 55%, #000); }
+[data-theme="dark"] .sec-deco{ --sc:color-mix(in srgb, var(--acc) 55%, #fff); }
+
 </style>
 </head><body>
 

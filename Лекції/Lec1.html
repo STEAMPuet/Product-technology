@@ -521,6 +521,12 @@ footer{text-align:center; color:var(--ink-soft); font-family:var(--f-mono); font
 @media (max-width:760px){ .cg-swipe{display:block;} }
 
 @media print{ .px-bg, nav.tabs, .hud-bar, .sec-toc, body::after{display:none !important;} section.panel{display:block !important;} .rv{opacity:1 !important; transform:none !important;} }
+/* значки заголовків розділів: цілком у панелі, хвостики видно в обох темах */
+.sec-deco{ right:-8px; }
+@media(max-width:760px){ .sec-deco{ right:-40px; } }
+.sec-deco{ --sc:color-mix(in srgb, var(--acc) 55%, #000); }
+[data-theme="dark"] .sec-deco{ --sc:color-mix(in srgb, var(--acc) 55%, #fff); }
+
 </style>
 </head><body>
 
@@ -558,6 +564,9 @@ footer{text-align:center; color:var(--ink-soft); font-family:var(--f-mono); font
   <symbol id="f-chili" viewBox="0 0 100 100"><path d="M22 28C30 68 58 90 92 86C70 80 46 60 36 24Z" style="fill:var(--sa)"/><path d="M27 28C23 18 29 9 39 7M24 27C30 22 36 22 40 26" style="fill:none;stroke:var(--sb);stroke-width:5;stroke-linecap:round"/></symbol>
   <symbol id="f-mushroom" viewBox="0 0 100 100"><path d="M8 52C8 18 92 18 92 52Z" style="fill:var(--sa)"/><path d="M38 52L35 88C35 93 65 93 65 88L62 52Z" style="fill:var(--sa)"/><path d="M20 52L30 40M35 52L40 38M50 52L50 37M65 52L60 38M80 52L70 40" style="fill:none;stroke:var(--sb);stroke-width:2.4;stroke-linecap:round"/></symbol>
   <symbol id="f-carrot" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" style="fill:var(--sa)"/><circle cx="50" cy="50" r="28" style="fill:none;stroke:var(--sb);stroke-width:2.5;stroke-dasharray:4 6"/><circle cx="50" cy="50" r="11" style="fill:none;stroke:var(--sb);stroke-width:3"/></symbol>
+
+  <symbol id="d-anise" viewBox="0 0 100 100"><g style="fill:var(--sa)"><path d="M50 50C43 40 43 22 50 5C57 22 57 40 50 50Z" transform="rotate(0 50 50)"/><path d="M50 50C43 40 43 22 50 5C57 22 57 40 50 50Z" transform="rotate(45 50 50)"/><path d="M50 50C43 40 43 22 50 5C57 22 57 40 50 50Z" transform="rotate(90 50 50)"/><path d="M50 50C43 40 43 22 50 5C57 22 57 40 50 50Z" transform="rotate(135 50 50)"/><path d="M50 50C43 40 43 22 50 5C57 22 57 40 50 50Z" transform="rotate(180 50 50)"/><path d="M50 50C43 40 43 22 50 5C57 22 57 40 50 50Z" transform="rotate(225 50 50)"/><path d="M50 50C43 40 43 22 50 5C57 22 57 40 50 50Z" transform="rotate(270 50 50)"/><path d="M50 50C43 40 43 22 50 5C57 22 57 40 50 50Z" transform="rotate(315 50 50)"/></g><g style="fill:var(--sb)"><ellipse cx="50" cy="27" rx="3" ry="6" transform="rotate(0 50 50)"/><ellipse cx="50" cy="27" rx="3" ry="6" transform="rotate(45 50 50)"/><ellipse cx="50" cy="27" rx="3" ry="6" transform="rotate(90 50 50)"/><ellipse cx="50" cy="27" rx="3" ry="6" transform="rotate(135 50 50)"/><ellipse cx="50" cy="27" rx="3" ry="6" transform="rotate(180 50 50)"/><ellipse cx="50" cy="27" rx="3" ry="6" transform="rotate(225 50 50)"/><ellipse cx="50" cy="27" rx="3" ry="6" transform="rotate(270 50 50)"/><ellipse cx="50" cy="27" rx="3" ry="6" transform="rotate(315 50 50)"/></g><circle cx="50" cy="50" r="7" style="fill:var(--sc)"/></symbol>
+  <symbol id="d-tomato" viewBox="0 0 100 100"><path d="M50 30C30 24 9 36 9 60C9 82 28 94 50 94C72 94 91 82 91 60C91 36 70 24 50 30Z" style="fill:var(--sa)"/><path d="M38 34C40 44 42 52 44 58M62 34C60 44 58 52 56 58" style="fill:none;stroke:var(--sb);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0.6"/><path d="M50 32L36 22L44 34L26 34L42 40L36 50L50 40L64 50L58 40L74 34L56 34L64 22Z" style="fill:var(--sc)"/><path d="M50 34C50 24 52 16 58 10" style="fill:none;stroke:var(--sc);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round"/><path d="M22 58C22 50 25 45 30 42" style="fill:none;stroke:var(--sb);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;opacity:0.7"/></symbol>
 </defs></svg>
 
 <!-- паралакс-фон -->
@@ -688,7 +697,7 @@ footer{text-align:center; color:var(--ink-soft); font-family:var(--f-mono); font
   <!-- ================= S1 ================= -->
   <section class="panel" id="s1">
     <header class="sec-head">
-      <div class="sec-deco" data-rot="1"><svg viewBox="0 0 100 100"><use href="#f-tomato"/></svg></div>
+      <div class="sec-deco" data-rot="1"><svg viewBox="0 0 100 100"><use href="#d-tomato"/></svg></div>
       <div class="sec-idx">01</div>
       <div>
         <span class="sec-kicker">Розділ 1 / 4</span>
@@ -911,7 +920,7 @@ footer{text-align:center; color:var(--ink-soft); font-family:var(--f-mono); font
   <!-- ================= S3 ================= -->
   <section class="panel" id="s3">
     <header class="sec-head">
-      <div class="sec-deco" data-rot="1"><svg viewBox="0 0 100 100"><use href="#f-anise"/></svg></div>
+      <div class="sec-deco" data-rot="1"><svg viewBox="0 0 100 100"><use href="#d-anise"/></svg></div>
       <div class="sec-idx">03</div>
       <div>
         <span class="sec-kicker">Розділ 3 / 4</span>

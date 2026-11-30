@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="tomato">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тема 16 · Управління якістю продукції</title>
+
+<!-- Шрифти з кирилицею: Unbounded (заголовки), Manrope (текст), Caveat (рукописні нотатки) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   КОЛЬОРОВІ ТЕМИ
+   Кожен розділ має свій «кулінарний» колір. Тема перемикається
+   атрибутом data-theme на <html> — кольори плавно перетікають
+   (завдяки @property браузер вміє анімувати CSS-змінні).
+   ========================================================= */
+@property --bg     { syntax: '<color>'; inherits: true; initial-value: #E14B31; }
+@property --fg     { syntax: '<color>'; inherits: true; initial-value: #FFF4E6; }
+@property --muted  { syntax: '<color>'; inherits: true; initial-value: #FFD7C7; }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #FFF4E6; }
+@property --soft   { syntax: '<color>'; inherits: true; initial-value: #F9D9CC; }
+@property --px-a   { syntax: '<color>'; inherits: true; initial-value: #CF3F26; }
+@property --px-b   { syntax: '<color>'; inherits: true; initial-value: #F07A61; }
+
+:root {
+  /* фіксовані кольори розділів */
+  --c-tomato:  #E14B31;
+  --c-herb:    #2F7A4A;
+  --c-saffron: #F2AE2E;
+  --c-plum:    #6B3576;
+  --ink:       #2A1A12;
+  --card:      #FFFCF6;
+
+  --font-display: 'Unbounded', 'Arial Black', sans-serif;
+  --font-body:    'Manrope', 'Segoe UI', sans-serif;
+  --font-hand:    'Caveat', cursive;
+
+  transition: --bg .9s ease, --fg .6s ease, --muted .6s ease, --accent .6s ease,
+              --soft .6s ease, --px-a .9s ease, --px-b .9s ease;
+}
+/* Суцільні (яскраві) теми — титул і розділювачі */
+[data-theme="tomato"]  { --bg:#E14B31; --fg:#FFF4E6; --muted:#FFD7C7; --accent:#FFF4E6; --soft:rgba(255,244,230,.18); --px-a:#CF3F26; --px-b:#F07A61; }
+[data-theme="herb"]    { --bg:#2F5D3E; --fg:#F4F1E3; --muted:#BFD5B9; --accent:#F4F1E3; --soft:rgba(244,241,227,.14); --px-a:#285236; --px-b:#4F8160; }
+[data-theme="saffron"] { --bg:#F2AE2E; --fg:#2A1A0C; --muted:#6B4410; --accent:#2A1A0C; --soft:rgba(42,26,12,.10);  --px-a:#E39E1E; --px-b:#FFD27A; }
+[data-theme="plum"]    { --bg:#3E2445; --fg:#F8ECF6; --muted:#D2B6D6; --accent:#F8ECF6; --soft:rgba(248,236,246,.12); --px-a:#341D3A; --px-b:#6E4878; }
+/* Світлі теми — слайди зі змістом */
+[data-theme="cream"]         { --bg:#F7EEDF; --fg:#2A1A12; --muted:#7A5D4C; --accent:#E14B31; --soft:#F9D9CC; --px-a:#F0E2CF; --px-b:#E6CFB5; }
+[data-theme="tomato-cream"]  { --bg:#F7EEDF; --fg:#2A1A12; --muted:#7A5D4C; --accent:#E14B31; --soft:#F9D9CC; --px-a:#F1DFCB; --px-b:#EBC9B4; }
+[data-theme="herb-cream"]    { --bg:#F2EFDF; --fg:#1E2A20; --muted:#5E6D5F; --accent:#2F7A4A; --soft:#D9E8D3; --px-a:#E5E5CF; --px-b:#CFD9BE; }
+[data-theme="saffron-cream"] { --bg:#FAF0DC; --fg:#2A1A0C; --muted:#7A6040; --accent:#C97F00; --soft:#FBE2B0; --px-a:#F4E5C5; --px-b:#EED6A6; }
+[data-theme="plum-cream"]    { --bg:#F5EDEF; --fg:#251A27; --muted:#6F5E72; --accent:#7B3F86; --soft:#EBD9EE; --px-a:#EDE0E4; --px-b:#DCC6D3; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+
+/* ===== Полотно 1280×720, масштабується під екран ===== */
+.slides-wrapper { position: fixed; width: 1280px; height: 720px; overflow: hidden; background: var(--bg); }
+.slides-wrapper::after { /* паперова фактура */
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 50; opacity: .09; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.slide {
+  position: absolute; inset: 0;
+  padding: 92px 72px 84px;
+  display: flex; flex-direction: column; justify-content: center;
+  visibility: hidden; opacity: 0;
+}
+.slide.active { visibility: visible; opacity: 1; }
+
+.slide-head { position: absolute; top: 38px; left: 72px; right: 72px; display: flex; justify-content: space-between; align-items: center; }
+.tag { font-size: 11.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+.tag::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.slide-no { font-family: var(--font-display); font-size: 12px; color: var(--muted); }
+
+/* ===== Типографіка ===== */
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: 64px; line-height: 1.02; font-weight: 800; text-transform: uppercase; }
+h2 { font-size: 38px; line-height: 1.12; margin-bottom: 24px; }
+h2 .acc, h1 .acc { color: var(--accent); }
+h3 { font-size: 19px; line-height: 1.2; }
+p { margin: 0; }
+.lead { font-size: 16px; line-height: 1.6; color: var(--muted); max-width: 720px; }
+.small { font-size: 13.5px; line-height: 1.55; }
+.muted { color: var(--muted); }
+.hand { font-family: var(--font-hand); font-weight: 700; color: var(--accent); font-size: 28px; line-height: 1; }
+.mark { background: linear-gradient(transparent 58%, var(--soft) 58%); padding: 0 2px; }
+
+/* ===== Елементи ===== */
+.card { background: var(--card); border-radius: 22px; padding: 24px; box-shadow: 0 12px 34px rgba(60, 30, 10, .08), 0 1px 0 rgba(60,30,10,.04); position: relative; color: var(--fg); }
+.stk { width: 62px; height: 62px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; rotate: -6deg; flex-shrink: 0; box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+.stk svg { width: 32px; height: 32px; fill: none; stroke: #FFF8EE; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.stk.sm { width: 46px; height: 46px; } .stk.sm svg { width: 24px; height: 24px; }
+.stk.lg { width: 84px; height: 84px; } .stk.lg svg { width: 44px; height: 44px; }
+.chip { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--soft); color: var(--fg); margin: 0 5px 6px 0; }
+.ic { width: 28px; height: 28px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.label { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.big-num { font-family: var(--font-display); font-weight: 800; line-height: .85; }
+
+/* рукописна стрілка */
+.arrow-hand { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ===== Титул ===== */
+.cover { display: grid; grid-template-columns: 620px 1fr; align-items: center; height: 100%; }
+.cover .kicker { display: inline-block; font-weight: 800; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; border: 2px solid var(--fg); border-radius: 999px; padding: 8px 16px; margin-bottom: 28px; }
+.cover .hand { color: var(--fg); font-size: 40px; margin-top: 20px; }
+.cover .hint { margin-top: 40px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.plate-wrap { position: relative; width: 560px; height: 560px; margin-left: 10px; }
+.plate { position: absolute; inset: 40px; border-radius: 50%; background: #FFF6EA; box-shadow: 0 30px 60px rgba(90, 20, 5, .35), inset 0 0 0 18px #FBEBD8, inset 0 0 0 20px #F3DAC0; }
+.food { position: absolute; }
+.food svg { width: 100%; height: 100%; display: block; }
+
+/* ===== План ===== */
+.plan-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.plan-tile { border-radius: 24px; padding: 26px 24px; height: 380px; display: flex; flex-direction: column; color: #FFF6EA; position: relative; overflow: hidden; }
+.plan-tile .big-num { font-size: 92px; opacity: .95; }
+.plan-tile h3 { font-size: 20px; margin-top: auto; line-height: 1.25; }
+.plan-tile .ghost { position: absolute; right: -40px; top: 80px; width: 200px; height: 200px; opacity: .22; }
+.plan-tile .ghost svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: .8; }
+
+/* ===== Розділювачі ===== */
+.divider { display: grid; grid-template-columns: 1fr 470px; align-items: center; height: 100%; }
+.divider .big-num { font-size: 230px; color: var(--fg); letter-spacing: -0.04em; }
+.divider h1 { font-size: 52px; margin-top: 16px; }
+.divider .hand { color: var(--fg); opacity: .9; font-size: 36px; margin-top: 14px; }
+.divider .inside { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 8px; }
+.divider .inside span { border: 1.5px solid var(--fg); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 700; opacity: .9; }
+.hero { width: 470px; height: 470px; position: relative; }
+.hero svg { width: 100%; height: 100%; overflow: visible; }
+
+/* ===== Рівняння (слайд «поняття») ===== */
+.equation { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
+.eq-main { background: var(--accent); color: #FFF6EA; border-radius: 20px; padding: 20px 24px; font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 1.2; rotate: -1.5deg; }
+.eq-op { font-family: var(--font-display); font-weight: 800; font-size: 34px; color: var(--accent); }
+.eq-item { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 15px; line-height: 1.25; }
+
+/* ===== Пончики (діаграми-кільця) ===== */
+.donut-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.donut-card { display: grid; grid-template-columns: 210px 1fr; gap: 20px; align-items: center; }
+.donut svg { width: 210px; height: 210px; overflow: visible; }
+.legend6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 22px; }
+.legend6 div { font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--muted); }
+.legend6 b { display: block; font-family: var(--font-display); font-size: 18px; color: var(--accent); margin-bottom: 4px; }
+
+/* ===== Змійка 6 стадій ===== */
+.snake { position: relative; height: 400px; }
+.snake svg.path { position: absolute; inset: 0; overflow: visible; }
+.snode { position: absolute; width: 190px; margin-left: -95px; text-align: center; }
+.snode .stk { margin: 0 auto; }
+.snode .n { font-family: var(--font-display); font-weight: 800; font-size: 13px; color: var(--accent); margin: 10px 0 4px; }
+.snode .t { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+.snode.up .txt { position: absolute; bottom: 74px; left: 0; right: 0; }
+
+/* ===== Шеврони 3 стадій ===== */
+.chevrons { display: grid; grid-template-columns: repeat(3, 1fr); }
+.chev { height: 150px; display: flex; align-items: center; gap: 18px; padding: 0 30px 0 64px; color: #FFF6EA; margin-right: -26px;
+        clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 50%, calc(100% - 44px) 100%, 0 100%, 44px 50%); }
+.chev:first-child { padding-left: 34px; clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 50%, calc(100% - 44px) 100%, 0 100%); border-radius: 22px 0 0 22px; }
+.chev .big-num { font-size: 56px; }
+.chev h3 { font-size: 22px; }
+.chev-desc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 26px; }
+.chev-desc .card { display: flex; gap: 16px; align-items: flex-start; }
+
+/* ===== 5 видів обробки ===== */
+.proc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.proc { padding: 22px 18px; min-height: 360px; display: flex; flex-direction: column; }
+.proc h3 { font-size: 16.5px; margin: 18px 0 14px; }
+.proc .chip { font-size: 12px; padding: 5px 10px; }
+.proc .foot { margin-top: auto; font-size: 12px; line-height: 1.45; color: var(--muted); padding-top: 12px; }
+
+/* ===== Цехи ===== */
+.shops { display: grid; grid-template-columns: 1fr 170px 1fr; align-items: center; }
+.shops .card { padding: 30px; min-height: 340px; }
+.shops h3 { font-size: 26px; margin: 18px 0 12px; }
+.conveyor { position: relative; height: 120px; }
+.conveyor .belt { position: absolute; left: 10px; right: 10px; top: 58px; border-top: 3px dashed var(--accent); }
+.conveyor .belt::after { content: ''; position: absolute; right: -4px; top: -10px; border-left: 14px solid var(--accent); border-top: 8.5px solid transparent; border-bottom: 8.5px solid transparent; }
+.token { position: absolute; top: 34px; left: 0; background: var(--accent); color: #FFF6EA; font-family: var(--font-display); font-size: 12px; font-weight: 600; padding: 12px 10px; border-radius: 12px; }
+.conveyor .cap { position: absolute; bottom: -6px; left: 0; right: 0; text-align: center; font-size: 22px; }
+
+/* ===== Готовність / якість ===== */
+.ready-grid { display: grid; grid-template-columns: 500px 1fr; gap: 40px; align-items: center; }
+.ticket { padding: 30px 30px 40px; border-radius: 6px; }
+.ticket::before, .ticket::after { content: ''; position: absolute; left: 0; right: 0; height: 12px;
+  background: radial-gradient(circle at 8px 0, transparent 7px, var(--card) 7.5px) repeat-x; background-size: 16px 12px; }
+.ticket::after { bottom: -11px; }
+.ticket::before { top: -11px; rotate: 180deg; }
+.check-row { display: flex; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1.5px dashed rgba(42,26,18,.15); font-weight: 700; font-size: 15px; }
+.check-row i { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); display: grid; place-items: center; }
+.check-row i svg { width: 15px; height: 15px; stroke: #fff; stroke-width: 3; fill: none; }
+.stamp { z-index: 3; position: absolute; right: -26px; bottom: -20px; rotate: -10deg; border: 3.5px solid var(--accent); color: var(--accent); border-radius: 12px; padding: 10px 16px; font-family: var(--font-display); font-weight: 800; font-size: 14px; line-height: 1.2; text-align: center; background: rgba(255,252,246,.85); }
+.quote-big { font-size: 30px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
+
+/* ===== Венн ===== */
+.venn-grid { display: grid; grid-template-columns: 520px 1fr; gap: 30px; align-items: center; }
+.venn svg { width: 520px; height: 450px; overflow: visible; }
+.venn-detail { display: grid; gap: 14px; }
+.venn-detail .card { padding: 18px 22px; }
+.venn-detail h3 { display: flex; align-items: center; gap: 10px; font-size: 17px; margin-bottom: 8px; }
+.venn-detail h3 i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+
+/* ===== Кільце циклу ===== */
+.ring-grid { display: grid; grid-template-columns: 340px 1fr; gap: 10px; align-items: center; }
+.ring { position: relative; width: 700px; height: 480px; margin-left: auto; }
+.ring svg { position: absolute; inset: 0; overflow: visible; }
+.ring .lbl { position: absolute; width: 170px; font-size: 13px; font-weight: 700; line-height: 1.35; }
+.ring .center { position: absolute; left: 350px; top: 240px; transform: translate(-50%, -50%); text-align: center; }
+.ring .center .big-num { font-size: 76px; color: var(--accent); }
+
+/* ===== Контроль якості ===== */
+.ctrl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.ctrl { min-height: 380px; }
+.ctrl h3 { font-size: 21px; margin: 18px 0 12px; }
+.senses { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0 4px; }
+.sense { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); }
+.sense .ic { width: 26px; height: 26px; display: block; margin: 0 auto 6px; }
+.dots-list { list-style: none; padding: 0; margin: 0; font-size: 13.5px; line-height: 1.5; }
+.dots-list li { padding-left: 18px; position: relative; margin-bottom: 6px; }
+.dots-list li::before { content: ''; position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.risk { display: grid; gap: 8px; margin-top: 14px; }
+.risk div { display: grid; grid-template-columns: 1fr; gap: 4px; font-size: 13px; font-weight: 700; }
+.risk i { height: 10px; border-radius: 5px; display: block; }
+
+/* ===== Принципи ===== */
+.pr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pr { display: grid; grid-template-columns: 70px 1fr; gap: 0 18px; padding: 24px 26px; min-height: 200px; overflow: hidden; }
+.pr h3 { font-size: 20px; margin: 4px 0 10px 0; }
+.pr p { font-size: 13.8px; line-height: 1.55; color: var(--muted); }
+.pr > div { position: relative; z-index: 1; }
+.pr .wm { position: absolute; right: 18px; bottom: -14px; font-family: var(--font-display); font-weight: 800; font-size: 86px; color: var(--soft); line-height: 1; opacity: .75; }
+.pr .hand { font-size: 22px; margin-top: 10px; display: block; }
+
+/* ===== Рушійна сила ===== */
+.force-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; }
+.formula { font-family: var(--font-display); font-weight: 600; font-size: 22px; margin-bottom: 22px; }
+.formula b { background: var(--accent); color: #FFF6EA; padding: 4px 12px; border-radius: 10px; font-weight: 600; }
+.fbar { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center; margin-bottom: 16px; }
+.fbar .nm { font-weight: 800; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.fbar .nm small { display: block; text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.fbar .bar { height: 52px; border-radius: 26px; position: relative; overflow: hidden; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--soft); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; font-family: var(--font-display); font-weight: 600; font-size: 18px; }
+.fbar .bar .fill { position: absolute; inset: 0; background: linear-gradient(90deg, var(--accent), transparent 92%); transform-origin: left; }
+.fbar .bar span { position: relative; z-index: 1; }
+.fbar .bar span:first-child { color: #FFF6EA; }
+.dice { text-align: center; }
+.dice svg { width: 100%; max-width: 480px; height: 260px; overflow: visible; }
+
+/* ===== Віяло документів ===== */
+.docs-grid { display: grid; grid-template-columns: 430px 1fr; gap: 20px; align-items: center; }
+.doc-list { list-style: none; padding: 0; margin: 18px 0 0; counter-reset: d; }
+.doc-list li { display: grid; grid-template-columns: 70px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1.5px dashed var(--soft); font-size: 14px; font-weight: 600; align-items: center; }
+.doc-list b { font-family: var(--font-display); color: var(--accent); font-size: 14px; }
+.fan { position: relative; height: 470px; }
+.fan-card { position: absolute; left: 50%; bottom: 10px; width: 210px; height: 300px; margin-left: -105px; border-radius: 18px; background: var(--card);
+  box-shadow: 0 16px 40px rgba(60, 20, 60, .16); transform-origin: 50% 230%; padding: 22px 20px; transition: translate .35s cubic-bezier(.3,1.5,.6,1); cursor: default; }
+.fan-card:hover { translate: 0 -26px; }
+.fan-card .ab { font-family: var(--font-display); font-weight: 800; font-size: 34px; color: var(--accent); line-height: 1.05; }
+.fan-card .fn { font-size: 12.5px; font-weight: 700; margin-top: 8px; line-height: 1.35; }
+.fan-card .lines { margin-top: 18px; }
+.fan-card .lines i { display: block; height: 6px; border-radius: 3px; background: var(--soft); margin-bottom: 9px; }
+
+/* ===== Збірник рецептур ===== */
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.tabcard { padding-top: 0; border-top-left-radius: 0; }
+.tabcard .tab { position: absolute; top: -40px; left: 0; height: 42px; padding: 0 18px; border-radius: 14px 14px 0 0; background: var(--accent); color: #FFF6EA; font-family: var(--font-display); font-weight: 600; font-size: 14px; display: flex; align-items: center; }
+.tabcard h3 { font-size: 23px; margin: 24px 0 14px; }
+.tabcard .dots-list li { margin-bottom: 9px; }
+
+/* ===== ГСТ ===== */
+.gst-grid { display: grid; grid-template-columns: 1fr 520px; gap: 40px; align-items: center; }
+.ind-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 20px; }
+.ind-row div { text-align: center; font-size: 12.5px; font-weight: 800; }
+.ind-row .stk { margin: 0 auto 10px; }
+.callout { border-radius: 18px; background: var(--accent); color: #FFF6EA; padding: 18px 22px; font-size: 15px; line-height: 1.5; font-weight: 600; rotate: -1deg; }
+.paper { background: #FFFEFA; border-radius: 6px; padding: 30px 32px 26px; rotate: 1.6deg; box-shadow: 0 22px 50px rgba(60,20,60,.18); position: relative; }
+.paper::before { content: ''; position: absolute; top: -14px; left: 50%; width: 110px; height: 28px; margin-left: -55px; background: rgba(123,63,134,.25); rotate: -3deg; }
+.paper .ph { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--fg); padding-bottom: 10px; margin-bottom: 8px; }
+.paper .ph b { font-family: var(--font-display); font-size: 26px; }
+.paper .ph span { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--muted); }
+.paper li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(37,26,39,.1); font-size: 13.5px; line-height: 1.4; font-weight: 600; }
+.paper ul { list-style: none; padding: 0; margin: 0; }
+.paper li svg { width: 20px; height: 20px; stroke: var(--accent); stroke-width: 2.6; fill: none; }
+
+/* ===== Фінал ===== */
+.sum-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.sum { border-radius: 22px; padding: 22px 20px; color: #FFF6EA; min-height: 230px; display: flex; flex-direction: column; }
+.sum .big-num { font-size: 40px; }
+.sum h3 { font-size: 17px; margin: 14px 0 10px; }
+.sum p { font-size: 13.5px; line-height: 1.5; opacity: .95; }
+.thanks { display: flex; align-items: center; justify-content: space-between; margin-top: 30px; }
+.thanks .hand { font-size: 56px; }
+
+/* ===== ПАРАЛАКС-шари ===== */
+.px-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.px-layer { position: absolute; top: -90px; left: -90px; width: 2800px; height: 900px; }
+.px-shape { position: absolute; --sa: var(--px-a); --sb: var(--px-b); }
+.px-shape svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* ===== Навігація ===== */
+.progress { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--accent); width: 0; z-index: 60; transition: width .5s ease; }
+.slide-dots { position: absolute; bottom: 30px; left: 72px; display: flex; gap: 6px; z-index: 60; }
+.slide-dots .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fg); opacity: .22; cursor: pointer; border: none; padding: 0; transition: all .3s; }
+.slide-dots .dot.active { background: var(--accent); opacity: 1; width: 22px; border-radius: 4px; }
+.nav-btns { position: absolute; right: 60px; bottom: 20px; display: flex; gap: 8px; z-index: 60; }
+.nav-btns button { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--fg); background: transparent; color: var(--fg); font-size: 18px; font-weight: 700; cursor: pointer; opacity: .7; transition: opacity .2s, background .2s; }
+.nav-btns button:hover { opacity: 1; background: var(--soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* =========================================================
+   ТЕМА 2 — додаткові компоненти
+   ========================================================= */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.card h3 { font-size: 19px; margin: 14px 0 8px; }
+.row { display: flex; align-items: center; gap: 12px; }
+.pill { display: inline-flex; align-items: center; gap: 9px; background: var(--card); border-radius: 999px; padding: 6px 16px 6px 6px; font-weight: 800; font-size: 14px; box-shadow: 0 6px 16px rgba(60,30,10,.08); margin: 0 8px 8px 0; color: var(--ink); }
+.pill .stk { width: 34px; height: 34px; } .pill .stk svg { width: 18px; height: 18px; }
+.soft-row { background: var(--soft); border-radius: 18px; padding: 14px 18px; }
+
+/* великі числа */
+.stat { flex: none; font-family: var(--font-display); font-weight: 800; font-size: 34px; line-height: 1; color: var(--accent); letter-spacing: -.02em; white-space: nowrap; }
+.stat-row { display: flex; gap: 18px; align-items: center; padding: 13px 0; border-bottom: 1.5px dashed rgba(42,26,18,.14); }
+.stat-row:last-child { border: 0; padding-bottom: 0; }
+.stat-row p { font-size: 14.5px; line-height: 1.45; font-weight: 600; margin: 0; }
+
+/* діаграми */
+.chart { background: var(--card); border-radius: 22px; padding: 18px 24px; box-shadow: 0 12px 34px rgba(60,30,10,.08); color: var(--fg); }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tc-grid { stroke: rgba(42,26,18,.09); stroke-width: 1; }
+.tc-ax { font-family: var(--font-display); font-size: 13px; fill: var(--muted); }
+.tc-t { font-family: var(--font-body); font-weight: 800; font-size: 17px; fill: var(--fg); }
+.tc-s { font-family: var(--font-body); font-weight: 600; font-size: 13.5px; fill: var(--muted); }
+.tc-v { font-family: var(--font-display); font-weight: 600; font-size: 15px; fill: var(--fg); }
+.tc-mark { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 6; }
+.tc-mk { font-family: var(--font-hand); font-weight: 700; font-size: 21px; fill: var(--accent); }
+.sv-t { font-family: var(--font-body); font-weight: 800; font-size: 15px; fill: var(--fg); }
+.sv-s { font-family: var(--font-body); font-weight: 600; font-size: 13px; fill: var(--muted); }
+.sv-h { font-family: var(--font-hand); font-weight: 700; font-size: 21px; fill: var(--accent); }
+.sv-d { font-family: var(--font-display); font-weight: 800; font-size: 15px; fill: var(--fg); }
+
+/* як тепло потрапляє в продукт */
+.heat-cell { text-align: center; padding: 18px 16px; }
+.heat-cell svg { width: 160px; height: 160px; display: block; margin: 0 auto 4px; overflow: visible; }
+.heat-cell h3 { font-size: 17px; margin: 6px 0 4px; }
+.heat-cell p { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 0; }
+
+/* попередження */
+.note-w { border-radius: 18px; padding: 13px 18px; background: color-mix(in srgb, var(--c-tomato) 10%, var(--card)); border-left: 5px solid var(--c-tomato); font-size: 14px; line-height: 1.5; font-weight: 600; color: var(--ink); }
+.note-w b { color: var(--c-tomato); }
+
+/* потік «крок → крок» */
+.flow { display: flex; align-items: stretch; gap: 12px; }
+.flow .node { flex: 1; background: var(--card); border-radius: 18px; padding: 14px 18px; box-shadow: 0 10px 26px rgba(60,30,10,.07); font-size: 14px; line-height: 1.45; font-weight: 600; color: var(--ink); }
+.flow .node b { display: block; font-family: var(--font-display); font-size: 15px; color: var(--accent); margin-bottom: 4px; font-weight: 600; }
+.flow .arr { align-self: center; font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--accent); }
+
+/* кольорові плитки */
+.tiles3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.tile { border-radius: 22px; padding: 20px 22px; color: #FFF6EA; min-height: 124px; display: flex; flex-direction: column; justify-content: space-between; }
+.tile .big-num { font-size: 34px; }
+.tile h3 { font-size: 21px; margin: 0; }
+
+/* сковорідка на титулі */
+.pan { position: absolute; left: 30px; top: 80px; width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle at 42% 38%, #4B3428, #24160F 72%);
+  box-shadow: 0 34px 60px rgba(90,20,5,.42), inset 0 0 0 14px #3A2720, inset 0 0 0 17px #5A3B2D; }
+.pan-handle { position: absolute; left: 400px; top: 262px; width: 160px; height: 38px; border-radius: 19px; background: linear-gradient(#3A2720, #1E120C);
+  rotate: -14deg; transform-origin: 0 50%; box-shadow: 0 14px 26px rgba(90,20,5,.35); }
+.pan-handle::after { content: ''; position: absolute; right: 16px; top: 12px; width: 28px; height: 14px; border-radius: 7px; background: #E14B31; }
+.steam { position: absolute; left: 120px; top: -6px; width: 220px; height: 120px; overflow: visible; }
+.steam path { fill: none; stroke: #FFF4E6; stroke-width: 3.5; stroke-linecap: round; opacity: 0; animation: steam 3.2s ease-in-out infinite; }
+.steam path:nth-child(2) { animation-delay: 1s; } .steam path:nth-child(3) { animation-delay: 2s; }
+@keyframes steam { 0% { transform: translateY(16px); opacity: 0; } 40% { opacity: .8; } 100% { transform: translateY(-26px); opacity: 0; } }
+html.static .steam path { animation: none; opacity: .7; }
+
+
+/* =========================================================
+   ТЕМА 3 — п'ятий колір «лід» (зберігання сировини) і компоненти
+   ========================================================= */
+:root { --c-ice: #2E6F95; }
+[data-theme="ice"]       { --bg:#1F4F6E; --fg:#EEF6FA; --muted:#B9D3E2; --accent:#EEF6FA; --soft:rgba(238,246,250,.14); --px-a:#1A4560; --px-b:#3F7598; }
+[data-theme="ice-cream"] { --bg:#EEF3F4; --fg:#16262F; --muted:#536770; --accent:#2E6F95; --soft:#D6E6EE; --px-a:#E1EAEC; --px-b:#C8D9E0; }
+
+.plan-grid.five { grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.plan-grid.five .plan-tile { height: 360px; padding: 24px 20px; }
+.plan-grid.five .plan-tile .big-num { font-size: 76px; }
+.plan-grid.five .plan-tile h3 { font-size: 18px; }
+.sum-grid.five { grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.sum-grid.five .sum { padding: 20px 18px; }
+
+/* ящик на титулі */
+.crate { position: absolute; left: 40px; top: 96px; width: 430px; height: 340px; border-radius: 18px;
+  background: repeating-linear-gradient(90deg, #C98A4E 0 98px, #A8692F 98px 106px);
+  border: 15px solid #8A5328; box-shadow: 0 34px 60px rgba(90,20,5,.42), inset 0 0 0 3px rgba(0,0,0,.08); }
+.crate::after { content: ''; position: absolute; left: -15px; right: -15px; top: 42%; height: 15px; background: #8A5328; }
+.waybill { position: absolute; left: 340px; top: 300px; width: 190px; height: 230px; border-radius: 6px; background: #FFFDF8; rotate: 8deg;
+  box-shadow: 0 20px 40px rgba(90,20,5,.35); padding: 22px 18px; }
+.waybill b { display: block; font-family: var(--font-display); font-size: 15px; color: #2A1A12; margin-bottom: 12px; }
+.waybill i { display: block; height: 7px; border-radius: 4px; background: #EBDCC7; margin-bottom: 11px; }
+.waybill .st { position: absolute; right: 12px; bottom: 18px; rotate: -14deg; border: 3px solid #2F7A4A; color: #2F7A4A; border-radius: 10px; padding: 5px 9px; font-family: var(--font-display); font-weight: 800; font-size: 13px; }
+
+/* конвеєр п'яти стадій */
+.stages5 { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 10px; }
+.stages5 svg.wire { position: absolute; left: 0; top: 0; width: 100%; height: 150px; overflow: visible; }
+.st5 { text-align: center; position: relative; }
+.st5 .disc { width: 120px; height: 120px; margin: 15px auto 18px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 14px 30px rgba(60,30,10,.18); rotate: -6deg; }
+.st5 .disc svg { width: 54px; height: 54px; fill: none; stroke: #FFF8EE; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.st5 .n { font-family: var(--font-display); font-weight: 800; font-size: 13px; color: var(--muted); }
+.st5 h3 { font-size: 17px; line-height: 1.25; margin: 6px 6px 8px; }
+.st5 p { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 0 6px; }
+
+/* «стоп-лист» */
+.stop-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.stop { background: var(--card); border-radius: 16px; padding: 12px 14px 12px 12px; display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--ink); box-shadow: 0 8px 22px rgba(60,30,10,.06); }
+.stop i { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--c-tomato); color: #fff; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 13px; margin-top: 1px; }
+.stop b { font-weight: 800; }
+
+/* діаграми з JS */
+.rc .tc-in { font-family: var(--font-display); font-weight: 600; font-size: 14px; fill: #fff; }
+
+/* камера: правила сусідства */
+.chamber svg { width: 100%; display: block; overflow: visible; }
+
+/* поперечний розріз продукту */
+.xsec svg { width: 100%; display: block; overflow: visible; }
+
+/* стрілки змін */
+.chg { display: flex; gap: 14px; align-items: center; }
+.chg .ar { flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 26px; color: #fff; }
+.chg h3 { margin: 0 0 4px; font-size: 18px; }
+.chg p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+
+/* таймлайн нереалізованої їжі */
+.tl6 { display: grid; grid-template-columns: repeat(6, 1fr); position: relative; margin-top: 8px; }
+.tl6::before { content: ''; position: absolute; left: 8%; right: 8%; top: 31px; border-top: 3px dashed var(--accent); opacity: .5; }
+.tl6 > div { text-align: center; position: relative; padding: 0 6px; }
+.tl6 .stk { margin: 0 auto 12px; position: relative; }
+.tl6 .stat { font-size: 21px; display: block; margin-bottom: 4px; }
+.tl6 p { font-size: 13px; line-height: 1.4; font-weight: 600; margin: 0; }
+.chip.no { background: color-mix(in srgb, var(--c-tomato) 14%, var(--card)); }
+.chip.no::before { content: '✕ '; color: var(--c-tomato); font-weight: 800; }
+.cardv{min-height:380px;display:flex;flex-direction:column;}
+.cardv .vis{margin-top:auto;display:flex;align-items:center;gap:8px;padding-top:14px;border-top:1.5px dashed var(--soft);}
+.cardv .cal{margin-top:auto;display:flex;align-items:center;gap:12px;padding-top:12px;}
+.cardv .cal svg{width:72px;flex:none;}
+.cardv .xm{color:var(--c-tomato);font-weight:800;font-size:22px;margin-left:-22px;}
+
+/* =========================================================
+   ТЕМА 4 — шостий колір «ягода» (солодкі соуси) і компоненти
+   ========================================================= */
+:root { --c-berry: #B5355E; --c-milk: #2E6F95; }
+[data-theme="berry"]       { --bg:#8E2A4A; --fg:#FFF0F4; --muted:#F2C2D2; --accent:#FFF0F4; --soft:rgba(255,240,244,.16); --px-a:#7E2341; --px-b:#B5506F; }
+[data-theme="berry-cream"] { --bg:#F8EEF0; --fg:#2B1620; --muted:#765A66; --accent:#B5355E; --soft:#F6D9E2; --px-a:#F0DFE4; --px-b:#E6C7D1; }
+
+.plan-grid.six { grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.plan-grid.six .plan-tile { height: 360px; padding: 22px 18px; }
+.plan-grid.six .plan-tile .big-num { font-size: 64px; }
+.plan-grid.six .plan-tile h3 { font-size: 16.5px; }
+.plan-grid.six .plan-tile .ghost { width: 150px; height: 150px; right: -34px; }
+.sum-grid.six { grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.sum-grid.six .sum { padding: 18px 16px; min-height: 250px; }
+.sum-grid.six .sum h3 { font-size: 15.5px; }
+.sum-grid.six .sum p { font-size: 12.8px; }
+
+/* сотейник із соусом на титулі */
+.saute { position: absolute; left: 40px; top: 90px; width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle at 42% 38%, #4B3428, #24160F 72%);
+  box-shadow: 0 34px 60px rgba(90,20,5,.42), inset 0 0 0 14px #3A2720, inset 0 0 0 17px #5A3B2D; }
+.saute-handle { position: absolute; left: 410px; top: 270px; width: 160px; height: 38px; border-radius: 19px; background: linear-gradient(#3A2720, #1E120C); rotate: -14deg; transform-origin: 0 50%; box-shadow: 0 14px 26px rgba(90,20,5,.35); }
+.saute-handle::after { content: ''; position: absolute; right: 16px; top: 12px; width: 28px; height: 14px; border-radius: 7px; background: #F2AE2E; }
+.sauce-swirl { position: absolute; left: 72px; top: 122px; width: 336px; height: 336px; overflow: visible; }
+
+/* соусники різного розміру */
+.boats { display: flex; align-items: flex-end; gap: 22px; }
+.boats > div { text-align: center; }
+.boats svg { display: block; margin: 0 auto 8px; overflow: visible; }
+.boats b { font-family: var(--font-display); font-size: 22px; color: var(--accent); }
+.boats span { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+
+/* дерево похідних соусів */
+.tree { display: grid; grid-template-columns: 250px 1fr; gap: 22px; align-items: center; }
+.tree .root { border-radius: 26px; padding: 22px 22px; color: #FFF6EA; position: relative; }
+.tree .root .big-num { font-size: 26px; line-height: 1.1; }
+.tree .root p { font-size: 13.5px; line-height: 1.45; margin: 10px 0 0; opacity: .95; }
+.leaves { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; position: relative; }
+.leaves::before { content: ''; position: absolute; left: -22px; top: 24px; bottom: 24px; border-left: 3px dashed var(--accent); opacity: .45; }
+.leaf { background: var(--card); border-radius: 16px; padding: 15px 16px 15px 18px; box-shadow: 0 8px 20px rgba(60,30,10,.06); border-left: 5px solid var(--accent); color: var(--ink); }
+.leaf h3 { font-size: 17px; margin: 0 0 5px; }
+.leaf p { font-size: 13.5px; line-height: 1.45; color: var(--muted); margin: 0; }
+.leaf p b { color: var(--fg); }
+
+/* кольорові «мазки» соусів */
+.swatch-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.swatch { background: var(--card); border-radius: 22px; padding: 16px 18px 18px; box-shadow: 0 10px 26px rgba(60,30,10,.07); color: var(--ink); }
+.swatch svg { width: 100%; height: 86px; display: block; margin-bottom: 10px; }
+.swatch h3 { font-size: 16.5px; margin: 0 0 6px; }
+.swatch p { font-size: 12.8px; line-height: 1.45; color: var(--muted); margin: 0 0 4px; }
+.swatch p b { color: var(--fg); }
+
+/* масляні суміші — форми */
+.shapes { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
+.shapes div { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); }
+.shapes svg { width: 54px; height: 54px; display: block; margin: 0 auto 6px; }
+
+/* рецепт-картка: шкала борошна */
+.flour { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: stretch; }
+.flour > div { background: var(--card); border-radius: 22px; padding: 16px 18px; box-shadow: 0 10px 26px rgba(60,30,10,.07); color: var(--ink); }
+.flour .jar { display: flex; justify-content: center; margin-bottom: 6px; }
+.flour .jar i { display: block; width: 70px; border-radius: 12px 12px 18px 18px; background: linear-gradient(#F4E6CF, #E8D2AE); border: 3px solid #C8A878; }
+.flour .stat { font-size: 30px; }
+.flour h3 { font-size: 17px; margin: 6px 0 4px; }
+.flour p { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 0; }
+
+/* =========================================================
+   ТЕМА 5 — супи
+   ========================================================= */
+/* тарілка борщу на титулі */
+.soup { position: absolute; left: 92px; top: 92px; width: 376px; height: 376px; border-radius: 50%; overflow: hidden; }
+.soup svg { width: 100%; height: 100%; display: block; }
+
+/* сітка асортименту — компактні картки */
+.assort { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.assort.c3 { grid-template-columns: repeat(3, 1fr); }
+.assort > div { background: var(--card); border-radius: 16px; padding: 12px 14px; box-shadow: 0 8px 20px rgba(60,30,10,.06); color: var(--ink); border-top: 4px solid var(--accent); }
+.assort h3 { font-size: 15px; margin: 0 0 4px; line-height: 1.25; }
+.assort p { font-size: 12.5px; line-height: 1.4; color: var(--muted); margin: 0; }
+.assort p b { color: var(--fg); }
+
+/* етапи — компактний ланцюжок */
+.chain { display: flex; flex-wrap: wrap; gap: 8px 6px; align-items: center; }
+.chain span { background: var(--card); border-radius: 999px; padding: 7px 14px 7px 8px; font-size: 13px; font-weight: 700; color: var(--ink); box-shadow: 0 5px 14px rgba(60,30,10,.06); display: inline-flex; gap: 8px; align-items: center; }
+.chain span i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #FFF6EA; display: grid; place-items: center; font-family: var(--font-display); font-size: 11px; }
+.chain b { color: var(--accent); font-family: var(--font-display); font-size: 16px; }
+
+/* великі цифри значення */
+.bigstats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.bigstats > div { background: var(--card); border-radius: 22px; padding: 20px 20px; box-shadow: 0 10px 26px rgba(60,30,10,.07); color: var(--ink); }
+.bigstats .stat { font-size: 40px; display: block; margin: 12px 0 8px; }
+.bigstats p { font-size: 13.5px; line-height: 1.45; margin: 0; font-weight: 600; }
+.bigstats small { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; font-weight: 500; }
+
+/* групи супів */
+.groups7 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.groups7 > div { border-radius: 20px; padding: 16px 18px; color: #FFF6EA; min-height: 128px; display: flex; flex-direction: column; justify-content: space-between; }
+.groups7 h3 { font-size: 17px; margin: 0; }
+.groups7 p { font-size: 12.5px; line-height: 1.4; margin: 6px 0 0; opacity: .92; }
+.groups7 .stk { background: rgba(255,246,234,.22); box-shadow: none; width: 42px; height: 42px; }
+.groups7 .stk svg { width: 22px; height: 22px; }
+
+/* три типи протертих */
+.puree3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.puree3 > div { background: var(--card); border-radius: 22px; padding: 18px 20px; box-shadow: 0 10px 26px rgba(60,30,10,.07); color: var(--ink); text-align: center; }
+.puree3 svg { width: 120px; height: 90px; display: block; margin: 0 auto 8px; }
+.puree3 h3 { font-size: 20px; margin: 0 0 6px; }
+.puree3 p { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 0; }
+.puree3 p b { color: var(--fg); }
+
+/* картки асортименту з іконкою */
+.assort.withic > div { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; gap: 3px 12px; align-items: start; align-content: start; padding: 14px 16px; }
+.assort.withic .stk { grid-row: span 2; width: 40px; height: 40px; }
+.assort.withic .stk svg { width: 21px; height: 21px; }
+.assort.withic h3, .assort.withic p { grid-column: 2; }
+
+/* =========================================================
+   ТЕМА 6 — овочі, плоди, гриби
+   01 обробка — зелень · 02 напівфабрикати — лід
+   03 форми нарізання — шафран · 04 страви — томат
+   ========================================================= */
+/* обробна дошка «ОС» на титулі */
+.board { position: absolute; left: 30px; top: 120px; width: 440px; height: 320px; border-radius: 30px;
+  background: linear-gradient(140deg, #E8BC86, #C98A4E 70%, #B97A40);
+  box-shadow: 0 34px 60px rgba(10,30,15,.45), inset 0 0 0 5px rgba(255,255,255,.10); }
+.board::before { content: ''; position: absolute; inset: 0; border-radius: 30px;
+  background: repeating-linear-gradient(6deg, rgba(120,70,30,.11) 0 2px, transparent 2px 26px); }
+.board::after { content: ''; position: absolute; right: -78px; top: 118px; width: 90px; height: 84px; border-radius: 0 42px 42px 0;
+  background: radial-gradient(circle at 58% 50%, #2F5D3E 0 14px, #C98A4E 15px); }
+.board .mark { position: absolute; left: 26px; bottom: 22px; font-family: var(--font-display); font-weight: 800; font-size: 30px;
+  color: #8A3A1E; border: 3px solid #8A3A1E; border-radius: 12px; padding: 2px 12px; rotate: -8deg; opacity: .8; }
+
+/* конвеєр семи операцій */
+.stages5.s7 { grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.stages5.s7 .disc { width: 92px; height: 92px; margin: 15px auto 14px; }
+.stages5.s7 .disc svg { width: 42px; height: 42px; }
+.stages5.s7 h3 { font-size: 15px; margin: 4px 2px 6px; }
+.stages5.s7 p { font-size: 12.5px; margin: 0 2px; }
+
+/* форми нарізання */
+.cuts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.cuts.c5 { grid-template-columns: repeat(5, 1fr); }
+.cut { background: var(--card); border-radius: 20px; padding: 12px 12px 14px; box-shadow: 0 10px 26px rgba(60,30,10,.07); text-align: center; color: var(--ink); }
+.cut svg { width: 100%; height: 92px; display: block; margin-bottom: 8px; overflow: visible; }
+.cut h3 { font-size: 16px; margin: 0; }
+.cut.tools { background: var(--accent); color: #2A1A0C; text-align: left; padding: 16px 18px; }
+.cut.tools h3 { font-size: 15px; margin-bottom: 8px; }
+.cut.tools p { font-size: 13px; line-height: 1.45; margin: 0 0 4px; font-weight: 600; }
+
+/* сегментна шкала часу (голубці) */
+.seg { display: flex; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 30px rgba(60,30,10,.10); }
+.seg > div { padding: 14px 16px; color: #fff; min-width: 0; }
+.seg b { display: block; font-family: var(--font-display); font-size: 24px; font-weight: 800; line-height: 1.1; }
+.seg i { display: block; font-style: normal; font-weight: 800; font-size: 13px; margin: 4px 0 2px; }
+.seg span { display: block; font-size: 12px; font-weight: 600; opacity: .92; line-height: 1.35; }
+.seg-ax { display: flex; justify-content: space-between; font-family: var(--font-display); font-size: 12px; color: var(--muted); margin: 6px 4px 0; }
+
+/* ряд продуктів з підписами */
+.foodrow { display: flex; gap: 6px; flex-wrap: wrap; }
+.foodrow > div { width: 76px; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.foodrow svg { width: 56px; height: 56px; display: block; margin: 0 auto 4px; overflow: visible; }
+
+/* велика цифра в картці */
+.kpi { font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1.05; color: var(--accent); letter-spacing: -.02em; }
+.kpi small { font-size: 15px; font-weight: 700; }
+
+/* картки-способи (огляд) */
+.ways5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.ways5 > div { border-radius: 20px; padding: 16px 16px 14px; color: #FFF6EA; min-height: 172px; display: flex; flex-direction: column; }
+.ways5 h3 { font-size: 18px; margin: 10px 0 4px; }
+.ways5 p { font-size: 12.5px; line-height: 1.4; margin: 0; opacity: .92; }
+.ways5 .kp { margin-top: auto; padding-top: 10px; font-family: var(--font-display); font-weight: 700; font-size: 14px; line-height: 1.25; }
+.ways5 .stk { background: rgba(255,246,234,.22); box-shadow: none; width: 44px; height: 44px; }
+.ways5 .stk svg { width: 23px; height: 23px; }
+
+/* компактний квиток якості */
+.ticket.sm { padding: 18px 20px 22px; }
+.ticket.sm .check-row { font-size: 13.5px; padding: 8px 0; line-height: 1.35; align-items: flex-start; }
+.ticket.sm .check-row i { flex: none; width: 20px; height: 20px; margin-top: 1px; }
+.ticket.sm .check-row i svg { width: 13px; height: 13px; }
+
+/* стебла й плодоніжки у фоновому паралаксі — у тон фону */
+.px-shape { --sc: var(--px-b); }
+.ways5 .kp { font-size: 14px; }
+
+/* =========================================================
+   ТЕМА 7 — м'ясо: шість розділів
+   01 класифікація — слива · 02 обробляння — лід · 03 січені — шафран
+   04 субпродукти — ягода · 05 поросята, дикі — зелень · 06 страви — томат
+   ========================================================= */
+.plan-grid.six { grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.plan-grid.six .plan-tile { height: 360px; padding: 22px 18px; }
+.plan-grid.six .plan-tile .big-num { font-size: 66px; }
+.plan-grid.six .plan-tile h3 { font-size: 14.5px; }
+.plan-grid.six .plan-tile .ghost { width: 160px; height: 160px; right: -36px; }
+.sum-grid.six { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.sum-grid.six .sum { min-height: 150px; padding: 16px 18px; }
+.sum-grid.six .sum .big-num { font-size: 30px; }
+.sum-grid.six .sum h3 { margin: 6px 0 4px; font-size: 17px; }
+.sum-grid.six .sum p { font-size: 12.5px; line-height: 1.4; margin: 0; }
+
+/* конвеєр восьми операцій */
+.stages5.s8 { grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.stages5.s8 .disc { width: 82px; height: 82px; margin: 15px auto 12px; }
+.stages5.s8 .disc svg { width: 38px; height: 38px; }
+.stages5.s8 h3 { font-size: 14px; margin: 4px 2px 6px; }
+.stages5.s8 p { font-size: 12px; margin: 0 2px; }
+
+/* вісім видів м'яса зі зразками кольору */
+.meat8 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.meat8 > div { background: var(--card); border-radius: 18px; padding: 12px 14px; box-shadow: 0 8px 20px rgba(60,30,10,.06); color: var(--ink); }
+.meat8 .sw { display: flex; gap: 5px; margin-bottom: 8px; }
+.meat8 .sw i { width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(0,0,0,.08); }
+.meat8 h3 { font-size: 15.5px; margin: 0 0 4px; }
+.meat8 p { font-size: 12px; line-height: 1.4; color: var(--muted); margin: 0; }
+.meat8 p b { color: var(--fg); }
+
+/* клейма */
+.stamps { display: grid; gap: 8px; }
+.stamp-r { display: grid; grid-template-columns: 58px 1fr; gap: 12px; align-items: center; background: var(--card); border-radius: 16px; padding: 8px 14px 8px 10px; box-shadow: 0 6px 16px rgba(60,30,10,.05); color: var(--ink); }
+.stamp-r svg { width: 52px; height: 52px; display: block; }
+.stamp-r h3 { font-size: 15px; margin: 0 0 2px; }
+.stamp-r p { font-size: 12.5px; line-height: 1.4; color: var(--muted); margin: 0; }
+.stamp-r p b { color: var(--fg); }
+
+/* таблиця «частина туші → напівфабрикати» */
+.cuts-t { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 12px; }
+.cuts-t > div { display: grid; grid-template-columns: 190px 1fr; gap: 12px; align-items: center; background: var(--card); border-radius: 14px; padding: 10px 14px; box-shadow: 0 6px 16px rgba(60,30,10,.05); color: var(--ink); border-left: 5px solid var(--accent); }
+.cuts-t b { font-size: 14px; line-height: 1.3; }
+.cuts-t span { font-size: 13px; line-height: 1.4; color: var(--muted); }
+.cuts-t.one { grid-template-columns: 1fr; }
+.cuts-t.one > div { grid-template-columns: 150px 1fr; padding: 8px 12px; }
+
+/* двоетапні шкали смаження */
+.seg.sm b { font-size: 19px; }
+.seg.sm > div { padding: 11px 14px; }
+
+/* =========================================================
+   ТЕМА 8 — риба і морепродукти: шість розділів
+   01 класифікація — слива · 02 обробляння — лід · 03 напівфабрикати — шафран
+   04 нерибні — ягода · 05 страви з риби — томат · 06 страви з морепродуктів — зелень
+   ========================================================= */
+/* блюдо з рибою на титулі */
+.dish { position: absolute; left: 50px; top: 90px; width: 460px; height: 380px; border-radius: 50%;
+  background: #FFF6EA; box-shadow: 0 30px 60px rgba(5,25,45,.45), inset 0 0 0 16px #F3EADB, inset 0 0 0 18px #E3D5BE; }
+
+/* родини риб */
+.fam6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.fam6 > div { background: var(--card); border-radius: 18px; padding: 12px 16px; box-shadow: 0 8px 20px rgba(60,30,10,.06); color: var(--ink); border-top: 4px solid var(--accent); }
+.fam6 h3 { font-size: 16px; margin: 0 0 6px; }
+.fam6 .chip { font-size: 11.5px; padding: 4px 9px; margin: 0 4px 4px 0; }
+
+/* три види філе */
+.fil3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.fil3 > div { background: var(--card); border-radius: 20px; padding: 14px 16px; box-shadow: 0 10px 26px rgba(60,30,10,.07); color: var(--ink); text-align: center; }
+.fil3 svg { width: 100%; height: 96px; display: block; margin-bottom: 6px; }
+.fil3 h3 { font-size: 16px; margin: 0 0 4px; }
+.fil3 p { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.4; }
+
+/* компактний ланцюжок для довгих схем */
+.chain.tight { gap: 6px 4px; }
+.chain.tight span { font-size: 12px; padding: 5px 11px 5px 6px; }
+.chain.tight span i { width: 19px; height: 19px; font-size: 10px; }
+.chain.tight b { font-size: 13px; }
+
+/* ========== ТЕМА 9 · авторські слайди ========== */
+.s9-carton { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; align-items: start; }
+.s9-egg { height: 316px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px 18px 10px; box-shadow: 0 18px 34px rgba(60,30,10,.16); }
+.s9-egg .big-num { font-size: 66px; margin-bottom: 18px; }
+.s9-egg h3 { font-size: 15.5px; line-height: 1.3; }
+.s9-brak { --accent: var(--c-tomato); }
+.s9-sub { font-weight: 600; font-size: 13px; color: var(--muted); }
+
+/* ========== ТЕМА 10 ========== */
+.plan-tile h3, .sum h3 { overflow-wrap: break-word; }
+.s10-menu { display: grid; grid-template-columns: 1fr; }
+.s10-it { display: grid; grid-template-columns: 56px 1fr; gap: 8px; padding: 8px 0 7px; }
+.s10-it > b { font-family: var(--font-display); font-size: 24px; line-height: 1.1; }
+.s10-line { display: flex; align-items: baseline; gap: 12px; }
+.s10-line h3 { font-size: 18px; color: #2A1A12; }
+.s10-line i { flex: 1; border-bottom: 3px dotted rgba(42,26,18,.25); }
+.s10-fan .fan-card { width: 168px; margin-left: -84px; transform-origin: 50% 320%; padding: 20px 15px; }
+.s10-it p { margin: 3px 0 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+
+/* ========== ТЕМА 11 ========== */
+
+.s11-stack { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.s11-layer { height: 60px; border-radius: 22px 22px 10px 10px; display: grid; grid-template-columns: 76px 1fr auto; align-items: center; gap: 14px; padding: 0 28px; box-shadow: 0 8px 18px rgba(60,20,30,.14); }
+.s11-layer .big-num { font-size: 30px; }
+.s11-layer h3 { font-size: 18px; }
+.s11-layer p { margin: 0; font-size: 13px; font-weight: 700; opacity: .9; }
+.s11-dish { width: 1136px; height: 12px; border-radius: 8px; background: #D8C4A0; margin: 8px auto 0; }
+
+/* ========== ТЕМА 12 ========== */
+
+.s12-time { font-family: var(--font-display); font-weight: 600; font-size: 17px; margin-top: 6px; opacity: .95; }
+
+/* ========== ТЕМА 13 ========== */
+
+.s13-bowls > div { width: 320px; }
+.s13-bowls b { display: block; margin-top: 8px; font-size: 26px; }
+.s13-bowls span { font-size: 13.5px; }
+
+/* ========== ТЕМА 14 ========== */
+
+.s14-row { display: grid; grid-template-columns: 96px 1fr 60px; gap: 22px; align-items: center; width: 940px; background: var(--card); border-radius: 22px; padding: 12px 20px 12px 12px; box-shadow: 0 10px 26px rgba(60,30,10,.08); color: var(--ink); }
+.s14-n { height: 74px; border-radius: 16px; display: grid; place-items: center; color: #FFF6EA; font-family: var(--font-display); font-weight: 800; font-size: 30px; }
+.s14-row h3 { font-size: 20px; margin: 0 0 4px; }
+.s14-row p { margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+.s14-map > div { min-height: 196px; }
+.s14-kc { font-family: var(--font-display); font-weight: 600; font-size: 15px; border-top: 1.5px dashed currentColor; padding-top: 8px; }
+.s14-rx li { font-size: 13.5px; padding: 7px 0; }
+
+/* ========== ТЕМА 15 ========== */
+
+.s15-road { position: relative; height: 470px; }
+.s15-road > svg { position: absolute; inset: 0; width: 1136px; height: 470px; overflow: visible; }
+.s15-stop { position: absolute; width: 250px; margin-left: -125px; text-align: center; }
+.s15-disc { width: 84px; height: 84px; margin: 0 auto 6px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 12px 26px rgba(60,30,10,.2); border: 5px solid var(--card); }
+.s15-disc svg { width: 38px; height: 38px; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.s15-n { font-family: var(--font-display); font-weight: 800; font-size: 14px; }
+.s15-stop h3 { font-size: 16px; margin: 2px 0 3px; }
+.s15-stop p { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+.s15-key { flex: none; width: 16px; height: 16px; border-radius: 5px; }
+.s15-tl .stat { font-size: 14.5px; white-space: normal; line-height: 1.25; min-height: 38px; margin-bottom: 8px; }
+.s15-tl p { font-size: 13px; line-height: 1.5; }
+
+/* ========== ТЕМА 16 ========== */
+.plan-grid.three { grid-template-columns: repeat(3, 1fr); }
+.sum-grid.three { grid-template-columns: repeat(3, 1fr); }
+.s16-stairs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: end; height: 430px; }
+.s16-step { border-radius: 24px 24px 8px 8px; padding: 22px 26px; color: #FFF6EA; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; box-shadow: 0 14px 30px rgba(20,30,50,.18); }
+.s16-step .big-num { font-size: 56px; }
+.s16-step h3 { font-size: 20px; line-height: 1.25; margin-bottom: 6px; }
+.s16-step p { margin: 0; font-size: 13.5px; font-weight: 600; opacity: .92; line-height: 1.45; }
+.s16-sub { font-weight: 600; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     SVG-СПРАЙТ
+     i-*    — лінійні іконки
+     f-*    — «продукти» для паралаксу та ілюстрацій
+              (кольори задаються змінними --sa — заливка, --sb — лінії)
+     ========================================================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Іконки -->
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></symbol>
+    <symbol id="i-knife" viewBox="0 0 24 24"><path d="M20.5 3.5 7 17l-3.5.5.5-3.5L17.5 3.5c1-1 2-1 3 0z"/><path d="M7 17l3 3-2 1.5L5.5 19"/></symbol>
+    <symbol id="i-pot" viewBox="0 0 24 24"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 10h20M9 7c0-1.2 1-1.2 1-2.5M14 7c0-1.2 1-1.2 1-2.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20.5 20.5 15.2 15.2M7.8 10.6l2 2 3.6-3.6"/></symbol>
+    <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M2.5 18.5h19M4.5 18.5a7.5 7.5 0 0 1 15 0M12 11V9M10.5 9h3"/></symbol>
+    <symbol id="i-recycle" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9L20 8.5"/><path d="M20 3.5v5h-5"/><path d="M12 9c-2 1.5-2.5 3.5-1 6 2-.2 3.6-1.5 3.6-3.6"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6.5 7.2 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10.2 12 3 12 3z"/><path d="M9 15a3 3 0 0 0 3 3"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.5c2 4 6.5 6.2 6.5 11.5a6.5 6.5 0 0 1-13 0c0-3.2 2-5.3 3.2-6.3 0 2 1 3.3 2.3 3.3 0-3.4-1.2-5.5 1-8.5z"/><path d="M12 20a2.6 2.6 0 0 1-2.6-2.6c0-1.6 1.6-2.7 2.6-4.1 1 1.4 2.6 2.5 2.6 4.1A2.6 2.6 0 0 1 12 20z"/></symbol>
+    <symbol id="i-bio" viewBox="0 0 24 24"><circle cx="8" cy="9" r="3.5"/><circle cx="16" cy="15.5" r="4"/><circle cx="16.5" cy="5.5" r="1.6"/><circle cx="6.5" cy="17.5" r="1.4"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.2L4.2 19.3A1.2 1.2 0 0 0 5.3 21h13.4a1.2 1.2 0 0 0 1.1-1.7L14 9.2V3"/><path d="M7 15h10"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.2-1.6-1.2-2.8 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+    <symbol id="i-nose" viewBox="0 0 24 24"><path d="M5 9c2-1 3-1 4 0M15 9c1-1 2-1 4 0"/><path d="M5 15c3 0 4-1.5 7-6.5 3 5 4 6.5 7 6.5"/><path d="M8 19c1.4 1 2.6 1.5 4 1.5s2.6-.5 4-1.5"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5M14 10.5V5.5a1.5 1.5 0 0 1 3 0v8c0 4-2.5 7-6.5 7-3 0-4.5-1.6-6-4.4l-1.4-2.6a1.5 1.5 0 0 1 2.5-1.6L8 14"/></symbol>
+    <symbol id="i-tongue" viewBox="0 0 24 24"><path d="M3 9c3 2 15 2 18 0"/><path d="M7 10.5v3.5a5 5 0 0 0 10 0v-3.5"/><path d="M12 11v4"/></symbol>
+    <symbol id="i-micro" viewBox="0 0 24 24"><path d="M5 21h14M8 17.5h8"/><path d="M9.5 3.5h3l.8 7h-4.6z"/><path d="M11 10.5v2.5M14.5 8a6.5 6.5 0 0 1 .5 9.5"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 7.5c-2-2-7.5-2-7.5 4.5 0 5.2 3 9.5 5.2 9.5 1 0 1.5-.6 2.3-.6s1.3.6 2.3.6c2.2 0 5.2-4.3 5.2-9.5 0-6.5-5.5-6.5-7.5-4.5z"/><path d="M12 7.5c0-2.2 1-4 3-4.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></symbol>
+    <symbol id="i-hat" viewBox="0 0 24 24"><path d="M6.5 14.5a4 4 0 1 1 1.8-7.6 4.2 4.2 0 0 1 7.4 0 4 4 0 1 1 1.8 7.6V20h-11z"/><path d="M6.5 17h11"/></symbol>
+    <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21V8"/><path d="M12 8C9 8 8 5.5 8 3c3 0 4 2.5 4 5zM12 8c3 0 4-2.5 4-5-3 0-4 2.5-4 5zM12 13.5c-3 0-4-2.5-4-5 3 0 4 2.5 4 5zM12 13.5c3 0 4-2.5 4-5-3 0-4 2.5-4 5zM12 19c-3 0-4-2.5-4-5 3 0 4 2.5 4 5zM12 19c3 0 4-2.5 4-5-3 0-4 2.5-4 5z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 2M10 2.5h4M12 2.5V5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 12.5h7M9 16.5h7"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2.5 5.5c3-1.2 6.7-1 9.5 1 2.8-2 6.5-2.2 9.5-1v13.5c-3-1.2-6.7-1-9.5 1-2.8-2-6.5-2.2-9.5-1z"/><path d="M12 6.5V20"/></symbol>
+    <symbol id="i-meat" viewBox="0 0 24 24"><path d="M14.5 3.5c3.5 0 6 2.5 6 6 0 5-6 9-11 9-2 0-3-1-3-3 0-5 3-12 8-12z"/><circle cx="14.5" cy="9.5" r="2"/><path d="M6.5 15.5 3 19a1.5 1.5 0 0 0 2 2l3.5-3.5"/></symbol>
+    <symbol id="i-bird" viewBox="0 0 24 24"><path d="M7 7.5a3 3 0 1 1 5.5 1.7L14 11c3 0 6.5 1.5 7 4.5-2.5 0-4 1-5.5 3S11.5 21 9 21c-3 0-5-2.5-5-5.5 0-2 1-3.6 2.4-4.5L7 7.5z"/><path d="M4.5 6 7 7.5"/></symbol>
+    <symbol id="i-fish" viewBox="0 0 24 24"><path d="M2.5 12c3-4.5 7-6 11-6 3.5 0 6 2.5 7.5 6-1.5 3.5-4 6-7.5 6-4 0-8-1.5-11-6z"/><path d="M2.5 12 1 8.5M2.5 12 1 15.5"/><circle cx="16" cy="10.5" r=".8"/></symbol>
+    <symbol id="i-can" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="6.5" ry="2"/><path d="M5.5 5v14c0 1.1 2.9 2 6.5 2s6.5-.9 6.5-2V5"/><path d="M5.5 9.5c0 1.1 2.9 2 6.5 2s6.5-.9 6.5-2"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+
+    <!-- Продукти (flat-lay) -->
+    <symbol id="f-citrus" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" style="fill:var(--sa)"/>
+      <circle cx="50" cy="50" r="39" style="fill:none;stroke:var(--sb);stroke-width:2.5"/>
+      <path d="M50 50L50 14M50 50L75.5 24.5M50 50L86 50M50 50L75.5 75.5M50 50L50 86M50 50L24.5 75.5M50 50L14 50M50 50L24.5 24.5" style="stroke:var(--sb);stroke-width:2.5;stroke-linecap:round"/>
+      <circle cx="50" cy="50" r="4" style="fill:var(--sb)"/>
+    </symbol>
+    <symbol id="f-tomato" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" style="fill:var(--sa)"/>
+      <circle cx="50" cy="50" r="40" style="fill:none;stroke:var(--sb);stroke-width:2"/>
+      <g style="fill:none;stroke:var(--sb);stroke-width:2.2">
+        <ellipse cx="50" cy="29" rx="12" ry="15"/>
+        <ellipse cx="50" cy="29" rx="12" ry="15" transform="rotate(120 50 50)"/>
+        <ellipse cx="50" cy="29" rx="12" ry="15" transform="rotate(240 50 50)"/>
+      </g>
+      <g style="fill:var(--sb)">
+        <circle cx="46" cy="26" r="2.2"/><circle cx="54" cy="32" r="2.2"/><circle cx="50" cy="20" r="2"/>
+        <circle cx="46" cy="26" r="2.2" transform="rotate(120 50 50)"/><circle cx="54" cy="32" r="2.2" transform="rotate(120 50 50)"/>
+        <circle cx="46" cy="26" r="2.2" transform="rotate(240 50 50)"/><circle cx="54" cy="32" r="2.2" transform="rotate(240 50 50)"/>
+      </g>
+    </symbol>
+    <symbol id="f-leaf" viewBox="0 0 100 100">
+      <path d="M50 3C82 25 84 70 50 97C16 70 18 25 50 3Z" style="fill:var(--sa)"/>
+      <path d="M50 10L50 92M50 30L65 21M50 45L69 35M50 60L67 51M50 75L62 68M50 30L35 21M50 45L31 35M50 60L33 51M50 75L38 68" style="fill:none;stroke:var(--sb);stroke-width:2.2;stroke-linecap:round"/>
+    </symbol>
+    <symbol id="f-anise" viewBox="0 0 100 100">
+      <g style="fill:var(--sa)">
+        <ellipse cx="50" cy="25" rx="9" ry="22"/>
+        <ellipse cx="50" cy="25" rx="9" ry="22" transform="rotate(45 50 50)"/>
+        <ellipse cx="50" cy="25" rx="9" ry="22" transform="rotate(90 50 50)"/>
+        <ellipse cx="50" cy="25" rx="9" ry="22" transform="rotate(135 50 50)"/>
+        <ellipse cx="50" cy="25" rx="9" ry="22" transform="rotate(180 50 50)"/>
+        <ellipse cx="50" cy="25" rx="9" ry="22" transform="rotate(225 50 50)"/>
+        <ellipse cx="50" cy="25" rx="9" ry="22" transform="rotate(270 50 50)"/>
+        <ellipse cx="50" cy="25" rx="9" ry="22" transform="rotate(315 50 50)"/>
+      </g>
+      <g style="fill:var(--sb)">
+        <ellipse cx="50" cy="27" rx="3.2" ry="6"/>
+        <ellipse cx="50" cy="27" rx="3.2" ry="6" transform="rotate(45 50 50)"/>
+        <ellipse cx="50" cy="27" rx="3.2" ry="6" transform="rotate(90 50 50)"/>
+        <ellipse cx="50" cy="27" rx="3.2" ry="6" transform="rotate(135 50 50)"/>
+        <ellipse cx="50" cy="27" rx="3.2" ry="6" transform="rotate(180 50 50)"/>
+        <ellipse cx="50" cy="27" rx="3.2" ry="6" transform="rotate(225 50 50)"/>
+        <ellipse cx="50" cy="27" rx="3.2" ry="6" transform="rotate(270 50 50)"/>
+        <ellipse cx="50" cy="27" rx="3.2" ry="6" transform="rotate(315 50 50)"/>
+        <circle cx="50" cy="50" r="6"/>
+      </g>
+    </symbol>
+    <symbol id="f-pepper" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="40" style="fill:var(--sa)"/>
+      <path d="M28 40A25 25 0 0 1 48 24" style="fill:none;stroke:var(--sb);stroke-width:7;stroke-linecap:round"/>
+    </symbol>
+    <symbol id="f-chili" viewBox="0 0 100 100">
+      <path d="M22 28C30 68 58 90 92 86C70 80 46 60 36 24Z" style="fill:var(--sa)"/>
+      <path d="M27 28C23 18 29 9 39 7M24 27C30 22 36 22 40 26" style="fill:none;stroke:var(--sb);stroke-width:5;stroke-linecap:round"/>
+    </symbol>
+    <symbol id="f-mushroom" viewBox="0 0 100 100">
+      <path d="M8 52C8 18 92 18 92 52Z" style="fill:var(--sa)"/>
+      <path d="M38 52L35 88C35 93 65 93 65 88L62 52Z" style="fill:var(--sa)"/>
+      <path d="M20 52L30 40M35 52L40 38M50 52L50 37M65 52L60 38M80 52L70 40" style="fill:none;stroke:var(--sb);stroke-width:2.4;stroke-linecap:round"/>
+    </symbol>
+    <symbol id="f-carrot" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" style="fill:var(--sa)"/>
+      <circle cx="50" cy="50" r="28" style="fill:none;stroke:var(--sb);stroke-width:2.5;stroke-dasharray:4 6"/>
+      <circle cx="50" cy="50" r="11" style="fill:none;stroke:var(--sb);stroke-width:3"/>
+    </symbol>
+    <!-- Тема 2: додаткові іконки -->
+    <symbol id="i-steam" viewBox="0 0 24 24"><path d="M7 21c-2-3 2-5 0-8s2-5 0-8M12 21c-2-3 2-5 0-8s2-5 0-8M17 21c-2-3 2-5 0-8s2-5 0-8"/></symbol>
+    <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 14.5V5a2 2 0 0 0-4 0v9.5a4 4 0 1 0 4 0z"/><path d="M12 9v7.5"/></symbol>
+    <symbol id="i-pan" viewBox="0 0 24 24"><circle cx="9.5" cy="12" r="7"/><path d="M16.5 12h6"/><circle cx="9.5" cy="12" r="2.6"/></symbol>
+    <symbol id="i-magnet" viewBox="0 0 24 24"><path d="M5 3v9a7 7 0 0 0 14 0V3h-4.5v9a2.5 2.5 0 0 1-5 0V3z"/><path d="M5 7.5h4.5M14.5 7.5H19"/></symbol>
+    <symbol id="i-rays" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M5.5 10c1-1.4 2-1.4 3 0s2 1.4 3 0M5.5 14c1-1.4 2-1.4 3 0s2 1.4 3 0M15.5 8v8M18.5 9.5v1M18.5 13.5v1"/></symbol>
+    <symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8"/><path d="M12 10.2C12 6 13 3 15.8 3c2 0 2.1 3-1.2 5.2M13.8 12c4.2 0 7.2 1 7.2 3.8 0 2-3 2.1-5.2-1.2M12 13.8c0 4.2-1 7.2-3.8 7.2-2 0-2.1-3 1.2-5.2M10.2 12C6 12 3 11 3 8.2c0-2 3-2.1 5.2 1.2"/></symbol>
+    <symbol id="i-smoke" viewBox="0 0 24 24"><path d="M8 21c-2.5-2 0-4 2-5.5s2-4-.5-5.5M14 21c-2.5-2 0-4 2-5.5s2-4-.5-5.5M12 6.5c1.5-1 2.5-2.5 1.5-4"/></symbol>
+    <symbol id="i-oven" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="2.5"/><rect x="6" y="9" width="12" height="8.5" rx="1.2"/><path d="M6.5 6.2h1.5M10 6.2h1.5M15 6.2h3"/></symbol>
+    <symbol id="i-grill" viewBox="0 0 24 24"><path d="M3.5 10h17a8.5 8 0 0 1-17 0z"/><path d="M8 17.5l-2 4M16 17.5l2 4M8 6.5c0-1.2 1-1.2 1-2.5M12 6.5c0-1.2 1-1.2 1-2.5M16 6.5c0-1.2 1-1.2 1-2.5"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17l4.2-5.2"/><circle cx="12" cy="17" r="1.3"/><path d="M6 13.5l1 .6M8.6 9.8l.6 1M12 8.5v1.2"/></symbol>
+    <symbol id="i-wok" viewBox="0 0 24 24"><path d="M2.5 10.5h19a9.5 6.5 0 0 1-19 0z"/><path d="M21.5 10.5l1.5-1.5M7 7l.8-2M12 6.5V3.5M17 7l-.8-2"/></symbol>
+    <symbol id="i-air" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/></symbol>
+    <symbol id="i-oil" viewBox="0 0 24 24"><path d="M9 3h6M10 3v3.5c-3 1.3-5 4.3-5 7.8a7 7 0 0 0 14 0c0-3.5-2-6.5-5-7.8V3"/><path d="M8.5 15.5c.6 1.6 2 2.6 3.5 2.6"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></symbol>
+    <symbol id="i-lid" viewBox="0 0 24 24"><path d="M3 13h18M5 13a7 7 0 0 1 14 0M10.5 6h3M12 6v-2"/><path d="M5 16h14v3a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/></symbol>
+
+    <!-- Тема 2: яйце для сковорідки -->
+    <symbol id="f-egg" viewBox="0 0 100 100">
+      <path d="M50 6C70 4 90 18 89 40C97 62 80 92 54 90C28 97 6 78 10 54C3 30 26 8 50 6Z" style="fill:var(--sa)"/>
+      <circle cx="47" cy="47" r="17" style="fill:var(--sb)"/>
+      <circle cx="41" cy="41" r="4.5" style="fill:#FFF8EE;opacity:.7"/>
+    </symbol>
+
+    <!-- Тема 3: додаткові іконки -->
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6h11v10h-11zM13.5 9.5h4l3 3.5V16h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v15M7 20h10M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/><circle cx="12" cy="4" r="1.2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-fridge" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 10h14M8.5 6v1.5M8.5 13v3"/></symbol>
+    <symbol id="i-sieve" viewBox="0 0 24 24"><path d="M3 9h18l-7 7v5l-4-2v-3z"/><path d="M7 5.5h.01M11 4h.01M15 5.5h.01"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6 8v3M9.5 8v4.5M13 8v3M16.5 8v4.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6.5h16M9.5 6.5V4h5v2.5M6 6.5l1 14h10l1-14M10 10.5v6M14 10.5v6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></symbol>
+    <symbol id="i-hook" viewBox="0 0 24 24"><path d="M12 2.5v6M12 8.5a4 4 0 1 1-4 4"/><path d="M8 3h8"/></symbol>
+    <symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 20.5h16V13a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2zM4 15.5c2 1.5 4 1.5 5.3 0 1.4 1.5 4 1.5 5.4 0 1.3 1.5 3.3 1.5 5.3 0M12 11V8"/><path d="M12 8c-1 0-1.5-.8-1.5-1.6S12 4 12 4s1.5 1.6 1.5 2.4S13 8 12 8z"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 7 0 0 1-18 0zM8 21h8"/><path d="M9 8c0-1.2 1-1.2 1-2.5M14 8c0-1.2 1-1.2 1-2.5"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4.5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM16.5 11h1.5a2.5 2.5 0 0 1 0 5h-1.6"/><path d="M8.5 6c0-1.2 1-1.2 1-2.5M12.5 6c0-1.2 1-1.2 1-2.5"/></symbol>
+    <symbol id="i-jar" viewBox="0 0 24 24"><path d="M7.5 3h9M8 3v2.5c-1.6.9-2.5 2.5-2.5 4.3V19a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V9.8c0-1.8-.9-3.4-2.5-4.3V3"/><path d="M5.5 12.5h13"/></symbol>
+    <symbol id="i-bread" viewBox="0 0 24 24"><path d="M4 11a4 4 0 0 1 3-6.5h10A4 4 0 0 1 20 11v8.5H4z"/><path d="M9 9.5l1.5-2M13 9.5l1.5-2"/></symbol>
+
+    <symbol id="f-potato" viewBox="0 0 100 100">
+      <path d="M18 34C30 12 70 8 86 28C98 44 92 72 72 84C50 96 20 88 10 66C4 54 10 44 18 34Z" style="fill:var(--sa)"/>
+      <g style="fill:var(--sb)"><circle cx="34" cy="38" r="3.2"/><circle cx="62" cy="30" r="2.6"/><circle cx="70" cy="60" r="3.2"/><circle cx="40" cy="68" r="2.6"/><circle cx="52" cy="50" r="2.2"/></g>
+    </symbol>
+    <!-- Тема 4: додаткові іконки -->
+    <symbol id="i-boat" viewBox="0 0 24 24"><path d="M3 10.5h15.5c1.8 0 3-1.2 3-2.5M3 10.5c0 4 3 7 7.5 7S18 15 18.5 10.5M3 10.5L1.5 8.5M8 17.5l-1 3h7l-1-3"/></symbol>
+    <symbol id="i-whisk" viewBox="0 0 24 24"><path d="M14.5 9.5 21 3M14.5 9.5c-3 3-7.5 5.5-10 3s0-7 3-10c3-3 6-2.5 7-1.5s1.5 4.5-.5 7.5zM6 12c-1-2 1.5-6 4.5-8M8.5 13.5c-.5-2.5 2.5-6.5 5-8"/></symbol>
+    <symbol id="i-ladle" viewBox="0 0 24 24"><path d="M20.5 3.5 11 13M11 13a5 5 0 1 1-7 0 5 5 0 0 1 7 0z"/></symbol>
+    <symbol id="i-milk" viewBox="0 0 24 24"><path d="M8 2.5h8M8.5 2.5v3L6 9.5V21h12V9.5l-2.5-4v-3"/><path d="M6 13c2-1.5 4 1.5 6 0s4-1.5 6 0"/></symbol>
+    <symbol id="i-butter" viewBox="0 0 24 24"><path d="M3 15.5 8 10h13v5.5zM3 15.5V19h18v-3.5M8 10V7.5l5-2.5h8V10"/></symbol>
+    <symbol id="i-berry" viewBox="0 0 24 24"><circle cx="8.5" cy="14.5" r="4"/><circle cx="15.5" cy="15.5" r="4"/><path d="M12 10.5c0-3 1-5 3.5-7M12 10.5c-2-2-4-2.5-6-2"/></symbol>
+    <symbol id="i-choc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9h14M5 15h14M12 3v18"/></symbol>
+    <symbol id="i-sour" viewBox="0 0 24 24"><path d="M5 8h14l-1.5 12.5a1.5 1.5 0 0 1-1.5 1.5H8a1.5 1.5 0 0 1-1.5-1.5zM4 8h16M7.5 8c0-3 2-5 4.5-5s4.5 2 4.5 5"/></symbol>
+    <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M10 2.5h4M10.5 2.5v4.5c-2 1-3 2.5-3 4.5v9.5h9v-9.5c0-2-1-3.5-3-4.5V2.5"/><path d="M7.5 13h9"/></symbol>
+    <symbol id="i-sieve2" viewBox="0 0 24 24"><path d="M3 8.5a9 7 0 0 0 18 0zM21 8.5l2-1M6.5 12h.01M10 13.5h.01M14 13.5h.01M17.5 12h.01M12 15.5v5"/></symbol>
+    <symbol id="i-citrus2" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 4.5c0 3 0 6 0 8.5M12 4.5c1-2 2.5-2.5 4-2.5"/></symbol>
+    <!-- Тема 5: додаткові іконки -->
+    <symbol id="i-cabbage" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 5c-2 3-2 13 0 16M12 5c2 3 2 13 0 16M5 10c3 1 11 1 14 0M5 16c3-1 11-1 14 0"/></symbol>
+    <symbol id="i-cucumber" viewBox="0 0 24 24"><path d="M5.5 18.5C2 15 4 8 9 5.5s10-2.5 11.5 1-2 9-6 11.5-6.5 3.5-9 .5z"/><path d="M8.5 9.5h.01M12 8h.01M10 13h.01M14 11.5h.01M12.5 15h.01"/></symbol>
+    <symbol id="i-olive" viewBox="0 0 24 24"><ellipse cx="10" cy="14" rx="5" ry="6.5" transform="rotate(-20 10 14)"/><circle cx="11" cy="13" r="1.6"/><path d="M13 7.5c1.5-2.5 4-4 7-4"/></symbol>
+    <symbol id="i-beet" viewBox="0 0 24 24"><path d="M12 9c4 0 7 3 7 6.5S15.5 22 12 22s-7-3-7-6.5S8 9 12 9z"/><path d="M12 9V3M12 9c-1.5-3-4-4.5-6-4.5M12 9c1.5-3 4-4.5 6-4.5"/></symbol>
+    <symbol id="i-noodle" viewBox="0 0 24 24"><path d="M3 12h18a9 7 0 0 1-18 0z"/><path d="M7 12c0-4 2-4 2-8M11 12c0-4 2-4 2-8M15 12c0-4 2-4 2-8"/></symbol>
+    <symbol id="i-shrimp" viewBox="0 0 24 24"><path d="M19 7c-3-3-9-3-12 1s-2 9 2 11c2 1 4 0 4-2s-2-3-3-2"/><path d="M19 7l2-3M19 7l3 0M9 9l-1 3M12 8l0 3M15 8.5l1 2.5"/></symbol>
+
+    <symbol id="f-beet" viewBox="0 0 100 100">
+      <path d="M52 30C76 30 90 46 88 64C86 82 70 94 52 94C34 94 16 82 15 64C14 46 28 30 52 30Z" style="fill:var(--sa)"/>
+      <path d="M52 94c2 4 0 6-2 6" style="fill:none;stroke:var(--sa);stroke-width:3;stroke-linecap:round"/>
+      <path d="M36 52c8-4 24-4 32 0M34 66c10-4 26-4 36 0" style="fill:none;stroke:var(--sb);stroke-width:2.4;stroke-linecap:round;opacity:.6"/>
+      <path d="M50 30C44 18 36 10 26 8C32 16 38 24 48 30M54 30C58 16 66 6 78 4C72 14 64 24 56 30" style="fill:#4C8A55"/>
+    </symbol>
+    <!-- Тема 6: додаткові іконки -->
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M2.5 20.5h19"/><circle cx="5.5" cy="18" r="2.5"/><circle cx="12" cy="15.5" r="5"/><circle cx="19" cy="18.8" r="1.7"/></symbol>
+    <symbol id="i-peeler" viewBox="0 0 24 24"><path d="M3.5 20.5l6.5-6.5"/><path d="M10 14c-1.5-3 0-7 3.5-8.5S20 6 20 8.5s-2.5 5.5-6 6.5c-1.8.5-3 0-4-1z"/><path d="M12.5 12.5l4.5-4.5"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="2.5" y="6" width="15" height="12" rx="2"/><path d="M17.5 10h2.5a1.5 1.5 0 0 1 0 4h-2.5"/><path d="M6 10h5M6 13.5h3"/></symbol>
+    <symbol id="i-tray" viewBox="0 0 24 24"><path d="M2 8.5h20M3.5 8.5l1.5 10h14l1.5-10"/><path d="M7 12.5h10"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6-4.5-4.1 6-.7z"/></symbol>
+    <symbol id="i-fryer" viewBox="0 0 24 24"><rect x="3" y="9" width="13" height="10" rx="1.5"/><path d="M3 12.5h13M3 15.8h13M7.3 9v10M11.7 9v10M16 11.5h5.5"/><path d="M6 6c0-1.2 1-1.2 1-2.5M11 6c0-1.2 1-1.2 1-2.5"/></symbol>
+    <symbol id="i-shroom" viewBox="0 0 24 24"><path d="M2.5 12a9.5 7.5 0 0 1 19 0z"/><path d="M9 12v6.5a3 3 0 0 0 6 0V12"/><path d="M8 8.5h.01M12 6.5h.01M16 8.5h.01"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 8c-3.5-2-8 0-7 5.5S8.5 21.5 12 21.5s6-2.5 7-8-3.5-7.5-7-5.5z"/><path d="M12 8V5.5c0-1.6 1.2-3 3.5-3"/><path d="M9 8.5c1.5 1 4.5 1 6 0"/></symbol>
+    <symbol id="i-grater" viewBox="0 0 24 24"><path d="M7.5 6.5h9L19 21H5z"/><path d="M10 3h4v3.5h-4z"/><path d="M9 10.5h2M13 10.5h2M8.5 14h2M13.5 14h2M8 17.5h2M14 17.5h2"/></symbol>
+    <symbol id="i-claypot" viewBox="0 0 24 24"><path d="M5 10h14l-1.2 8.5a3 3 0 0 1-3 2.5H9.2a3 3 0 0 1-3-2.5z"/><path d="M4 10h16M7 10a5 4 0 0 1 10 0M12 6V4.5"/></symbol>
+    <symbol id="i-salt" viewBox="0 0 24 24"><path d="M7.5 10h9l1 11h-11z"/><path d="M7.5 10a4.5 4.5 0 0 1 9 0"/><path d="M10.5 6.5h.01M13.5 6.5h.01M12 4.5h.01"/></symbol>
+
+    <!-- Тема 6: продукти (flat-lay) -->
+    <symbol id="f-onion" viewBox="0 0 100 100">
+      <path d="M50 16C50 16 53 28 67 38C83 50 86 72 72 85C61 95 39 95 28 85C14 72 17 50 33 38C47 28 50 16 50 16Z" style="fill:var(--sa)"/>
+      <path d="M50 22C42 38 35 60 43 90M50 22C58 38 65 60 57 90M50 22V91" style="fill:none;stroke:var(--sb);stroke-width:2.4;stroke-linecap:round;opacity:.75"/>
+      <path d="M50 17C48 10 50 5 55 2" style="fill:none;stroke:var(--sc,#7A8F3A);stroke-width:4;stroke-linecap:round"/>
+      <path d="M43 92l-3 5M50 93v6M57 92l3 5" style="fill:none;stroke:var(--sb);stroke-width:2.4;stroke-linecap:round"/>
+    </symbol>
+    <!-- болгарський перець: обов'язково з плодоніжкою -->
+    <symbol id="f-bell" viewBox="0 0 100 100">
+      <path d="M50 30C38 21 16 25 17 48C18 66 26 87 38 93C44 96 48 93 50 91C52 93 56 96 62 93C74 87 82 66 83 48C84 25 62 21 50 30Z" style="fill:var(--sa)"/>
+      <path d="M50 34C47 52 47 74 50 90" style="fill:none;stroke:var(--sb);stroke-width:2.4;stroke-linecap:round;opacity:.6"/>
+      <path d="M29 42C25 54 27 68 33 80" style="fill:none;stroke:var(--sb);stroke-width:4;stroke-linecap:round;opacity:.7"/>
+      <path d="M37 30C41 23 59 23 63 30C58 35 42 35 37 30Z" style="fill:var(--sc,#3E7A4A)"/>
+      <path d="M50 28C50 17 54 10 63 7" style="fill:none;stroke:var(--sc,#3E7A4A);stroke-width:6.5;stroke-linecap:round"/>
+    </symbol>
+    <!-- баклажан: з чашолистком і плодоніжкою -->
+    <symbol id="f-eggplant" viewBox="0 0 100 100">
+      <path d="M31 31C41 23 55 29 63 43C72 58 88 66 86 80C84 93 67 97 54 91C40 84 34 68 28 56C22 44 22 37 31 31Z" style="fill:var(--sa)"/>
+      <path d="M44 44C50 58 58 72 70 82" style="fill:none;stroke:var(--sb);stroke-width:4;stroke-linecap:round;opacity:.55"/>
+      <path d="M21 27C28 21 40 22 42 32C37 39 25 40 21 33Z" style="fill:var(--sc,#3E7A4A)"/>
+      <path d="M26 26C22 18 18 13 11 11" style="fill:none;stroke:var(--sc,#3E7A4A);stroke-width:5.5;stroke-linecap:round"/>
+    </symbol>
+    <!-- морква ціла з бадиллям -->
+    <symbol id="f-carrot2" viewBox="0 0 100 100">
+      <path d="M30 22C40 16 52 22 54 32L84 92C86 96 82 98 79 95L28 46C20 38 22 27 30 22Z" style="fill:var(--sa)"/>
+      <path d="M38 38l7-3M47 52l7-4M58 64l6-3M66 76l5-3" style="fill:none;stroke:var(--sb);stroke-width:2.6;stroke-linecap:round"/>
+      <path d="M33 22C28 12 22 6 12 4M36 21C36 10 40 4 46 0M31 25C22 22 12 22 4 26" style="fill:none;stroke:var(--sc,#3E7A4A);stroke-width:4.5;stroke-linecap:round"/>
+    </symbol>
+    <symbol id="f-cabbage" viewBox="0 0 100 100">
+      <circle cx="50" cy="52" r="42" style="fill:var(--sa)"/>
+      <path d="M50 12C38 34 38 72 50 94M50 12C62 34 62 72 50 94" style="fill:none;stroke:var(--sb);stroke-width:2.6;stroke-linecap:round"/>
+      <path d="M12 44C24 34 36 38 42 52M88 44C76 34 64 38 58 52M20 76C30 66 38 68 44 76M80 76C70 66 62 68 56 76" style="fill:none;stroke:var(--sb);stroke-width:2.2;stroke-linecap:round;opacity:.8"/>
+    </symbol>
+    <!-- Тема 7: додаткові іконки -->
+    <symbol id="i-cleaver" viewBox="0 0 24 24"><path d="M3 5h12v9H5a2 2 0 0 1-2-2z"/><path d="M15 9.5h2.5l3.5 9-2 1-3.5-8"/><circle cx="6" cy="8" r="1"/></symbol>
+    <symbol id="i-bone" viewBox="0 0 24 24"><path d="M7.5 9.5l7 7"/><path d="M8.6 10.6A2.6 2.6 0 1 1 5.7 7.7a2.6 2.6 0 1 1 3.9-2.9 2.6 2.6 0 0 1-1 5.8zM15.4 13.4a2.6 2.6 0 1 1 2.9 2.9 2.6 2.6 0 1 1-3.9 2.9 2.6 2.6 0 0 1 1-5.8z"/></symbol>
+    <symbol id="i-mincer" viewBox="0 0 24 24"><path d="M5 8h10v6a5 5 0 0 1-10 0z"/><path d="M8 8V4h4v4M15 11h3l2 6M7 19l-1 2M13 19l1 2"/><path d="M8 14h4"/></symbol>
+    <symbol id="i-hammer" viewBox="0 0 24 24"><rect x="3" y="4" width="11" height="6" rx="1.5"/><path d="M5 4v6M7.5 4v6M10 4v6M12.5 4v6"/><path d="M14 7h3l4 13-2 1-4-11"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+    <symbol id="i-needle" viewBox="0 0 24 24"><path d="M4 20 17 7"/><path d="M17 7l3-3"/><circle cx="19.5" cy="4.5" r="1.5"/><path d="M6.5 15.5l2 2"/></symbol>
+    <symbol id="i-stamp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><path d="M12 7v10M7 12h10"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15z"/><path d="M5 19 14 10M10 14.5h-3M13 11.5V9"/></symbol>
+    <symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/></symbol>
+
+    <!-- Тема 7: продукти (flat-lay) -->
+    <symbol id="f-steak" viewBox="0 0 100 100">
+      <path d="M18 32C28 12 62 6 80 18C95 28 96 56 86 72C74 92 40 96 23 84C6 72 6 48 18 32Z" style="fill:var(--sb)"/>
+      <path d="M24 35C33 18 61 13 76 23C89 32 90 55 81 68C71 85 42 88 28 78C14 68 14 48 24 35Z" style="fill:var(--sa)"/>
+      <path d="M34 40C44 46 52 40 60 46M40 60C50 54 58 62 68 56M30 52C36 56 40 50 46 54" style="fill:none;stroke:var(--sb);stroke-width:2.4;stroke-linecap:round;opacity:.75"/>
+      <path d="M58 30C66 30 70 36 66 42C62 48 54 46 54 40C54 34 54 30 58 30Z" style="fill:var(--sb);opacity:.9"/>
+    </symbol>
+    <symbol id="f-bone" viewBox="0 0 100 100">
+      <g transform="rotate(-40 50 50)" style="fill:var(--sa)">
+        <rect x="24" y="41" width="52" height="18" rx="9"/>
+        <circle cx="22" cy="39" r="11"/><circle cx="22" cy="61" r="11"/><circle cx="78" cy="39" r="11"/><circle cx="78" cy="61" r="11"/>
+      </g>
+      <path d="M36 62L62 36" style="fill:none;stroke:var(--sb);stroke-width:3;stroke-linecap:round;opacity:.7"/>
+    </symbol>
+    <symbol id="f-patty" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="52" rx="42" ry="32" style="fill:var(--sa)"/>
+      <path d="M22 44H78M18 56H82M26 68H74" style="fill:none;stroke:var(--sb);stroke-width:4;stroke-linecap:round;opacity:.55"/>
+      <g style="fill:var(--sb);opacity:.8"><circle cx="34" cy="38" r="2.4"/><circle cx="60" cy="34" r="2"/><circle cx="70" cy="62" r="2.4"/><circle cx="40" cy="62" r="2"/><circle cx="52" cy="50" r="2"/></g>
+    </symbol>
+    <symbol id="f-sausage" viewBox="0 0 100 100">
+      <path d="M18 72C26 34 62 22 84 38" style="fill:none;stroke:var(--sa);stroke-width:22;stroke-linecap:round"/>
+      <path d="M26 62C34 42 54 34 70 36" style="fill:none;stroke:var(--sb);stroke-width:4;stroke-linecap:round;opacity:.7"/>
+      <path d="M10 82l4-5M92 32l-5 3" style="fill:none;stroke:var(--sb);stroke-width:3;stroke-linecap:round"/>
+    </symbol>
+    <symbol id="f-garlic" viewBox="0 0 100 100">
+      <path d="M50 14C50 14 54 30 68 38C84 48 86 74 70 86C60 94 40 94 30 86C14 74 16 48 32 38C46 30 50 14 50 14Z" style="fill:var(--sa)"/>
+      <path d="M50 22C40 40 38 66 46 90M50 22C60 40 62 66 54 90M36 44C28 58 30 76 38 88M64 44C72 58 70 76 62 88" style="fill:none;stroke:var(--sb);stroke-width:2.2;stroke-linecap:round"/>
+      <path d="M50 16V4" style="fill:none;stroke:var(--sb);stroke-width:4;stroke-linecap:round"/>
+    </symbol>
+    <symbol id="f-sprig" viewBox="0 0 100 100">
+      <path d="M22 90C40 66 58 38 80 8" style="fill:none;stroke:var(--sb);stroke-width:3.4;stroke-linecap:round"/>
+      <g style="fill:var(--sa)">
+        <ellipse cx="30" cy="70" rx="4" ry="12" transform="rotate(-60 30 70)"/><ellipse cx="38" cy="74" rx="4" ry="12" transform="rotate(30 38 74)"/>
+        <ellipse cx="40" cy="56" rx="4" ry="12" transform="rotate(-60 40 56)"/><ellipse cx="48" cy="60" rx="4" ry="12" transform="rotate(30 48 60)"/>
+        <ellipse cx="50" cy="42" rx="4" ry="12" transform="rotate(-60 50 42)"/><ellipse cx="58" cy="46" rx="4" ry="12" transform="rotate(30 58 46)"/>
+        <ellipse cx="60" cy="28" rx="4" ry="11" transform="rotate(-60 60 28)"/><ellipse cx="68" cy="32" rx="4" ry="11" transform="rotate(30 68 32)"/>
+        <ellipse cx="74" cy="16" rx="3.5" ry="9" transform="rotate(-20 74 16)"/>
+      </g>
+    </symbol>
+    <!-- Тема 8: додаткові іконки -->
+    <symbol id="i-shell" viewBox="0 0 24 24"><path d="M12 3c5 3 7 9 5 15-1 3-9 3-10 0C5 12 7 6 12 3z"/><path d="M9.5 9c1.5-1 3.5-1 5 0M8.5 13c2-1.2 5-1.2 7 0M8.5 17c2-1 5-1 7 0"/></symbol>
+    <symbol id="i-squid" viewBox="0 0 24 24"><path d="M12 2c3 3 3.5 7 3 11H9c-.5-4 0-8 3-11z"/><path d="M9 6 6.5 8.5 9 9.5M15 6l2.5 2.5L15 9.5"/><path d="M9.5 13c-.5 3-2 5-3.5 7M11 13c0 3-.5 5-1 8M13 13c0 3 .5 5 1 8M14.5 13c.5 3 2 5 3.5 7"/></symbol>
+    <symbol id="i-fillet" viewBox="0 0 24 24"><path d="M3 12c4-5 14-5 18 0-4 5-14 5-18 0z"/><path d="M7 10.5v3M10 10v4M13 10v4M16 10.5v3"/></symbol>
+    <symbol id="i-wave2" viewBox="0 0 24 24"><path d="M2 8c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5-.5M2 13c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5-.5M2 18c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5-.5"/></symbol>
+    <symbol id="i-salt2" viewBox="0 0 24 24"><path d="M7.5 10h9l1 11h-11z"/><path d="M7.5 10a4.5 4.5 0 0 1 9 0"/><path d="M10.5 6.5h.01M13.5 6.5h.01M12 4.5h.01"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9"/></symbol>
+
+    <!-- Тема 8: продукти (flat-lay) -->
+    <symbol id="f-fish" viewBox="0 0 100 100">
+      <path d="M6 50C18 30 46 22 68 34L92 18C89 36 89 64 92 82L68 66C46 78 18 70 6 50Z" style="fill:var(--sa)"/>
+      <path d="M44 34C48 24 58 22 64 30" style="fill:var(--sa);stroke:var(--sb);stroke-width:2;opacity:.9"/>
+      <path d="M28 37C33 45 33 55 28 63" style="fill:none;stroke:var(--sb);stroke-width:2.6;stroke-linecap:round"/>
+      <g style="fill:none;stroke:var(--sb);stroke-width:2;stroke-linecap:round;opacity:.6"><path d="M38 44a5 5 0 0 1 9 0M48 44a5 5 0 0 1 9 0M43 52a5 5 0 0 1 9 0M53 52a5 5 0 0 1 9 0M38 60a5 5 0 0 1 9 0M48 60a5 5 0 0 1 9 0"/></g>
+      <circle cx="18" cy="46" r="3.6" style="fill:var(--sb)"/>
+      <path d="M76 30L86 24M76 70L86 76" style="fill:none;stroke:var(--sb);stroke-width:2;stroke-linecap:round;opacity:.6"/>
+    </symbol>
+    <symbol id="f-shrimp" viewBox="0 0 100 100">
+      <path d="M68 20C86 30 88 58 74 72C60 86 36 84 28 70" style="fill:none;stroke:var(--sa);stroke-width:18;stroke-linecap:round"/>
+      <path d="M74 32L62 40M80 48L66 50M78 64L64 60M66 76L58 66M50 80L48 68" style="fill:none;stroke:var(--sb);stroke-width:2.6;stroke-linecap:round"/>
+      <path d="M28 70L12 62L16 78L10 88L28 80Z" style="fill:var(--sa)"/>
+      <circle cx="70" cy="22" r="3" style="fill:var(--sb)"/>
+      <path d="M66 14C56 4 40 4 30 10M70 14C66 4 54 0 44 2" style="fill:none;stroke:var(--sa);stroke-width:2;stroke-linecap:round"/>
+    </symbol>
+    <symbol id="f-shell" viewBox="0 0 100 100">
+      <path d="M50 6C72 18 82 50 72 80C66 96 34 96 28 80C18 50 28 18 50 6Z" style="fill:var(--sa)"/>
+      <g style="fill:none;stroke:var(--sb);stroke-width:2.4;stroke-linecap:round;opacity:.7"><path d="M36 30C44 26 56 26 64 30M30 48C42 42 58 42 70 48M28 66C40 60 60 60 72 66M32 82C42 78 58 78 68 82"/></g>
+    </symbol>
+    <symbol id="f-squid" viewBox="0 0 100 100">
+      <path d="M50 4C66 18 68 42 64 60H36C32 42 34 18 50 4Z" style="fill:var(--sa)"/>
+      <path d="M38 18L24 30L38 34ZM62 18L76 30L62 34Z" style="fill:var(--sa)"/>
+      <g style="fill:none;stroke:var(--sa);stroke-width:4.5;stroke-linecap:round"><path d="M38 60C34 72 28 80 24 94M44 60C42 74 40 84 40 96M50 60V96M56 60C58 74 60 84 60 96M62 60C66 72 72 80 76 94"/></g>
+      <circle cx="43" cy="54" r="3" style="fill:var(--sb)"/><circle cx="57" cy="54" r="3" style="fill:var(--sb)"/>
+    </symbol>
+
+    <!-- Тема 9: яйця та сир -->
+    <symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 2.5c4 0 7.5 7 7.5 11.5a7.5 7.5 0 0 1-15 0C4.500 9.500 8 2.5 12 2.5z"/><path d="M8.5 14a3.500 3.500 0 0 0 3 3.5"/></symbol>
+    <symbol id="f-shellegg" viewBox="0 0 100 100">
+      <path d="M50 4C71 4 86 40 86 62C86 83 70 96 50 96C30 96 14 83 14 62C14 40 29 4 50 4Z" style="fill:var(--sa)"/>
+      <path d="M28 52C30 36 37 22 45 17" style="fill:none;stroke:var(--sb);stroke-width:5;stroke-linecap:round"/>
+    </symbol>
+    <symbol id="f-halfegg" viewBox="0 0 100 100">
+      <path d="M50 4C71 4 86 40 86 62C86 83 70 96 50 96C30 96 14 83 14 62C14 40 29 4 50 4Z" style="fill:var(--sa)"/>
+      <circle cx="50" cy="62" r="23" style="fill:var(--sb)"/>
+      <circle cx="42" cy="54" r="5.5" style="fill:#FFF8EE;opacity:.6"/>
+    </symbol>
+    <symbol id="f-varenyk" viewBox="0 0 100 100">
+      <path d="M6 66C8 34 28 18 50 18C72 18 92 34 94 66C80 80 20 80 6 66Z" style="fill:var(--sa)"/>
+      <path d="M12 64C16 41 31 28 50 28C69 28 84 41 88 64" style="fill:none;stroke:var(--sb);stroke-width:5;stroke-linecap:round;stroke-dasharray:1 9"/>
+    </symbol>
+    <symbol id="f-curd" viewBox="0 0 100 100">
+      <g style="fill:var(--sa)">
+        <circle cx="30" cy="52" r="15"/><circle cx="50" cy="40" r="19"/><circle cx="71" cy="51" r="15"/><circle cx="40" cy="56" r="14"/><circle cx="61" cy="56" r="14"/>
+      </g>
+      <g style="fill:var(--sb)"><circle cx="42" cy="38" r="2.6"/><circle cx="59" cy="33" r="2.2"/><circle cx="67" cy="49" r="2.6"/><circle cx="31" cy="52" r="2.2"/><circle cx="51" cy="50" r="2.4"/></g>
+      <path d="M8 60H92C90 80 72 92 50 92C28 92 10 80 8 60Z" style="fill:var(--sb)"/>
+    </symbol>
+    <!-- Тема 10 -->
+    <symbol id="f-canape" viewBox="0 0 100 100">
+      <rect x="12" y="20" width="76" height="64" rx="16" style="fill:var(--sa)"/>
+      <circle cx="40" cy="48" r="17" style="fill:var(--sb)"/><circle cx="64" cy="60" r="12" style="fill:var(--sb);opacity:.75"/>
+      <circle cx="63" cy="38" r="6" style="fill:#2F7A4A"/>
+    </symbol>
+    <symbol id="f-cuke" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" style="fill:var(--sb)"/><circle cx="50" cy="50" r="37" style="fill:var(--sa)"/>
+      <g style="fill:var(--sb)"><ellipse cx="50" cy="31" rx="3.5" ry="6"/><ellipse cx="50" cy="69" rx="3.5" ry="6"/><ellipse cx="33" cy="41" rx="3.5" ry="6" transform="rotate(-60 33 41)"/><ellipse cx="67" cy="59" rx="3.5" ry="6" transform="rotate(-60 67 59)"/><ellipse cx="33" cy="60" rx="3.5" ry="6" transform="rotate(60 33 60)"/><ellipse cx="67" cy="40" rx="3.5" ry="6" transform="rotate(60 67 40)"/></g>
+    </symbol>
+    <!-- Тема 11 -->
+    <symbol id="f-cherry" viewBox="0 0 100 100">
+      <path d="M32 60C40 34 56 18 74 8M68 62C66 40 68 24 74 8" style="fill:none;stroke:var(--sb);stroke-width:4;stroke-linecap:round"/>
+      <circle cx="30" cy="70" r="22" style="fill:var(--sa)"/><circle cx="70" cy="74" r="21" style="fill:var(--sa)"/>
+      <circle cx="23" cy="63" r="5" style="fill:#fff;opacity:.45"/><circle cx="63" cy="67" r="5" style="fill:#fff;opacity:.45"/>
+    </symbol>
+    <symbol id="f-straw" viewBox="0 0 100 100">
+      <path d="M50 96C22 78 8 52 14 36C20 20 38 22 50 28C62 22 80 20 86 36C92 52 78 78 50 96Z" style="fill:var(--sa)"/>
+      <path d="M50 30L32 14L47 18L50 4L54 18L68 14Z" style="fill:var(--sb)"/>
+      <g style="fill:#FFF1C9"><circle cx="34" cy="45" r="2.6"/><circle cx="52" cy="48" r="2.6"/><circle cx="68" cy="44" r="2.6"/><circle cx="43" cy="62" r="2.6"/><circle cx="61" cy="64" r="2.6"/><circle cx="51" cy="78" r="2.6"/></g>
+    </symbol>
+    <symbol id="f-jelly" viewBox="0 0 100 100">
+      <path d="M14 78C16 44 28 22 50 22C72 22 84 44 86 78Z" style="fill:var(--sa)"/>
+      <path d="M28 76C29 52 36 36 46 30M50 76V30M72 76C71 52 64 36 54 30" style="fill:none;stroke:var(--sb);stroke-width:4;stroke-linecap:round;opacity:.7"/>
+      <rect x="8" y="76" width="84" height="12" rx="6" style="fill:var(--sb)"/>
+    </symbol>
+    <!-- Тема 12 -->
+    <symbol id="f-bun" viewBox="0 0 100 100">
+      <path d="M8 66C8 34 28 18 50 18C72 18 92 34 92 66C92 80 74 84 50 84C26 84 8 80 8 66Z" style="fill:var(--sa)"/>
+      <path d="M30 40C38 30 48 28 58 31M24 56C34 44 56 40 74 48" style="fill:none;stroke:var(--sb);stroke-width:5;stroke-linecap:round"/>
+    </symbol>
+    <symbol id="f-spike" viewBox="0 0 100 100">
+      <path d="M50 96V40" style="fill:none;stroke:var(--sb);stroke-width:4;stroke-linecap:round"/>
+      <g style="fill:var(--sa)">
+        <ellipse cx="50" cy="16" rx="7" ry="14"/>
+        <ellipse cx="38" cy="32" rx="7" ry="14" transform="rotate(-38 38 32)"/><ellipse cx="62" cy="32" rx="7" ry="14" transform="rotate(38 62 32)"/>
+        <ellipse cx="38" cy="50" rx="7" ry="14" transform="rotate(-38 38 50)"/><ellipse cx="62" cy="50" rx="7" ry="14" transform="rotate(38 62 50)"/>
+        <ellipse cx="38" cy="68" rx="7" ry="14" transform="rotate(-38 38 68)"/><ellipse cx="62" cy="68" rx="7" ry="14" transform="rotate(38 62 68)"/>
+      </g>
+    </symbol>
+    <!-- Тема 13 -->
+    <symbol id="f-cupcake" viewBox="0 0 100 100">
+      <path d="M22 56H78L70 94H30Z" style="fill:var(--sb)"/>
+      <path d="M36 60L40 90M50 60V90M64 60L60 90" style="fill:none;stroke:var(--sa);stroke-width:3;opacity:.5"/>
+      <path d="M16 56C14 42 26 36 34 38C32 26 42 20 50 22C48 14 56 8 64 12C60 18 68 24 66 32C76 30 86 42 82 56Z" style="fill:var(--sa)"/>
+    </symbol>
+    <!-- Тема 16 -->
+    <symbol id="f-badge" viewBox="0 0 100 100">
+      <path d="M32 62L22 96L38 88L48 98L54 66ZM68 62L78 96L62 88L52 98L46 66Z" style="fill:var(--sb)"/>
+      <circle cx="50" cy="42" r="38" style="fill:var(--sa)"/><circle cx="50" cy="42" r="27" style="fill:none;stroke:var(--sb);stroke-width:3;stroke-dasharray:3 5"/>
+      <path d="M36 43L46 53L65 31" style="fill:none;stroke:var(--sb);stroke-width:7;stroke-linecap:round;stroke-linejoin:round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="slides-wrapper" id="deck">
+
+  <!-- Паралакс-фон: 3 шари «продуктів» на різній глибині (генерується в JS) -->
+  <div class="px-bg" id="pxBg" aria-hidden="true"></div>
+
+  <!-- 1 · ТИТУЛ -->
+  <section class="slide" data-theme="ice">
+<div class="cover"><div><div class="kicker anim">Лекція · Тема 16</div><h1 class="anim" style="font-size:50px;line-height:1.08">Управління якістю продукції</h1><div class="hand anim">складові, показники, методи оцінки та планування</div><div class="hint anim">← → · клік · свайп · F — на весь екран</div></div><div class="plate-wrap anim"><div class="plate" data-depth="0.5"></div><div class="food" data-depth="1.2" style="left:160px;top:125px;width:250px;height:250px;rotate:0deg;--sa:#F2AE2E;--sb:#8A3A1E"><svg viewBox="0 0 100 100"><use href="#f-badge"/></svg></div><div class="food" data-depth="1.5" style="left:90px;top:325px;width:120px;height:120px;rotate:0deg;--sa:#E14B31;--sb:#FFD2C2"><svg viewBox="0 0 100 100"><use href="#f-tomato"/></svg></div><div class="food" data-depth="1.4" style="left:350px;top:310px;width:130px;height:130px;rotate:0deg;--sa:#F6C64A;--sb:#FFF0B8"><svg viewBox="0 0 100 100"><use href="#f-citrus"/></svg></div><div class="food" data-depth="1.9" style="left:100px;top:140px;width:90px;height:90px;rotate:-48deg;--sa:#4C8A55;--sb:#9CCB98"><svg viewBox="0 0 100 100"><use href="#f-leaf"/></svg></div><div class="food" data-depth="1.8" style="left:255px;top:385px;width:100px;height:100px;rotate:20deg;--sa:#FFF6EA;--sb:#F2AE2E"><svg viewBox="0 0 100 100"><use href="#f-halfegg"/></svg></div><div class="food" data-depth="2.6" style="left:410px;top:40px;width:130px;height:130px;rotate:20deg;--sa:#C9812E;--sb:#F6D08A"><svg viewBox="0 0 100 100"><use href="#f-bun"/></svg></div><div class="food" data-depth="2.8" style="left:0px;top:420px;width:130px;height:130px;rotate:-20deg;--sa:#6FAE6A;--sb:#CBE3C0"><svg viewBox="0 0 100 100"><use href="#f-sprig"/></svg></div></div></div>
+  </section>
+
+  <!-- 2 · ПЛАН -->
+  <section class="slide" data-theme="cream">
+  <!-- авторський слайд: тема 16 -->
+<div class="slide-head"><span class="tag">Зміст лекції</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:16px">Три сходинки — <span class="acc">від властивості до управління</span></h2>
+<div class="s16-stairs"><div class="s16-step anim" style="background:var(--c-ice);height:230px"><div class="big-num">01</div><span class="stk pop" style="background:rgba(255,246,234,.2);box-shadow:none"><svg><use href="#i-box"/></svg></span><div><h3>Складові якості</h3><p>фактори, властивості, чотири види показників</p></div></div><div class="s16-step anim" style="background:var(--c-plum);height:310px"><div class="big-num">02</div><span class="stk pop" style="background:rgba(255,246,234,.2);box-shadow:none"><svg><use href="#i-gauge"/></svg></span><div><h3>Методи і показники оцінки якості</h3><p>від диференційного методу до органолептики</p></div></div><div class="s16-step anim" style="background:var(--c-herb);height:390px"><div class="big-num">03</div><span class="stk pop" style="background:rgba(255,246,234,.2);box-shadow:none"><svg><use href="#i-shield"/></svg></span><div><h3>Планування та забезпечення якості</h3><p>завдання, керування, документація</p></div></div></div>
+  </section>
+
+  <!-- 3 · РОЗДІЛЮВАЧ 01 -->
+  <section class="slide" data-theme="ice">
+<div class="divider"><div><div class="big-num anim">01</div><h1 class="anim" style="font-size:56px">Складові якості</h1><div class="hand anim">якість починається ще з рецептури</div><div class="inside anim"><span>фактори</span><span>визначення</span><span>властивості</span><span>4 показники</span><span>базові значення</span></div></div><div class="hero anim" data-depth="1.4"><svg viewBox="0 0 100 100" class="sway" style="--sa:#F2AE2E;--sb:#8A3A1E"><use href="#f-badge"/></svg></div></div>
+  </section>
+
+  <!-- 4 · 01 · Формування -->
+  <section class="slide" data-theme="ice-cream">
+  <!-- авторський слайд: тема 16 -->
+<div class="slide-head"><span class="tag">01 · Формування</span><span class="slide-no"></span></div>
+<div class="ring-grid" style="grid-template-columns:390px 1fr;gap:20px"><div><h2 class="anim">Де народжується <span class="acc">якість</span></h2><div class="soft-row anim" style="font-size:14px;line-height:1.5;margin-top:10px">Невдала рецептура чи невідпрацьована технологія <b>не дадуть якісної продукції</b> в масовому виробництві навіть за доброї сировини й високої кваліфікації.</div><div class="soft-row anim" style="font-size:14px;line-height:1.5;margin-top:10px"><b>Одна незадовільно виконана операція</b> може зіпсувати всю іншу роботу — контролюють і весь процес, і проміжні операції.</div><div class="hand anim" style="margin-top:20px">шість стадій ↻</div></div><div class="ring anim" style="width:690px"><svg viewBox="0 0 690 480" aria-hidden="true"><path class="draw" d="M285.5 113.5A142 142 0 0 1 414.5 113.5" fill="none" stroke="#C8432A" stroke-width="48" stroke-linecap="butt"/><text x="350.0" y="104.0" text-anchor="middle" style="font-family:var(--font-display);font-weight:800;font-size:17px;fill:#FFF6EA">1</text><path class="draw" d="M427.3 120.9A142 142 0 0 1 491.8 232.6" fill="none" stroke="#2F7A4A" stroke-width="48" stroke-linecap="butt"/><text x="473.0" y="175.0" text-anchor="middle" style="font-family:var(--font-display);font-weight:800;font-size:17px;fill:#FFF6EA">2</text><path class="draw" d="M491.8 247.4A142 142 0 0 1 427.3 359.1" fill="none" stroke="#C98A12" stroke-width="48" stroke-linecap="butt"/><text x="473.0" y="317.0" text-anchor="middle" style="font-family:var(--font-display);font-weight:800;font-size:17px;fill:#FFF6EA">3</text><path class="draw" d="M414.5 366.5A142 142 0 0 1 285.5 366.5" fill="none" stroke="#2E6F95" stroke-width="48" stroke-linecap="butt"/><text x="350.0" y="388.0" text-anchor="middle" style="font-family:var(--font-display);font-weight:800;font-size:17px;fill:#FFF6EA">4</text><path class="draw" d="M272.7 359.1A142 142 0 0 1 208.2 247.4" fill="none" stroke="#7B3F86" stroke-width="48" stroke-linecap="butt"/><text x="227.0" y="317.0" text-anchor="middle" style="font-family:var(--font-display);font-weight:800;font-size:17px;fill:#FFF6EA">5</text><path class="draw" d="M208.2 232.6A142 142 0 0 1 272.7 120.9" fill="none" stroke="#B5355E" stroke-width="48" stroke-linecap="butt"/><text x="227.0" y="175.0" text-anchor="middle" style="font-family:var(--font-display);font-weight:800;font-size:17px;fill:#FFF6EA">6</text></svg><div class="lbl" style="left:255px;top:4px;width:190px;text-align:center;font-size:15px">Розробка<br><span class="s16-sub">формується</span></div><div class="lbl" style="left:504px;top:100px;width:190px;text-align:left;font-size:15px">Документація<br><span class="s16-sub">закладається</span></div><div class="lbl" style="left:504px;top:336px;width:190px;text-align:left;font-size:15px">Виробництво<br><span class="s16-sub">забезпечується</span></div><div class="lbl" style="left:255px;top:432px;width:190px;text-align:center;font-size:15px">Зберігання<br><span class="s16-sub">підтримується</span></div><div class="lbl" style="left:6px;top:336px;width:190px;text-align:right;font-size:15px">Транспортування<br><span class="s16-sub">підтримується</span></div><div class="lbl" style="left:6px;top:100px;width:190px;text-align:right;font-size:15px">Реалізація<br><span class="s16-sub">підтримується</span></div><div class="center"><div class="big-num" style="font-size:30px">ЯКІСТЬ</div></div></div></div>
+  </section>
+
+  <!-- 5 · 01 · Фактори -->
+  <section class="slide" data-theme="ice-cream">
+<div class="slide-head"><span class="tag">01 · Фактори</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Від чого <span class="acc">залежить якість</span></h2>
+<div class="assort withic" style="grid-template-columns:repeat(3,1fr);gap:10px;margin-top:0px"><div class="anim"><span class="stk"><svg><use href="#i-doc"/></svg></span><h3>Вимоги документації</h3><p style="font-size:14.5px">чіткість вимог у нормативно-технічній документації</p></div><div class="anim"><span class="stk"><svg><use href="#i-box"/></svg></span><h3>Сировина</h3><p style="font-size:14.5px">якість первинної сировини й напівфабрикатів</p></div><div class="anim"><span class="stk"><svg><use href="#i-flask"/></svg></span><h3>Рецептура і технологія</h3><p style="font-size:14.5px">їх досконалість</p></div><div class="anim"><span class="stk"><svg><use href="#i-check"/></svg></span><h3>Дисципліна</h3><p style="font-size:14.5px">дотримання технологічної дисципліни</p></div><div class="anim"><span class="stk"><svg><use href="#i-gear"/></svg></span><h3>Оснащення</h3><p style="font-size:14.5px">рівень технічної оснащеності</p></div><div class="anim"><span class="stk"><svg><use href="#i-hat"/></svg></span><h3>Кадри</h3><p style="font-size:14.5px">кваліфікація</p></div><div class="anim"><span class="stk"><svg><use href="#i-sort"/></svg></span><h3>Організація</h3><p style="font-size:14.5px">виробництва й обслуговування</p></div><div class="anim"><span class="stk"><svg><use href="#i-eye"/></svg></span><h3>Контроль</h3><p style="font-size:14.5px">ефективність на всіх стадіях</p></div><div class="anim"><span class="stk"><svg><use href="#i-star"/></svg></span><h3>Стимулювання</h3><p style="font-size:14.5px">випуску високоякісної продукції</p></div></div>
+<div class="anim" style="display:grid;grid-template-columns:repeat(1,1fr);gap:12px;margin-top:14px"><div class="soft-row" style="font-size:14.5px;line-height:1.5"><b>Для стабільної якості:</b> технічне оснащення, автоматизація процесів, удосконалення господарського механізму управління якістю.</div></div>
+  </section>
+
+  <!-- 6 · 01 · Визначення -->
+  <section class="slide" data-theme="ice-cream">
+  <!-- авторський слайд: тема 16 -->
+<div class="slide-head"><span class="tag">01 · Визначення</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:66px">Що таке <span class="acc">якість продукції</span></h2>
+<div class="tabs"><div class="card tabcard anim" style="min-height:330px;display:flex;flex-direction:column"><div class="tab">Погляд I</div><h3 style="min-height:56px">Загальне</h3><p style="font-size:17px;line-height:1.55;font-weight:600;margin:0">Сукупність властивостей, що обумовлюють придатність продукції задовольняти певні потреби відповідно до призначення.</p><p class="small muted" style="margin:auto 0 0;padding-top:12px;border-top:1.5px dashed var(--soft)">Продукція — результат праці з корисними властивостями, отриманий у певному місці за певний час для задоволення суспільних чи особистих потреб.</p></div><div class="card tabcard anim" style="min-height:330px;display:flex;flex-direction:column"><div class="tab" style="left:60px">Погляд II</div><h3 style="min-height:56px">У ресторанному господарстві</h3><p style="font-size:17px;line-height:1.55;font-weight:600;margin:0">Сукупність властивостей, що забезпечують нормальну життєдіяльність організму — потреби в їжі й енергії.</p><p class="small muted" style="margin:auto 0 0;padding-top:12px;border-top:1.5px dashed var(--soft)">З урахуванням правил раціонального харчування.</p></div><div class="card tabcard anim" style="min-height:330px;display:flex;flex-direction:column"><div class="tab" style="left:120px">Погляд III</div><h3 style="min-height:56px">Через характеристики</h3><p style="font-size:17px;line-height:1.55;font-weight:600;margin:0">Сукупність технічних, технологічних і експлуатаційних характеристик, за якими продукція відповідає вимогам споживача.</p><p class="small muted" style="margin:auto 0 0;padding-top:12px;border-top:1.5px dashed var(--soft)">Вимірювати якість — визначати ступінь відповідності цим характеристикам.</p></div></div>
+  </section>
+
+  <!-- 7 · 01 · Властивість і показник -->
+  <section class="slide" data-theme="ice-cream">
+<div class="slide-head"><span class="tag">01 · Властивість і показник</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Властивість, ознака, <span class="acc">показник</span></h2>
+<div class="cuts-t one" style="grid-template-columns:repeat(1,1fr);margin-top:0px"><div class="anim" style="grid-template-columns:180px 1fr"><b>Властивість</b><span style="font-size:14.5px">особливість, що виявляється при створенні, експлуатації чи споживанні; відрізняє види продукції</span></div><div class="anim" style="grid-template-columns:180px 1fr"><b>Прості</b><span style="font-size:14.5px">смак, зовнішній вигляд, колір</span></div><div class="anim" style="grid-template-columns:180px 1fr"><b>Складні</b><span style="font-size:14.5px">перетравленість, засвоюваність, калорійність та ін.</span></div><div class="anim" style="grid-template-columns:180px 1fr"><b>Показник якості</b><span style="font-size:14.5px">кількісна характеристика властивостей за певних умов; у ккал, відсотках, балах</span></div><div class="anim" style="grid-template-columns:180px 1fr"><b>Назва і значення</b><span style="font-size:14.5px">назва (вологість, зольність, обсіменіння, пружність, в’язкість) та числове значення, що залежить від умов</span></div><div class="anim" style="grid-template-columns:180px 1fr"><b>Якісні ознаки</b><span style="font-size:14.5px">колір, форма виробу, спосіб з’єднання компонентів</span></div><div class="anim" style="grid-template-columns:180px 1fr"><b>Параметр</b><span style="font-size:14.5px">кількісна ознака: кількісно характеризує будь-які властивості</span></div></div>
+  </section>
+
+  <!-- 8 · 01 · Чотири показники -->
+  <section class="slide" data-theme="ice-cream">
+  <!-- авторський слайд: тема 16 -->
+<div class="slide-head"><span class="tag">01 · Чотири показники</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:28px">Система <span class="acc">показників</span></h2>
+<div class="tree" style="grid-template-columns:320px 1fr;gap:30px;margin-top:0px"><div class="root anim" style="background:var(--c-ice);padding:30px 26px"><span class="big-num">Показник якості</span><p>кількісна характеристика властивостей продукції; керувати якістю можна, лише коли показники піддаються кількісній оцінці</p></div><div class="leaves" style="grid-template-columns:repeat(2,1fr)"><div class="leaf anim" style="padding:18px 18px 18px 20px"><h3>Одиничний</h3><p style="font-size:15.5px">характеризує одну властивість</p></div><div class="leaf anim" style="padding:18px 18px 18px 20px"><h3>Комплексний</h3><p style="font-size:15.5px">кілька властивостей або одну складну</p></div><div class="leaf anim" style="padding:18px 18px 18px 20px"><h3>Визначальний</h3><p style="font-size:15.5px">за ним оцінюють якість продукції</p></div><div class="leaf anim" style="padding:18px 18px 18px 20px"><h3>Інтегральний</h3><p style="font-size:15.5px">корисний ефект проти витрат</p></div></div></div>
+  </section>
+
+  <!-- 9 · 01 · Одиничний і комплексний -->
+  <section class="slide" data-theme="ice-cream">
+<div class="slide-head"><span class="tag">01 · Одиничний і комплексний</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Одна властивість <span class="acc">чи кілька</span></h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:0px"><div style="min-width:0"><div class="card anim" style="padding:14px 20px;margin-top:0px"><div class="row"><span class="stk sm"><svg><use href="#i-drop"/></svg></span><h3 style="margin:0">Одиничний</h3></div><ul class="dots-list" style="margin-top:10px;font-size:15.5px"><li>смак, колір, аромат</li><li>вологість, пружність, консистенція, набухання</li><li>стосується одиниці продукції або сукупності однорідних одиниць</li></ul></div></div><div style="min-width:0"><div class="card anim" style="padding:14px 20px;margin-top:0px"><div class="row"><span class="stk sm"><svg><use href="#i-sort"/></svg></span><h3 style="margin:0">Комплексний</h3></div><ul class="dots-list" style="margin-top:10px;font-size:15.5px"><li><b>кулінарна готовність</b> — фізико-хімічні, структурно-механічні й органолептичні властивості, за яких страва придатна до вживання</li><li><b>харчова цінність</b> — білки, жири, вуглеводи, мінеральні речовини, вітаміни, енергія та органолептика</li></ul></div></div></div>
+  </section>
+
+  <!-- 10 · 01 · Цінність -->
+  <section class="slide" data-theme="ice-cream">
+<div class="slide-head"><span class="tag">01 · Цінність</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Харчова, біологічна, <span class="acc">енергетична</span></h2>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px"><div class="card anim cardv" style="min-height:230px;padding:16px 18px"><div class="row"><span class="stk sm"><svg><use href="#i-meat"/></svg></span><h3 style="margin:0">Харчова цінність</h3></div><p style="font-size:15.5px;line-height:1.5;margin:10px 0 8px">вся повнота корисних властивостей: широкий перелік харчових речовин, енергетична цінність і органолептичні характеристики</p></div><div class="card anim cardv" style="min-height:230px;padding:16px 18px"><div class="row"><span class="stk sm" style="rotate:5deg"><svg><use href="#i-bio"/></svg></span><h3 style="margin:0">Біологічна цінність</h3></div><p style="font-size:15.5px;line-height:1.5;margin:10px 0 8px">якість білків: збалансованість амінокислотного складу, перетравлення й засвоюваність, залежні також від структурних особливостей</p></div><div class="card anim cardv" style="min-height:230px;padding:16px 18px"><div class="row"><span class="stk sm"><svg><use href="#i-bolt"/></svg></span><h3 style="margin:0">Енергетична цінність</h3></div><p style="font-size:15.5px;line-height:1.5;margin:10px 0 8px">частка енергії, що вивільняється з харчових речовин під час біологічного окиснення й забезпечує фізіологічні функції</p></div></div>
+  </section>
+
+  <!-- 11 · 01 · Визначальний показник -->
+  <section class="slide" data-theme="ice-cream">
+<div class="slide-head"><span class="tag">01 · Визначальний показник</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Оцінка торта <span class="acc">за п’ятьма балами</span></h2>
+<p class="lead anim" style="margin-bottom:12px;max-width:none">Для торта визначальною є органолептична оцінка: запах і смак, структура, колір, форма, оформлення.</p>
+<div class="anim" style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px"><div class="soft-row" style="font-size:17px;line-height:1.5"><b>5</b> — відмінно</div><div class="soft-row" style="font-size:17px;line-height:1.5"><b>4</b> — добре</div><div class="soft-row" style="font-size:17px;line-height:1.5"><b>3</b> — задовільно</div><div class="soft-row" style="font-size:17px;line-height:1.5"><b>2</b> — погано</div><div class="soft-row" style="font-size:17px;line-height:1.5"><b>1</b> — дуже погано (незадовільно)</div></div>
+<div class="anim" style="display:grid;grid-template-columns:repeat(1,1fr);gap:12px;margin-top:28px"><div class="soft-row" style="font-size:15px;line-height:1.5"><b>Коефіцієнт вагомості</b> — кількісна значимість показника серед інших; визначають соціологічним чи експертним методом або за впливом на ефективність споживання й реалізації.</div></div>
+  </section>
+
+  <!-- 12 · 01 · Розрахунок -->
+  <section class="slide" data-theme="ice-cream">
+<div class="slide-head"><span class="tag">01 · Розрахунок</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Як рахують <span class="acc">визначальний показник</span></h2>
+<div class="stages5" style="grid-template-columns:repeat(4,1fr);margin-top:10px"><svg class="wire" viewBox="0 0 1136 150" preserveAspectRatio="none" aria-hidden="true"><path class="draw" d="M142 75H994" fill="none" stroke="#2E6F95" stroke-width="3"/></svg><div class="st5 anim"><div class="disc" style="background:#C8432A"><svg><use href="#i-eye"/></svg></div><div class="n">01</div><h3>Бали</h3><p>експерти оцінюють кожний показник</p></div><div class="st5 anim"><div class="disc" style="background:#2F7A4A;rotate:6deg"><svg><use href="#i-scale"/></svg></div><div class="n">02</div><h3>Середні</h3><p>середні оцінки</p></div><div class="st5 anim"><div class="disc" style="background:#C98A12"><svg><use href="#i-gear"/></svg></div><div class="n">03</div><h3>Множення</h3><p>на коефіцієнти вагомості</p></div><div class="st5 anim"><div class="disc" style="background:#2E6F95;rotate:6deg"><svg><use href="#i-check"/></svg></div><div class="n">04</div><h3>Сума</h3><p>добутки підсумовують</p></div></div>
+<div class="note-w anim" style="margin-top:28px;font-size:13.5px"><b>Хоч один показник на 2 або 1 бал</b> — продукцію загалом оцінюють у <b>0 балів</b>: без підрахунку знімають з реалізації, складають акт і вирішують про доробку чи переробку.</div>
+<div class="anim" style="display:grid;grid-template-columns:repeat(1,1fr);gap:12px;margin-top:12px"><div class="soft-row" style="font-size:14.5px;line-height:1.5">Інші властивості (калорійність тощо) входять <b>відносними значеннями</b> з власними коефіцієнтами. Комплексний визначальний показник називають <b>узагальненим</b>; користуються ним обережно, щоб одні оцінки не перекривали суттєві недоліки.</div></div>
+  </section>
+
+  <!-- 13 · 01 · Інтегральний показник -->
+  <section class="slide" data-theme="ice-cream">
+<div class="slide-head"><span class="tag">01 · Інтегральний показник</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Користь проти <span class="acc">витрат</span></h2>
+<p class="lead anim" style="margin-bottom:12px;max-width:none">Відношення сумарного корисного ефекту від споживання до сумарних витрат на створення, експлуатацію чи споживання. Приклади: амінокислотний та інтегральний скор — відсоток відповідності складу формулі збалансованого харчування.</p>
+<div class="chart rc anim" data-depth="0.3" style="padding:10px 24px;margin-top:8px"><div id="scoreChart"></div></div>
+  </section>
+
+  <!-- 14 · 01 · Базові значення -->
+  <section class="slide" data-theme="ice-cream">
+  <!-- авторський слайд: тема 16 -->
+<div class="slide-head"><span class="tag">01 · Базові значення</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:16px">З чим <span class="acc">порівнюють</span></h2>
+<div class="equation anim" style="gap:13px;margin-top:6px;margin-bottom:0"><div class="eq-main">Відносне<br>значення</div><div class="eq-op">=</div><div class="eq-item"><span class="stk sm pop"><svg><use href="#i-gauge"/></svg></span>показник<br>оцінюваної продукції</div><div class="eq-op">÷</div><div class="eq-item"><span class="stk sm pop"><svg><use href="#i-star"/></svg></span>базове<br>значення</div></div>
+<div class="stamps" style="grid-template-columns:repeat(1,1fr);gap:12px;margin-top:20px"><div class="stamp-r anim" style="padding:11px 16px 11px 12px"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#2E6F95" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="26" cy="26" r="18" fill="#2E6F95"/><use href="#i-star" x="14" y="14" width="24" height="24" fill="none" stroke="#FFF6EA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Кращі зразки</h3><p style="font-size:13.5px">вітчизняні й закордонні, про якість яких є достовірні дані</p></div></div><div class="stamp-r anim" style="padding:11px 16px 11px 12px"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#7B3F86" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="26" cy="26" r="18" fill="#7B3F86"/><use href="#i-clock" x="14" y="14" width="24" height="24" fill="none" stroke="#FFF6EA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Попередній період</h3><p style="font-size:13.5px">досягнуті значення або заплановані для перспективних зразків, знайдені експериментально чи теоретично</p></div></div><div class="stamp-r anim" style="padding:11px 16px 11px 12px"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#2F7A4A" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="26" cy="26" r="18" fill="#2F7A4A"/><use href="#i-doc" x="14" y="14" width="24" height="24" fill="none" stroke="#FFF6EA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Вимоги</h3><p style="font-size:13.5px">задані в ДСТУ, ГОСТ, ГСТУ, ТУ, Збірниках рецептур</p></div></div></div>
+<div class="anim" style="display:grid;grid-template-columns:repeat(1,1fr);gap:12px;margin-top:14px"><div class="soft-row" style="font-size:13.5px;line-height:1.5">Рівень якості визначають сукупність відносних значень або функції від них.</div></div>
+  </section>
+
+  <!-- 15 · 01 · Номінальні й граничні -->
+  <section class="slide" data-theme="ice-cream">
+<div class="slide-head"><span class="tag">01 · Номінальні й граничні</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Допустимі <span class="acc">відхилення</span></h2>
+<div class="anim" style="display:grid;grid-template-columns:repeat(1,1fr);gap:12px;margin-top:0px"><div class="soft-row" style="font-size:14.5px;line-height:1.5"><b>Номінальне значення</b> — регламентоване, від нього відраховують допуск; <b>граничне</b> — найбільше чи найменше в документації, для контролю. Приклад: «Напівфабрикати м’ясні натуральні», відхилення маси й форми при механічному нарізанні, у кожній одиниці упаковки.</div></div>
+<div class="chart rc anim" data-depth="0.3" style="padding:10px 24px;margin-top:14px"><div id="tolChart"></div></div>
+<div style="display:grid;grid-template-columns:1fr;gap:16px;align-items:start;margin-top:14px"><div style="min-width:0"><div class="card anim" style="padding:14px 20px;margin-top:0px"><span class="label">Граничні значення (ТУ 28-12-84)</span><div class="stat-row" style="padding:7px 0"><span class="stat" style="font-size:28px;width:143px">≤ 1 %</span><p>жиру в кістковому концентрованому бульйоні — максимум</p></div><div class="stat-row" style="padding:7px 0"><span class="stat" style="font-size:28px;width:143px">≥ 23 %</span><p>сухих речовин у картопляних биточках — мінімум</p></div></div></div></div>
+  </section>
+
+  <!-- 16 · РОЗДІЛЮВАЧ 02 -->
+  <section class="slide" data-theme="plum">
+<div class="divider"><div><div class="big-num anim">02</div><h1 class="anim" style="font-size:50px">Показники і методи оцінки</h1><div class="hand anim">виміряти, порахувати, скуштувати</div><div class="inside anim"><span>групи показників</span><span>4 методи</span><span>засоби вимірювання</span><span>експерти</span><span>органолептика</span></div></div><div class="hero anim" data-depth="1.4"><svg viewBox="0 0 100 100" class="sway" style="--sa:#E8D3EE;--sb:#5A2A66"><use href="#f-badge"/></svg></div></div>
+  </section>
+
+  <!-- 17 · 02 · Групи показників -->
+  <section class="slide" data-theme="plum-cream">
+  <!-- авторський слайд: тема 16 -->
+<div class="slide-head"><span class="tag">02 · Групи показників</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Номенклатура <span class="acc">за властивостями</span></h2>
+<div class="groups7" style="grid-template-columns:repeat(4,1fr)"><div class="anim" style="background:var(--c-plum);color:#FFF6EA;min-height:112px"><span class="stk"><svg><use href="#i-star"/></svg></span><div><h3 style="font-size:14px;overflow-wrap:anywhere">Призначення</h3><p>основні функції</p></div></div><div class="anim" style="background:var(--c-ice);color:#FFF6EA;min-height:112px"><span class="stk"><svg><use href="#i-clock"/></svg></span><div><h3 style="font-size:14px;overflow-wrap:anywhere">Надійності</h3><p>збереження параметрів</p></div></div><div class="anim" style="background:var(--c-herb);color:#FFF6EA;min-height:112px"><span class="stk"><svg><use href="#i-gear"/></svg></span><div><h3 style="font-size:14px;overflow-wrap:anywhere">Технологічності</h3><p>мінімум витрат</p></div></div><div class="anim" style="background:var(--c-saffron);color:#2A1A0C;min-height:112px"><span class="stk"><svg><use href="#i-truck"/></svg></span><div><h3 style="font-size:14px;overflow-wrap:anywhere">Транспортабельності</h3><p>лише названі</p></div></div><div class="anim" style="background:var(--c-tomato);color:#FFF6EA;min-height:112px"><span class="stk"><svg><use href="#i-shield"/></svg></span><div><h3 style="font-size:14px;overflow-wrap:anywhere">Безпеки</h3><p>лише названі</p></div></div><div class="anim" style="background:var(--c-berry);color:#FFF6EA;min-height:112px"><span class="stk"><svg><use href="#i-sort"/></svg></span><div><h3 style="font-size:14px;overflow-wrap:anywhere">Стандартизації</h3><p>та уніфікації</p></div></div><div class="anim" style="background:var(--c-plum);color:#FFF6EA;min-height:112px"><span class="stk"><svg><use href="#i-palette"/></svg></span><div><h3 style="font-size:14px;overflow-wrap:anywhere">Естетичні</h3><p>вигляд і форма</p></div></div><div class="anim" style="background:var(--c-ice);color:#FFF6EA;min-height:112px"><span class="stk"><svg><use href="#i-hand"/></svg></span><div><h3 style="font-size:14px;overflow-wrap:anywhere">Ергономічні</h3><p>людина — виріб</p></div></div><div class="anim" style="background:var(--c-herb);color:#FFF6EA;min-height:112px"><span class="stk"><svg><use href="#i-doc"/></svg></span><div><h3 style="font-size:14px;overflow-wrap:anywhere">Патентно-правові</h3><p>реалізація</p></div></div><div class="anim" style="background:var(--c-saffron);color:#2A1A0C;min-height:112px"><span class="stk"><svg><use href="#i-leaf"/></svg></span><div><h3 style="font-size:14px;overflow-wrap:anywhere">Екологічні</h3><p>лише названі</p></div></div><div class="anim" style="background:var(--c-tomato);color:#FFF6EA;min-height:112px"><span class="stk"><svg><use href="#i-box"/></svg></span><div><h3 style="font-size:14px;overflow-wrap:anywhere">Використання ресурсів</h3><p>лише названі</p></div></div><div class="anim" style="background:var(--c-berry);color:#FFF6EA;min-height:112px"><span class="stk"><svg><use href="#i-scale"/></svg></span><div><h3 style="font-size:14px;overflow-wrap:anywhere">Економічні</h3><p>описані окремо</p></div></div></div>
+<div class="note-w anim" style="margin-top:14px;font-size:13.5px">Показники <b>транспортабельності, безпеки, екологічні та використання ресурсів</b> лише названі; економічні описані, хоча в переліку їх немає.</div>
+  </section>
+
+  <!-- 18 · 02 · Призначення -->
+  <section class="slide" data-theme="plum-cream">
+<div class="slide-head"><span class="tag">02 · Призначення</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Показники <span class="acc">призначення</span></h2>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px"><div class="card anim cardv" style="min-height:210px;padding:16px 18px"><div class="row"><span class="stk sm"><svg><use href="#i-bolt"/></svg></span><h3 style="margin:0">Що входить</h3></div><p style="font-size:15.5px;line-height:1.5;margin:10px 0 8px">енергетична цінність, склад і структура з урахуванням добавок: білкових, вітамінних, мінеральних, ароматичних</p></div><div class="card anim cardv" style="min-height:210px;padding:16px 18px"><div class="row"><span class="stk sm" style="rotate:5deg"><svg><use href="#i-whisk"/></svg></span><h3 style="margin:0">Структура</h3></div><p style="font-size:15.5px;line-height:1.5;margin:10px 0 8px">вміст структуроутворювачів: загусники, піноутворювачі, емульгатори, стабілізатори, розпушувачі, водоз’єднувальні добавки</p></div><div class="card anim cardv" style="min-height:210px;padding:16px 18px"><div class="row"><span class="stk sm"><svg><use href="#i-doc"/></svg></span><h3 style="margin:0">Склад</h3></div><p style="font-size:15.5px;line-height:1.5;margin:10px 0 8px">білки, жири, вуглеводи — харчова, біологічна й енергетична цінність; склад зазначають у документації, інколи нормують сухі речовини, жир, сіль</p></div></div>
+<div class="anim" style="display:grid;grid-template-columns:repeat(1,1fr);gap:12px;margin-top:18px"><div class="soft-row" style="font-size:15px;line-height:1.5"><b>Консистенція</b> (тверда, ніжна, м’яка, маслоподібна) — поширений органолептичний показник структури без об’єктивного кількісного вираження.</div></div>
+  </section>
+
+  <!-- 19 · 02 · Надійність -->
+  <section class="slide" data-theme="plum-cream">
+<div class="slide-head"><span class="tag">02 · Надійність</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Надійність — <span class="acc">один із найважливіших</span></h2>
+<p class="lead anim" style="margin-bottom:12px;max-width:none">Здатність зберігати параметри в межах норми за заданих режимів застосування, зберігання й транспортування. Для нашої продукції це <b>гарантований строк зберігання</b> за чітких температури й вологості; для нестандартизованої — за санітарними нормами МОЗ України.</p>
+<span class="label anim" style="display:block;margin:6px 0 8px">Салати-напівфабрикати, ТУ 28-14-83</span>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;margin-top:0px"><div style="min-width:0"><div class="card anim" style="padding:14px 20px;margin-top:0px"><div class="stat-row" style="padding:7px 0"><span class="stat" style="font-size:34px;width:229px">≤ 12 год</span><p>від закінчення технологічного процесу при 4–8 °C</p></div></div></div><div style="min-width:0"><div class="card anim" style="padding:14px 20px;margin-top:0px"><div class="stat-row" style="padding:7px 0"><span class="stat" style="font-size:30px;width:178px">≤ 4 год</span><p>з них на підприємстві-виробнику</p></div><div class="stat-row" style="padding:7px 0"><span class="stat" style="font-size:30px;width:178px">≤ 2 год</span><p>перевезення ізотермічним транспортом</p></div></div></div></div>
+<div class="note-w anim" style="margin-top:16px;font-size:13.5px">Лекція посилається на <b>ТУ 1983–1984 років</b> — чинність цих документів варто перевірити.</div>
+  </section>
+
+  <!-- 20 · 02 · Технологічність -->
+  <section class="slide" data-theme="plum-cream">
+<div class="slide-head"><span class="tag">02 · Технологічність</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Показники <span class="acc">технологічності</span></h2>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px"><div class="card anim cardv" style="min-height:180px;padding:16px 18px"><div class="row"><span class="stk sm"><svg><use href="#i-hand"/></svg></span><h3 style="margin:0">Трудомісткість</h3></div><p style="font-size:15.5px;line-height:1.5;margin:10px 0 8px">висока стримує випуск і знижує продуктивність: вузький асортимент, малі обсяги</p></div><div class="card anim cardv" style="min-height:180px;padding:16px 18px"><div class="row"><span class="stk sm" style="rotate:5deg"><svg><use href="#i-box"/></svg></span><h3 style="margin:0">Матеріалоємність</h3></div><p style="font-size:15.5px;line-height:1.5;margin:10px 0 8px">витрати матеріалів на виріб</p></div><div class="card anim cardv" style="min-height:180px;padding:16px 18px"><div class="row"><span class="stk sm"><svg><use href="#i-bolt"/></svg></span><h3 style="margin:0">Енергоємність</h3></div><p style="font-size:15.5px;line-height:1.5;margin:10px 0 8px">тривалість механічної й теплової обробки, температурний режим і спосіб із документації</p></div></div>
+<div class="anim" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px"><div class="soft-row" style="font-size:15px;line-height:1.5"><b>Мета:</b> мінімальні витрати на виробництво, зберігання й відновлення; у новій документації знижують усі три показники.</div><div class="soft-row" style="font-size:15px;line-height:1.5"><b>Залежить від</b> складу й структури сировини та продукту, рецептури, технології, обладнання, режимів і способів обробки.</div></div>
+  </section>
+
+  <!-- 21 · 02 · Ергономічні -->
+  <section class="slide" data-theme="plum-cream">
+<div class="slide-head"><span class="tag">02 · Ергономічні</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Система <span class="acc">«людина — виріб»</span></h2>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px"><div class="card anim cardv" style="min-height:240px;padding:16px 18px"><div class="row"><span class="stk sm"><svg><use href="#i-ruler"/></svg></span><h3 style="margin:0">Антропометричні</h3></div><p style="font-size:15px;line-height:1.5;margin:10px 0 8px">названі серед чотирьох груп; для нашої продукції менш важливі</p></div><div class="card anim cardv" style="min-height:240px;padding:16px 18px"><div class="row"><span class="stk sm" style="rotate:5deg"><svg><use href="#i-shield"/></svg></span><h3 style="margin:0">Гігієнічні</h3></div><p style="font-size:15px;line-height:1.5;margin:10px 0 8px">нешкідливість: норми важких металів, мікотоксинів, канцерогенів (консерви, фритюрні жири, копчення), обсіменіння</p></div><div class="card anim cardv" style="min-height:240px;padding:16px 18px"><div class="row"><span class="stk sm"><svg><use href="#i-meat"/></svg></span><h3 style="margin:0">Фізіологічні</h3></div><p style="font-size:15px;line-height:1.5;margin:10px 0 8px">відповідність потребам у речовинах та енергії; переважно для дієтичної й лікувальної продукції</p></div><div class="card anim cardv" style="min-height:240px;padding:16px 18px"><div class="row"><span class="stk sm" style="rotate:5deg"><svg><use href="#i-eye"/></svg></span><h3 style="margin:0">Психологічні</h3></div><p style="font-size:15px;line-height:1.5;margin:10px 0 8px">відповідність національним та індивідуальним особливостям людини</p></div></div>
+<div class="anim" style="display:grid;grid-template-columns:repeat(1,1fr);gap:12px;margin-top:18px"><div class="soft-row" style="font-size:15px;line-height:1.5"><b>Нормують і мікроорганізми:</b> бактерії групи кишкової палички, коагулазопозитивні стафілококи, бактерії роду протея та сальмонел.</div></div>
+  </section>
+
+  <!-- 22 · 02 · Естетичні та уніфікація -->
+  <section class="slide" data-theme="plum-cream">
+<div class="slide-head"><span class="tag">02 · Естетичні та уніфікація</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Вигляд <span class="acc">і стандартність</span></h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:0px"><div style="min-width:0"><div class="card anim" style="padding:14px 20px;margin-top:0px"><div class="row"><span class="stk sm"><svg><use href="#i-palette"/></svg></span><h3 style="margin:0">Естетичні</h3></div><ul class="dots-list" style="margin-top:10px;font-size:15px"><li>зовнішня виразність, оригінальність, цілісність композиції</li><li>виразність і раціональність форм, стабільність товарного виду</li><li>вигляд, форма, колір, прозорість, мутність — у стандартах, ТУ, збірниках рецептур</li><li>збірники описують оформлення й подавання страв</li></ul></div></div><div style="min-width:0"><div class="card anim" style="padding:14px 20px;margin-top:0px"><div class="row"><span class="stk sm"><svg><use href="#i-sort"/></svg></span><h3 style="margin:0">Стандартизації й уніфікації</h3></div><ul class="dots-list" style="margin-top:10px;font-size:15px"><li>ступінь використання стандартних та уніфікованих компонентів; кінцева мета — стандартизація</li><li>дає задані й відтворювані властивості та модельні системи для досліджень</li><li>уніфіковані процеси знижують витрати праці</li></ul></div></div></div>
+  </section>
+
+  <!-- 23 · 02 · Економічні та патентні -->
+  <section class="slide" data-theme="plum-cream">
+<div class="slide-head"><span class="tag">02 · Економічні та патентні</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Гроші <span class="acc">та права</span></h2>
+<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px"><div class="card anim cardv" style="min-height:190px;padding:16px 18px"><div class="row"><span class="stk sm"><svg><use href="#i-scale"/></svg></span><h3 style="margin:0">Економічні</h3></div><p style="font-size:16px;line-height:1.5;margin:10px 0 8px">витрати на розробку, виготовлення, зберігання й реалізацію; за ними оцінюють технологічність та уніфікацію; відображені в цінах і дуже важливі для управління якістю</p></div><div class="card anim cardv" style="min-height:190px;padding:16px 18px"><div class="row"><span class="stk sm" style="rotate:5deg"><svg><use href="#i-stamp"/></svg></span><h3 style="margin:0">Патентно-правові</h3></div><p style="font-size:16px;line-height:1.5;margin:10px 0 8px">можливість безперешкодної реалізації в країні та за кордоном; натуральні харчові продукти не патентують, але окремі найменування продукції можуть бути захищені патентом</p></div></div>
+  </section>
+
+  <!-- 24 · 02 · Чотири методи -->
+  <section class="slide" data-theme="plum-cream">
+  <!-- авторський слайд: тема 16 -->
+<div class="slide-head"><span class="tag">02 · Чотири методи</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:16px">Методи <span class="acc">за видом показників</span></h2>
+<div class="ways5" style="grid-template-columns:repeat(4,1fr);gap:14px;margin-top:0px"><div class="anim" style="background:var(--c-ice);color:#FFF6EA;min-height:220px;padding:20px 20px 18px"><span class="stk"><svg><use href="#i-drop"/></svg></span><h3 style="font-size:19px">Диференційний</h3><p style="font-size:15.5px;line-height:1.5">на одиничних показниках якості</p><div class="kp" style="font-size:19px;border-top:1.5px dashed currentColor">одиничні</div></div><div class="anim" style="background:var(--c-plum);color:#FFF6EA;min-height:220px;padding:20px 20px 18px"><span class="stk"><svg><use href="#i-sort"/></svg></span><h3 style="font-size:19px">Комплексний</h3><p style="font-size:15.5px;line-height:1.5">на комплексних показниках якості</p><div class="kp" style="font-size:19px;border-top:1.5px dashed currentColor">комплексні</div></div><div class="anim" style="background:var(--c-herb);color:#FFF6EA;min-height:220px;padding:20px 20px 18px"><span class="stk"><svg><use href="#i-gear"/></svg></span><h3 style="font-size:19px">Змішаний</h3><p style="font-size:15.5px;line-height:1.5">синтезує одиничні й комплексні показники</p><div class="kp" style="font-size:19px;border-top:1.5px dashed currentColor">обидва</div></div><div class="anim" style="background:var(--c-tomato);color:#FFF6EA;min-height:220px;padding:20px 20px 18px"><span class="stk"><svg><use href="#i-scale"/></svg></span><h3 style="font-size:19px">Статистичний</h3><p style="font-size:15.5px;line-height:1.5">визначає якість за правилами математичної статистики</p><div class="kp" style="font-size:19px;border-top:1.5px dashed currentColor">статистика</div></div></div>
+<span class="label anim" style="display:block;margin:22px 0 8px">За засобами визначення</span>
+<div class="anim" style="margin-top:0px"><span class="chip">вимірювальні</span><span class="chip">реєстраційні</span><span class="chip">розрахункові</span><span class="chip">соціологічні</span><span class="chip">експертні</span><span class="chip">органолептичні</span></div>
+  </section>
+
+  <!-- 25 · 02 · Вимірювальні -->
+  <section class="slide" data-theme="plum-cream">
+  <!-- авторський слайд: тема 16 -->
+<div class="slide-head"><span class="tag">02 · Вимірювальні</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:22px">Вимірювальні: <span class="acc">дерево методів</span></h2>
+<div class="tree" style="grid-template-columns:300px 1fr;gap:30px;margin-top:0px"><div class="root anim" style="background:var(--c-plum);padding:30px 26px"><span class="big-num">Вимірювальні</span><p>засоби вимірювання і контролю: маса, розмір, оптична щільність, склад, структура</p></div><div class="leaves" style="grid-template-columns:repeat(2,1fr)"><div class="leaf anim" style="padding:18px 18px 18px 20px"><h3>Фізичні</h3><p style="font-size:14px">щільність, рефракція, в’язкість, липкість; мікроскопія, поляриметрія, колориметрія, рефрактометрія, спектрометрія, реологія, люмінесцентний аналіз</p></div><div class="leaf anim" style="padding:18px 18px 18px 20px"><h3>Хімічні</h3><p style="font-size:14px">склад і кількість речовин: кількісні та якісні методи аналітичної, органічної, фізичної й біологічної хімії</p></div><div class="leaf anim" style="padding:18px 18px 18px 20px"><h3>Біологічні · фізіологічні</h3><p style="font-size:14px">засвоюваність і перетравлення, нешкідливість, біологічна цінність</p></div><div class="leaf anim" style="padding:18px 18px 18px 20px"><h3>Біологічні · мікробіологічні</h3><p style="font-size:14px">ступінь обсіменіння продукції мікроорганізмами</p></div></div></div>
+  </section>
+
+  <!-- 26 · 02 · Реєстр, розрахунок, опитування -->
+  <section class="slide" data-theme="plum-cream">
+<div class="slide-head"><span class="tag">02 · Реєстр, розрахунок, опитування</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Рахувати, проєктувати, <span class="acc">питати</span></h2>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px"><div class="card anim cardv" style="min-height:210px;padding:16px 18px"><div class="row"><span class="stk sm"><svg><use href="#i-book"/></svg></span><h3 style="margin:0">Реєстраційні</h3></div><p style="font-size:15.5px;line-height:1.5;margin:10px 0 8px">спостереження й підрахунок подій, предметів, витрат: відмови від виробів, кількість дефектних у партії</p></div><div class="card anim cardv" style="min-height:210px;padding:16px 18px"><div class="row"><span class="stk sm" style="rotate:5deg"><svg><use href="#i-gear"/></svg></span><h3 style="margin:0">Розрахункові</h3></div><p style="font-size:15.5px;line-height:1.5;margin:10px 0 8px">переважно на етапі проєктування, коли продукту ще немає; встановлюють залежності між показниками</p></div><div class="card anim cardv" style="min-height:210px;padding:16px 18px"><div class="row"><span class="stk sm"><svg><use href="#i-hand"/></svg></span><h3 style="margin:0">Соціологічний</h3></div><p style="font-size:15.5px;line-height:1.5;margin:10px 0 8px">думки споживачів: опитування, анкети, конференції, наради, виставки, дегустації; визначає коефіцієнти вагомості</p></div></div>
+  </section>
+
+  <!-- 27 · 02 · Експертний -->
+  <section class="slide" data-theme="plum-cream">
+<div class="slide-head"><span class="tag">02 · Експертний</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Експертний <span class="acc">метод</span></h2>
+<p class="lead anim" style="margin-bottom:12px;max-width:none">Показники визначають за рішенням експертів: оцінка рівня якості в балах, номенклатура показників на стадіях управління, узагальнені показники, атестація якості.</p>
+<span class="label anim" style="display:block;margin:8px 0 8px">Основні операції</span>
+<div class="chain anim" style="margin-top:0px"><span><i>1</i>робоча й експертна групи</span><b>→</b><span><i>2</i>класифікація продукції</span><b>→</b><span><i>3</i>схема показників якості</span><b>→</b><span><i>4</i>анкети й пояснювальні записки</span><b>→</b><span><i>5</i>опитування експертів</span><b>→</b><span><i>6</i>обробка оцінок</span></div>
+  </section>
+
+  <!-- 28 · 02 · Органолептичний -->
+  <section class="slide" data-theme="plum-cream">
+  <!-- авторський слайд: тема 16 -->
+<div class="slide-head"><span class="tag">02 · Органолептичний</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:20px">Органолептичний: <span class="acc">органи чуття</span></h2>
+<div class="ctrl-grid" style="grid-template-columns:1.3fr 1fr 1fr"><div class="card ctrl anim" style="min-height:330px"><span class="stk pop"><svg><use href="#i-eye"/></svg></span><h3>Органи чуття</h3><div class="senses" style="grid-template-columns:repeat(4,1fr);margin:18px 0"><div class="sense"><svg class="ic" style="width:40px;height:40px"><use href="#i-eye"/></svg>вигляд</div><div class="sense"><svg class="ic" style="width:40px;height:40px"><use href="#i-nose"/></svg>запах</div><div class="sense"><svg class="ic" style="width:40px;height:40px"><use href="#i-tongue"/></svg>смак</div><div class="sense"><svg class="ic" style="width:40px;height:40px"><use href="#i-hand"/></svg>консистенція</div></div><p class="small muted" style="margin:0">Значення знаходять, аналізуючи відчуття на основі досвіду; результат — у <b style="color:var(--fg)">балах</b>.</p></div><div class="card ctrl anim" style="min-height:330px"><span class="stk pop" style="rotate:5deg"><svg><use href="#i-hat"/></svg></span><h3>Точність</h3><ul class="dots-list"><li>залежить від кваліфікації, навичок і здібностей оцінювачів</li><li>широко застосовують у ресторанному господарстві</li></ul></div><div class="card ctrl anim" style="min-height:330px"><span class="stk pop"><svg><use href="#i-micro"/></svg></span><h3>Технічні засоби</h3><ul class="dots-list"><li>лупа, мікроскоп та інші</li><li>посилюють сприйняття й поліпшують роботу органів чуття — метод їх не виключає</li></ul></div></div>
+  </section>
+
+  <!-- 29 · РОЗДІЛЮВАЧ 03 -->
+  <section class="slide" data-theme="herb">
+<div class="divider"><div><div class="big-num anim">03</div><h1 class="anim" style="font-size:50px">Планування та забезпечення</h1><div class="hand anim">від завдання до конкретних дій</div><div class="inside anim"><span>планування</span><span>завдання</span><span>керування</span><span>документація</span><span>методи</span></div></div><div class="hero anim" data-depth="1.4"><svg viewBox="0 0 100 100" class="sway" style="--sa:#CFE8C4;--sb:#2F5D3E"><use href="#f-badge"/></svg></div></div>
+  </section>
+
+  <!-- 30 · 03 · Планування -->
+  <section class="slide" data-theme="herb-cream">
+  <!-- авторський слайд: тема 16 -->
+<div class="slide-head"><span class="tag">03 · Планування</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:16px">Що планують <span class="acc">щодо якості</span></h2>
+<p class="lead anim" style="max-width:none;margin-bottom:14px"><b>Планування</b> — встановлення завдань з випуску продукції належної якості за певний період або постійно. Планові значення погоджують із наявними результатами виробництва.</p>
+<div class="stamps" style="grid-template-columns:repeat(2,1fr);gap:12px;margin-top:0px"><div class="stamp-r anim" style="padding:11px 16px 11px 12px"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#2F7A4A" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="26" cy="26" r="18" fill="#2F7A4A"/><use href="#i-flask" x="14" y="14" width="24" height="24" fill="none" stroke="#FFF6EA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Нові зразки</h3><p style="font-size:13.5px">розробити й виробляти продукцію з вищими показниками якості</p></div></div><div class="stamp-r anim" style="padding:11px 16px 11px 12px"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#C98A12" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="26" cy="26" r="18" fill="#C98A12"/><use href="#i-star" x="14" y="14" width="24" height="24" fill="none" stroke="#FFF6EA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Вища категорія</h3><p style="font-size:13.5px">випускати продукцію, атестовану за вищою категорією якості</p></div></div><div class="stamp-r anim" style="padding:11px 16px 11px 12px"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#2E6F95" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="26" cy="26" r="18" fill="#2E6F95"/><use href="#i-scale" x="14" y="14" width="24" height="24" fill="none" stroke="#FFF6EA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Обсяг</h3><p style="font-size:13.5px">збільшити випуск найважливіших високоякісних видів продукції</p></div></div><div class="stamp-r anim" style="padding:11px 16px 11px 12px"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#7B3F86" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="26" cy="26" r="18" fill="#7B3F86"/><use href="#i-check" x="14" y="14" width="24" height="24" fill="none" stroke="#FFF6EA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Окремі показники</h3><p style="font-size:13.5px">поліпшити окремі показники якості продукції, що випускається</p></div></div></div>
+  </section>
+
+  <!-- 31 · 03 · Предмет і задачі -->
+  <section class="slide" data-theme="herb-cream">
+<div class="slide-head"><span class="tag">03 · Предмет і задачі</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Предмет і <span class="acc">головні завдання</span></h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:0px"><div style="min-width:0"><div class="card anim" style="padding:14px 20px;margin-top:0px"><div class="row"><span class="stk sm"><svg><use href="#i-doc"/></svg></span><h3 style="margin:0">Предмет планування</h3></div><ul class="dots-list" style="margin-top:10px;font-size:15px"><li>показники на всіх стадіях функціонування продукції</li><li>завдання з поліпшення якості й зростання обсягу</li><li>плани випуску, технічного розвитку, стандартизації</li><li>науково-дослідні роботи</li><li>система показників різниться за рівнем управління</li></ul></div></div><div style="min-width:0"><div class="card anim" style="padding:14px 20px;margin-top:0px"><div class="row"><span class="stk sm"><svg><use href="#i-check"/></svg></span><h3 style="margin:0">Найважливіші завдання</h3></div><ul class="dots-list" style="margin-top:10px;font-size:15px"><li>досягти й перевищити рівень кращих підприємств</li><li>вчасно замінювати або знімати застарілі вироби</li><li>дотримуватися стандартів, ТУ, збірників рецептур</li><li>випускати продукцію вищої якості</li><li>знижувати відходи, підвищувати надійність</li></ul></div></div></div>
+<div class="anim" style="display:grid;grid-template-columns:repeat(1,1fr);gap:12px;margin-top:14px"><div class="soft-row" style="font-size:15px;line-height:1.5">До планування долучаються <b>всі цехи й служби</b>; проєкти планів узгоджують з усіма підрозділами.</div></div>
+  </section>
+
+  <!-- 32 · 03 · Керування -->
+  <section class="slide" data-theme="herb-cream">
+<div class="slide-head"><span class="tag">03 · Керування</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Керування — <span class="acc">конкретні дії</span></h2>
+<p class="lead anim" style="margin-bottom:12px;max-width:none">Забезпечують потрібний рівень якості при створенні продукції. Об’єкти керування — процеси, від яких залежить якість; рішення приймають за інформацією про фактичний стан виробництва та його відповідність вимогам.</p>
+<div class="stages5" style="grid-template-columns:repeat(5,1fr);margin-top:10px"><svg class="wire" viewBox="0 0 1136 150" preserveAspectRatio="none" aria-hidden="true"><path class="draw" d="M114 75H1022" fill="none" stroke="#2F7A4A" stroke-width="3"/></svg><div class="st5 anim"><div class="disc" style="background:#C8432A"><svg><use href="#i-truck"/></svg></div><div class="n">01</div><h3>Приймання</h3><p>сировини й напівфабрикатів</p></div><div class="st5 anim"><div class="disc" style="background:#2F7A4A;rotate:6deg"><svg><use href="#i-gear"/></svg></div><div class="n">02</div><h3>Створення</h3><p>продукції</p></div><div class="st5 anim"><div class="disc" style="background:#C98A12"><svg><use href="#i-snow"/></svg></div><div class="n">03</div><h3>Зберігання</h3></div><div class="st5 anim"><div class="disc" style="background:#2E6F95;rotate:6deg"><svg><use href="#i-cloche"/></svg></div><div class="n">04</div><h3>Реалізація</h3></div><div class="st5 anim"><div class="disc" style="background:#7B3F86"><svg><use href="#i-hand"/></svg></div><div class="n">05</div><h3>Споживання</h3></div></div>
+<div class="anim" style="display:grid;grid-template-columns:repeat(1,1fr);gap:12px;margin-top:26px"><div class="soft-row" style="font-size:15px;line-height:1.5"><b>Програма керування</b> — нормативна документація (значення показників) і технічна (вимоги до розробки, виробництва, зберігання, реалізації). <b>Керуючі дії</b> зберігають стан процесу або коригують його.</div></div>
+  </section>
+
+  <!-- 33 · 03 · Система і методи -->
+  <section class="slide" data-theme="herb-cream">
+<div class="slide-head"><span class="tag">03 · Система і методи</span><span class="slide-no"></span></div>
+<h2 class="anim" style="margin-bottom:14px">Система та <span class="acc">методи керування</span></h2>
+<div style="display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start;margin-top:0px"><div style="min-width:0"><div class="cuts-t one" style="grid-template-columns:repeat(1,1fr);margin-top:0px"><div class="anim" style="grid-template-columns:40px 1fr"><b>1</b><span style="font-size:15px">точно визначити вимоги до продукції</span></div><div class="anim" style="grid-template-columns:40px 1fr"><b>2</b><span style="font-size:15px">чітко розподілити завдання</span></div><div class="anim" style="grid-template-columns:40px 1fr"><b>3</b><span style="font-size:15px">забезпечити контроль на кожному етапі між підрозділами</span></div></div><div class="anim" style="display:grid;grid-template-columns:repeat(1,1fr);gap:12px;margin-top:14px"><div class="soft-row" style="font-size:15px;line-height:1.5"><b>Система</b> — організаційні, технічні, наукові, економічні й соціальні заходи; охоплює людей, технічні пристрої, матеріальні засоби та інформацію.</div></div></div><div style="min-width:0"><div class="card anim" style="padding:14px 20px;margin-top:0px"><div class="row"><span class="stk sm"><svg><use href="#i-gear"/></svg></span><h3 style="margin:0">Методи керування</h3></div><ul class="dots-list" style="margin-top:10px;font-size:15.5px"><li>класифікація й визначення показників якості</li><li>вибірковий контроль</li><li>керування виробничим процесом</li><li>обробка даних про якість</li><li>розробка стандартів</li><li>статистичні методи</li></ul></div></div></div>
+<div class="note-w anim" style="margin-top:16px;font-size:13.5px">Керування якістю <b>не обмежується вибірковим контролем</b>, хоч його й широко застосовують у ресторанному господарстві.</div>
+  </section>
+
+  <!-- 34 · ФІНАЛ -->
+  <section class="slide" data-theme="cream">
+<div class="slide-head"><span class="tag">Підсумок</span><span class="slide-no"></span></div><h2 class="anim">Головне з <span class="acc">лекції</span></h2><div class="sum-grid three"><div class="sum anim" style="background:var(--c-ice)"><div class="big-num">01</div><h3>Складові</h3><p>Якість закладається в розробці й документації. Показники: одиничний, комплексний, визначальний, інтегральний.</p></div><div class="sum anim" style="background:var(--c-plum)"><div class="big-num">02</div><h3>Методи й показники</h3><p>Диференційний, комплексний, змішаний, статистичний; вимірювальні, експертні, органолептичні та ін.</p></div><div class="sum anim" style="background:var(--c-herb)"><div class="big-num">03</div><h3>Планування</h3><p>Завдання з якості, участь усіх підрозділів; керування — дії на всіх стадіях процесу.</p></div></div><div class="thanks anim"><span class="hand">Дякую за увагу!</span><svg width="120" height="60" viewBox="0 0 120 60" aria-hidden="true"><path class="arrow-hand draw" d="M6 40C30 6 62 6 74 30C82 48 100 50 114 36M104 30l10 6-6 11"/></svg></div>
+  </section>
+
+  <!-- Навігація -->
+  <div class="progress" id="progress"></div>
+  <nav class="slide-dots" id="dots" aria-label="Навігація слайдами"></nav>
+  <div class="nav-btns">
+    <button id="prevBtn" aria-label="Попередній слайд">←</button>
+    <button id="nextBtn" aria-label="Наступний слайд">→</button>
+    <button id="fsBtn" aria-label="На весь екран (F)" title="На весь екран (F)">⛶</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+/* =========================================================
+   МАСШТАБУВАННЯ: полотно 1280×720 масштабується цілком
+   ========================================================= */
+const SLIDE_W = 1280, SLIDE_H = 720;
+const deck = document.getElementById('deck');
+function scaleToViewport() {
+  const s = Math.min(window.innerWidth / SLIDE_W, window.innerHeight / SLIDE_H);
+  deck.style.transform = `scale(${s})`;
+  deck.style.transformOrigin = '0 0';
+  deck.style.left = (window.innerWidth - SLIDE_W * s) / 2 + 'px';
+  deck.style.top = (window.innerHeight - SLIDE_H * s) / 2 + 'px';
+}
+window.addEventListener('resize', scaleToViewport);
+document.addEventListener('fullscreenchange', scaleToViewport);
+scaleToViewport();
+
+// ?static у адресі — без анімацій (для друку/скріншотів)
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches || location.search.includes('static');
+const hasGsap = typeof gsap !== 'undefined';
+if (reduceMotion) document.documentElement.style.transition = 'none';   // теми змінюються миттєво
+const NS = 'http://www.w3.org/2000/svg';
+
+/* =========================================================
+   ГЕНЕРАТОРИ ДІАГРАМ (тема 16)
+   ========================================================= */
+if (location.search.includes('static')) document.documentElement.classList.add('static');
+
+/* Горизонтальні смуги-діапазони.
+   rows: [назва, пояснення, від, до, підпис, початок світлої частини]
+   o: {min, max, ticks:[[значення, підпис]], color(row, i), left, rowH} */
+function rangeChart(id, rows, o) {
+  const el = document.getElementById(id); if (!el) return;
+  const W = 1000, rowH = o.rowH || 54, top = 10, left = o.left || 330, right = 24, H = top + rows.length * rowH + 32;
+  const x = v => left + (v - o.min) / (o.max - o.min) * (W - left - right);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label || 'Діаграма'}">`;
+  o.ticks.forEach(([v, t]) => {
+    s += `<line x1="${x(v)}" x2="${x(v)}" y1="${top - 6}" y2="${H - 28}" class="tc-grid"/>` +
+         `<text x="${x(v)}" y="${H - 8}" text-anchor="middle" class="tc-ax">${t}</text>`;
+  });
+  rows.forEach((r, i) => {
+    const [name, sub, a, b, lab] = r, y = top + i * rowH + 4;
+    s += `<text x="0" y="${y + 18}" class="tc-t">${name}</text><text x="0" y="${y + 38}" class="tc-s">${sub}</text>`;
+    const x0 = x(a), x1 = Math.max(x(b), x0 + 16);
+    s += `<rect class="grow" x="${x0}" y="${y + 6}" width="${x1 - x0}" height="30" rx="15" fill="${o.color(r, i)}"/>`;
+    if (r[5] !== undefined) s += `<rect x="${x(r[5])}" y="${y + 6}" width="${x1 - x(r[5])}" height="30" rx="15" fill="#fff" opacity=".35"/>`;
+    if (x1 - x0 > 250 && r[5] === undefined) s += `<text x="${x1 - 14}" y="${y + 27}" text-anchor="end" class="tc-in">${lab}</text>`;
+    else s += `<text x="${x1 + 12}" y="${y + 27}" class="tc-v">${lab}</text>`;
+  });
+  el.innerHTML = s + '</svg>';
+}
+
+rangeChart('scoreChart', [["Тріска", "за білком", 0, 78, "78 %"], ["Рисова крупа", "за білком", 0, 7, "7 %"]], { min: 0, max: 100, ticks: [[0, "0"], [25, "25"], [50, "50"], [75, "75"], [100, "100 %"]], rowH: 70, left: 260,
+  color: (r, i) => ["#2E6F95", "#C98A12"][i % 2], label: 'Відповідність формулі збалансованого харчування' });
+
+rangeChart('tolChart', [["Шашлик, гуляш, азу", "не більш як", 0, 25, "25 %"], ["Піджарка, бефстроганов, плов", "не більш як", 0, 15, "15 %"]], { min: 0, max: 32, ticks: [[0, "0"], [10, "10"], [20, "20"], [30, "30 %"]], rowH: 58, left: 340,
+  color: (r, i) => ["#C8432A", "#C98A12"][i % 2], label: 'Допустимі відхилення' });
+
+/* =========================================================
+   НАВІГАЦІЯ
+   ========================================================= */
+const slides = [...document.querySelectorAll('.slide')];
+let current = 0;
+slides.forEach((s, i) => { const no = s.querySelector('.slide-no'); if (no) no.textContent = String(i + 1).padStart(2, '0') + ' / ' + slides.length; });
+
+const dotsNav = document.getElementById('dots');
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'dot';
+  d.setAttribute('aria-label', 'Слайд ' + (i + 1));
+  d.addEventListener('click', e => { e.stopPropagation(); goToSlide(i); });
+  dotsNav.appendChild(d);
+});
+function updateChrome() {
+  document.querySelectorAll('.slide-dots .dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  document.getElementById('progress').style.width = ((current + 1) / slides.length * 100) + '%';
+  document.documentElement.dataset.theme = slides[current].dataset.theme;   // перемикання кольорової теми
+}
+
+// Анімація появи вмісту слайда
+function animateIn(slide) {
+  if (!hasGsap || reduceMotion) return;
+  gsap.fromTo(slide.querySelectorAll('.anim'), { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .7, stagger: .08, ease: 'power3.out', delay: .15 });
+  gsap.fromTo(slide.querySelectorAll('.pop'), { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: .55, stagger: .05, ease: 'back.out(2.2)', delay: .45 });
+  slide.querySelectorAll('.draw').forEach(p => {
+    if (!p.getTotalLength) return;
+    const L = p.getTotalLength();
+    gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut', delay: .4 });
+  });
+  const grows = slide.querySelectorAll('.grow');
+  if (grows.length) gsap.fromTo(grows, { scaleX: 0 }, { scaleX: 1, transformOrigin: 'left center', duration: 1.1, stagger: .12, ease: 'power3.out', delay: .5 });
+  // віяло документів розкривається
+  const fan = slide.querySelectorAll('.fan-card');
+  if (fan.length) gsap.fromTo(fan, { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .09, ease: 'back.out(1.4)', delay: .3 });
+}
+
+function goToSlide(i) {
+  if (i < 0 || i >= slides.length || i === current) return;
+  const prev = slides[current], next = slides[i];
+  const dir = i > current ? 1 : -1;
+  current = i;
+  if (hasGsap && !reduceMotion) {
+    gsap.killTweensOf([prev, next]);
+    gsap.to(prev, { opacity: 0, x: -70 * dir, duration: .4, ease: 'power2.in', onComplete: () => { prev.classList.remove('active'); gsap.set(prev, { x: 0 }); } });
+    next.classList.add('active');
+    gsap.fromTo(next, { opacity: 0, x: 70 * dir }, { opacity: 1, x: 0, duration: .75, ease: 'power3.out' });
+  } else {
+    prev.classList.remove('active'); prev.style.opacity = 0;
+    next.classList.add('active'); next.style.opacity = 1;
+  }
+  animateIn(next);
+  updateChrome();
+  moveLayers();
+}
+const nextSlide = () => goToSlide(current + 1);
+const prevSlide = () => goToSlide(current - 1);
+
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); nextSlide(); }
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); prevSlide(); }
+  if (e.key === 'Home') goToSlide(0);
+  if (e.key === 'End') goToSlide(slides.length - 1);
+  // F — повноекранний режим. e.code — фізична клавіша, тож працює на будь-якій розкладці (укр/рос «А»)
+  if (e.code === 'KeyF' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); toggleFullscreen(); }
+});
+function toggleFullscreen() {
+  const el = document.documentElement;
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+    (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el);
+  } else {
+    (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+  }
+}
+document.getElementById('fsBtn').addEventListener('click', e => { e.stopPropagation(); toggleFullscreen(); });
+document.addEventListener('webkitfullscreenchange', scaleToViewport);
+document.addEventListener('click', e => {
+  if (e.target.closest('button, a, input, [data-no-nav]')) return;
+  e.clientX > window.innerWidth / 2 ? nextSlide() : prevSlide();
+});
+let touchX = 0;
+document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => { const d = touchX - e.changedTouches[0].clientX; if (Math.abs(d) > 50) d > 0 ? nextSlide() : prevSlide(); }, { passive: true });
+let wheelLock = false;
+document.addEventListener('wheel', e => {
+  if (wheelLock || Math.abs(e.deltaY) < 10) return;
+  wheelLock = true; setTimeout(() => wheelLock = false, 800);
+  e.deltaY > 0 ? nextSlide() : prevSlide();
+}, { passive: true });
+document.getElementById('nextBtn').addEventListener('click', e => { e.stopPropagation(); nextSlide(); });
+document.getElementById('prevBtn').addEventListener('click', e => { e.stopPropagation(); prevSlide(); });
+
+/* =========================================================
+   ПАРАЛАКС
+   1) Три шари «продуктів» за слайдами. Далекий — дрібний і розмитий
+      (як мала глибина різкості у фуд-фото), ближній — великий і чіткий.
+      Під час гортання шари зсуваються з різною швидкістю.
+   2) Шари й декор слайдів (data-depth) м'яко реагують на мишу / нахил.
+   ========================================================= */
+const PX_SLIDE_TRAVEL = 55;   // зсув фону на 1 слайд (× depth шару)
+const PX_BG_MOUSE     = 45;   // сила реакції фону на мишу
+const PX_FG_MOUSE     = 14;   // сила реакції елементів слайдів на мишу
+
+function seeded(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+const rnd = seeded(7331);
+const FOODS = ['f-badge', 'f-tomato', 'f-citrus', 'f-leaf', 'f-badge', 'f-bun', 'f-halfegg', 'f-sprig', 'f-varenyk', 'f-cupcake'];
+const SPIN = ['f-citrus', 'f-tomato'];
+
+const pxBg = document.getElementById('pxBg');
+const LAYERS = [], floaters = [], spinners = [];
+function makeLayer(depth, count, sizeMin, sizeMax, blur, edgeOnly) {
+  const layer = document.createElement('div');
+  layer.className = 'px-layer';
+  pxBg.appendChild(layer);
+  LAYERS.push({ el: layer, depth });
+  for (let k = 0; k < count; k++) {
+    const id = FOODS[Math.floor(rnd() * FOODS.length)];
+    const s = sizeMin + rnd() * (sizeMax - sizeMin) * (id === 'f-pepper' ? .35 : 1);
+    const x = (k + rnd() * .8) * (2800 / count);
+    // ближній шар — лише біля верхнього/нижнього краю, щоб не заважати змісту
+    const y = edgeOnly ? (k % 2 ? 690 + rnd() * 120 : -40 + rnd() * 110) : rnd() * 820;
+    const d = document.createElement('div');
+    d.className = 'px-shape';
+    d.style.cssText = `left:${x}px;top:${y}px;width:${s}px;height:${s}px;rotate:${Math.floor(rnd() * 360)}deg;` + (blur ? `filter:blur(${blur}px);` : '');
+    d.innerHTML = `<svg viewBox="0 0 100 100"><use href="#${id}"/></svg>`;
+    layer.appendChild(d);
+    floaters.push(d);
+    if (SPIN.includes(id)) spinners.push(d);
+  }
+}
+makeLayer(0.3, 16, 50, 100, 2.5, false);   // далекий: дрібні, розмиті
+makeLayer(0.65, 12, 110, 190, 0, false);   // середній
+makeLayer(1.15, 10, 210, 330, 0, true);    // ближній: великі, біля країв
+
+// Декор у слайдах, що реагує на мишу: [селектор, глибина]
+const PX_TARGETS = [
+  ['.divider .big-num', 0.5], ['.plan-tile .ghost', 1.4], ['.eq-main', 0.4], ['.donut', 0.6],
+  ['.chevrons', 0.3], ['.stamp', 1.2], ['.ring svg', 0.4], ['.ring .center', 0.9], ['.pr .wm', 1.3],
+  ['.dice svg', 0.8], ['.sum .big-num', 0.6], ['.slide h2', 0.12], ['.cover > div:first-child', 0.2]
+];
+PX_TARGETS.forEach(([sel, d]) => document.querySelectorAll(sel).forEach(el => { if (!el.dataset.depth) el.dataset.depth = d; }));
+const slideDepthEls = slides.map(s => [...s.querySelectorAll('[data-depth]')]);
+
+function moveLayers(instant) {
+  LAYERS.forEach(({ el, depth }) => {
+    const x = -current * PX_SLIDE_TRAVEL * depth;
+    if (hasGsap && !reduceMotion && !instant) gsap.to(el, { x, duration: 1.2, ease: 'power3.out' });
+    else el.style.transform = `translateX(${x}px)`;
+  });
+}
+
+if (!reduceMotion) {
+  let tx = 0, ty = 0, cx = 0, cy = 0;
+  window.addEventListener('mousemove', e => {
+    tx = (e.clientX / window.innerWidth - .5) * 2;
+    ty = (e.clientY / window.innerHeight - .5) * 2;
+  }, { passive: true });
+  document.addEventListener('mouseleave', () => { tx = 0; ty = 0; });
+  window.addEventListener('deviceorientation', e => {
+    if (e.gamma == null) return;
+    tx = Math.max(-1, Math.min(1, e.gamma / 25));
+    ty = Math.max(-1, Math.min(1, (e.beta - 45) / 25));
+  });
+  (function tick() {
+    cx += (tx - cx) * .06; cy += (ty - cy) * .06;
+    LAYERS.forEach(({ el, depth }) => { el.style.translate = `${(-cx * PX_BG_MOUSE * depth).toFixed(2)}px ${(-cy * PX_BG_MOUSE * depth).toFixed(2)}px`; });
+    slideDepthEls[current].forEach(el => { const d = +el.dataset.depth; el.style.translate = `${(-cx * PX_FG_MOUSE * d).toFixed(2)}px ${(-cy * PX_FG_MOUSE * d).toFixed(2)}px`; });
+    requestAnimationFrame(tick);
+  })();
+
+  if (hasGsap) {
+    // продукти повільно пливуть і обертаються
+    floaters.forEach(f => gsap.to(f, { y: -(12 + rnd() * 26), duration: 3 + rnd() * 4, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: rnd() * 3 }));
+    spinners.forEach(f => gsap.to(f, { rotation: (rnd() > .5 ? 360 : -360), duration: 90 + rnd() * 80, repeat: -1, ease: 'none' }));
+    // великі ілюстрації на розділювачах
+    gsap.utils.toArray('.hero .spin').forEach(h => gsap.to(h, { rotation: 360, duration: 120, repeat: -1, ease: 'none', transformOrigin: '50% 50%' }));
+    gsap.utils.toArray('.hero .sway').forEach(h => gsap.to(h, { rotation: 12, duration: 4, repeat: -1, yoyo: true, ease: 'sine.inOut', transformOrigin: '50% 100%' }));
+    // продукти на тарілці злегка «дихають»
+    gsap.utils.toArray('.plate-wrap .food').forEach((f, k) => gsap.to(f, { y: -6 - (k % 3) * 3, duration: 2.5 + k * .3, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+      }
+}
+
+/* =========================================================
+   СТАРТ (можна відкрити потрібний слайд: index.html#7)
+   ========================================================= */
+const startAt = Math.min(Math.max((parseInt(location.hash.slice(1), 10) || 1) - 1, 0), slides.length - 1);
+current = startAt;
+slides[startAt].classList.add('active');
+updateChrome();
+moveLayers(true);
+animateIn(slides[startAt]);
+</script>
+</body>
+</html>

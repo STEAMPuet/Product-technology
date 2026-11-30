@@ -594,6 +594,12 @@ footer{text-align:center; color:var(--ink-soft); font-family:var(--f-mono); font
 .grid5 .card.keep{font-size:13.5px; line-height:1.45; padding:14px; overflow-wrap:anywhere;}
 .stat-big{font-family:var(--f-display); font-weight:800; font-size:30px; line-height:1.05; color:var(--acc); white-space:nowrap;}
 
+/* значки заголовків розділів: цілком у панелі, хвостики видно в обох темах */
+.sec-deco{ right:-8px; }
+@media(max-width:760px){ .sec-deco{ right:-40px; } }
+.sec-deco{ --sc:color-mix(in srgb, var(--acc) 55%, #000); }
+[data-theme="dark"] .sec-deco{ --sc:color-mix(in srgb, var(--acc) 55%, #fff); }
+
 </style>
 </head><body>
 
@@ -657,6 +663,9 @@ footer{text-align:center; color:var(--ink-soft); font-family:var(--f-mono); font
       <circle cx="41" cy="41" r="4.5" style="fill:#FFF8EE;opacity:.7"/>
     </symbol>
 
+
+  <symbol id="d-anise" viewBox="0 0 100 100"><g style="fill:var(--sa)"><path d="M50 50C43 40 43 22 50 5C57 22 57 40 50 50Z" transform="rotate(0 50 50)"/><path d="M50 50C43 40 43 22 50 5C57 22 57 40 50 50Z" transform="rotate(45 50 50)"/><path d="M50 50C43 40 43 22 50 5C57 22 57 40 50 50Z" transform="rotate(90 50 50)"/><path d="M50 50C43 40 43 22 50 5C57 22 57 40 50 50Z" transform="rotate(135 50 50)"/><path d="M50 50C43 40 43 22 50 5C57 22 57 40 50 50Z" transform="rotate(180 50 50)"/><path d="M50 50C43 40 43 22 50 5C57 22 57 40 50 50Z" transform="rotate(225 50 50)"/><path d="M50 50C43 40 43 22 50 5C57 22 57 40 50 50Z" transform="rotate(270 50 50)"/><path d="M50 50C43 40 43 22 50 5C57 22 57 40 50 50Z" transform="rotate(315 50 50)"/></g><g style="fill:var(--sb)"><ellipse cx="50" cy="27" rx="3" ry="6" transform="rotate(0 50 50)"/><ellipse cx="50" cy="27" rx="3" ry="6" transform="rotate(45 50 50)"/><ellipse cx="50" cy="27" rx="3" ry="6" transform="rotate(90 50 50)"/><ellipse cx="50" cy="27" rx="3" ry="6" transform="rotate(135 50 50)"/><ellipse cx="50" cy="27" rx="3" ry="6" transform="rotate(180 50 50)"/><ellipse cx="50" cy="27" rx="3" ry="6" transform="rotate(225 50 50)"/><ellipse cx="50" cy="27" rx="3" ry="6" transform="rotate(270 50 50)"/><ellipse cx="50" cy="27" rx="3" ry="6" transform="rotate(315 50 50)"/></g><circle cx="50" cy="50" r="7" style="fill:var(--sc)"/></symbol>
+  <symbol id="d-pot" viewBox="0 0 100 100"><path d="M8 47L20 47M80 47L92 47" style="fill:none;stroke:var(--sc);stroke-width:7;stroke-linecap:round;stroke-linejoin:round"/><path d="M19 42L81 42L78 84C77 90 72 94 66 94L34 94C28 94 23 90 22 84Z" style="fill:var(--sa)"/><rect x="13" y="36" width="74" height="9" rx="4.5" style="fill:var(--sc)"/><path d="M22 62L78 62" style="fill:none;stroke:var(--sb);stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/><path d="M29 70C29 78 31 84 35 88" style="fill:none;stroke:var(--sb);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;opacity:0.6"/><path d="M36 28C30 22 42 16 36 8" style="fill:none;stroke:var(--sc);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/><path d="M50 28C44 22 56 16 50 8" style="fill:none;stroke:var(--sc);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/><path d="M64 28C58 22 70 16 64 8" style="fill:none;stroke:var(--sc);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/></symbol>
 </defs></svg>
 
 <!-- паралакс-фон -->
@@ -788,7 +797,7 @@ footer{text-align:center; color:var(--ink-soft); font-family:var(--f-mono); font
   <!-- ================= S1 ================= -->
   <section class="panel" id="s1">
     <header class="sec-head">
-      <div class="sec-deco" data-rot="1"><svg viewBox="0 0 100 100"><use href="#f-anise"/></svg></div>
+      <div class="sec-deco" data-rot="1"><svg viewBox="0 0 100 100"><use href="#d-anise"/></svg></div>
       <div class="sec-idx">01</div>
       <div>
         <span class="sec-kicker">Розділ 1 / 4</span>
@@ -923,7 +932,7 @@ footer{text-align:center; color:var(--ink-soft); font-family:var(--f-mono); font
   <!-- ================= S2 ================= -->
   <section class="panel" id="s2">
     <header class="sec-head">
-      <div class="sec-deco" data-rot="-1"><svg viewBox="0 0 100 100"><use href="#f-carrot"/></svg></div>
+      <div class="sec-deco" data-rot="-1"><svg viewBox="0 0 100 100"><use href="#d-pot"/></svg></div>
       <div class="sec-idx">02</div>
       <div>
         <span class="sec-kicker">Розділ 2 / 4</span>
