@@ -1,0 +1,1244 @@
+<!DOCTYPE html><html lang="uk" data-sec="map"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Завдання до теми 3 · Стадії технологічного процесу</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Структура: HUD → hero → липкі вкладки → одна активна панель-розділ.
+   Усередині розділу: шапка → зміст (праворуч / згори на мобільних) → тематичні групи → нумеровані блоки → висновок.
+   Стиль «Food-постер»: кожен розділ має свій кулінарний колір (--acc), фон — паперовий зошит у клітинку з паралаксом продуктів. */
+
+/* акцент активного розділу плавно перетікає */
+@property --acc { syntax:'<color>'; inherits:true; initial-value:#E14B31; }
+
+:root{
+  --bg:#F7EEDF; --bg-panel:#FFFCF6; --bg-soft:#F8EFE2; --grid:rgba(140,80,30,.06);
+  --ink:#2A1A12; --ink-soft:#6F5444; --on-acc:#ffffff;
+  --tomato:#E14B31; --herb:#2F7A4A; --saffron:#C98000; --saffron-fill:#F2AE2E; --plum:#7B3F86;
+  --red:#C8283B; --ok:#2F8F6B; --sim:#E07A1F;
+  --core:#3A2418; --core-2:#5A3524;
+  --line:#EBDCC7; --line-strong:#DCC6AA; --nav-bg:rgba(255,252,246,.86);
+  --tint-red:rgba(200,40,59,.08); --tint-ok:rgba(47,143,107,.1); --tint-sim:rgba(224,122,31,.1);
+  --shadow:0 1px 2px rgba(60,30,10,.04), 0 10px 28px rgba(60,30,10,.07);
+  --shadow-lg:0 2px 6px rgba(60,30,10,.05), 0 26px 60px rgba(60,30,10,.14);
+  --radius:20px;
+  --hero-bg:radial-gradient(600px 360px at 90% 0%, rgba(255,214,170,.35), transparent 60%), linear-gradient(135deg,#E8553A 0%,#DB4229 60%,#C9381F 100%);
+  --f-display:'Unbounded', 'Segoe UI', system-ui, sans-serif;
+  --f-body:'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --f-mono:'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --f-hand:'Caveat', cursive;
+  --acc:var(--tomato);
+  --acc-t:color-mix(in srgb, var(--acc) 11%, transparent);
+  --px-a:color-mix(in srgb, var(--acc) 9%, var(--bg));
+  --px-b:color-mix(in srgb, var(--acc) 20%, var(--bg));
+  transition:--acc .7s ease;
+}
+/* темна тема — теплий «вечірній» варіант */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15100C; --bg-panel:#201812; --bg-soft:#281F17; --grid:rgba(255,220,180,.035);
+    --ink:#F5EBDD; --ink-soft:#BBA894; --on-acc:#1A120C;
+    --tomato:#FF6A4D; --herb:#5CC285; --saffron:#FFC24D; --saffron-fill:#FFC24D; --plum:#C890D6;
+    --red:#FF5C6E; --ok:#4FD19E; --sim:#FFA04D; --core:#4A3526; --core-2:#5E4330;
+    --line:#382B21; --line-strong:#4A3A2C; --nav-bg:rgba(32,24,18,.86);
+    --tint-red:rgba(255,92,110,.12); --tint-ok:rgba(79,209,158,.11); --tint-sim:rgba(255,160,77,.12);
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35); --shadow-lg:0 2px 6px rgba(0,0,0,.3), 0 26px 64px rgba(0,0,0,.5);
+    --hero-bg:radial-gradient(600px 360px at 90% 0%, rgba(255,150,100,.22), transparent 60%), linear-gradient(135deg,#A9311B 0%,#8A2614 60%,#6E1D0F 100%);
+    --px-a:color-mix(in srgb, var(--acc) 10%, var(--bg)); --px-b:color-mix(in srgb, var(--acc) 22%, var(--bg)); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15100C; --bg-panel:#201812; --bg-soft:#281F17; --grid:rgba(255,220,180,.035);
+  --ink:#F5EBDD; --ink-soft:#BBA894; --on-acc:#1A120C;
+  --tomato:#FF6A4D; --herb:#5CC285; --saffron:#FFC24D; --saffron-fill:#FFC24D; --plum:#C890D6;
+  --red:#FF5C6E; --ok:#4FD19E; --sim:#FFA04D; --core:#4A3526; --core-2:#5E4330;
+  --line:#382B21; --line-strong:#4A3A2C; --nav-bg:rgba(32,24,18,.86);
+  --tint-red:rgba(255,92,110,.12); --tint-ok:rgba(79,209,158,.11); --tint-sim:rgba(255,160,77,.12);
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35); --shadow-lg:0 2px 6px rgba(0,0,0,.3), 0 26px 64px rgba(0,0,0,.5);
+  --hero-bg:radial-gradient(600px 360px at 90% 0%, rgba(255,150,100,.22), transparent 60%), linear-gradient(135deg,#A9311B 0%,#8A2614 60%,#6E1D0F 100%);
+  --px-a:color-mix(in srgb, var(--acc) 10%, var(--bg)); --px-b:color-mix(in srgb, var(--acc) 22%, var(--bg)); color-scheme:dark;
+}
+/* колір активного розділу */
+[data-sec="s1"], [data-sec="map"], [data-sec="practice"], [data-sec="quiz"], [data-sec="ref"]{ --acc:var(--tomato); }
+[data-sec="s2"]{ --acc:var(--herb); }
+[data-sec="s3"]{ --acc:var(--saffron); }
+[data-sec="s4"]{ --acc:var(--plum); }
+
+/* ---------- база ---------- */
+*{box-sizing:border-box;}
+body{
+  background:linear-gradient(var(--grid) 1px, transparent 1px) 0 0/32px 32px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/32px 32px, var(--bg);
+  background-attachment:fixed;
+  color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.68; min-height:100vh; -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+body::after{content:""; position:fixed; inset:0; pointer-events:none; z-index:90; opacity:.06; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+::selection{background:var(--acc); color:var(--on-acc);}
+h1,h2,h3,h4{margin:0 0 .5em; text-wrap:balance; line-height:1.25;}
+h3,h4{font-family:var(--f-body); font-weight:800; letter-spacing:-.005em;}
+.mono{font-family:var(--f-mono);}
+p{margin:0 0 .8em;}
+b,strong{font-weight:800;}
+.frame{position:relative; z-index:1; max-width:1240px; margin:0 auto; padding-block:18px 80px; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));}
+.hand{font-family:var(--f-hand); font-weight:700; color:var(--acc); font-size:26px; line-height:1.1;}
+.mark{background:linear-gradient(transparent 58%, color-mix(in srgb, var(--acc) 22%, transparent) 58%); padding:0 2px;}
+
+/* ---------- паралакс-фон ---------- */
+.px-bg{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
+.px-layer{position:absolute; left:0; right:0; top:0; will-change:transform;}
+.px-shape{position:absolute; --sa:var(--px-a); --sb:var(--px-b);}
+.px-shape svg{width:100%; height:100%; display:block; overflow:visible;}
+
+/* ---------- HUD ---------- */
+.hud-bar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; padding:9px 10px 9px 18px; background:var(--nav-bg);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid var(--line); border-radius:14px; margin-bottom:14px; box-shadow:var(--shadow);
+  font-family:var(--f-mono); font-size:11.5px; letter-spacing:.04em; color:var(--ink-soft);}
+.hud-bar .dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--acc); margin-right:8px; box-shadow:0 0 0 3px var(--acc-t);}
+.theme-btn{font-family:var(--f-body); font-weight:700; font-size:12.5px; background:var(--bg-soft); color:var(--ink); border:1px solid var(--line); border-radius:999px; padding:7px 14px; cursor:pointer; transition:.18s;}
+.theme-btn:hover{border-color:var(--acc); color:var(--acc); background:var(--acc-t);}
+
+/* ---------- HERO (томатний постер) ---------- */
+header.hero{position:relative; isolation:isolate; overflow:hidden; border-radius:28px; color:#FFF4E6; background:var(--hero-bg); box-shadow:var(--shadow-lg);
+  padding:clamp(26px,4.6vw,54px) clamp(20px,4.5vw,54px); margin-bottom:16px; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:20px; align-items:center;}
+.hero-num{position:absolute; left:-10px; bottom:-0.3em; z-index:-1; font-family:var(--f-display); font-weight:800; line-height:1; font-size:clamp(150px,24vw,300px); letter-spacing:-.06em;
+  color:transparent; -webkit-text-stroke:1.5px rgba(255,244,230,.16); user-select:none; pointer-events:none;}
+.hero-shape{position:absolute; z-index:-1; pointer-events:none; --sa:rgba(0,0,0,.08); --sb:rgba(255,230,210,.22);}
+.hero-shape svg{width:100%; height:100%;}
+.hero-tag{display:inline-block; font-family:var(--f-mono); font-size:11.5px; letter-spacing:.14em; color:#FFF4E6; border:1.5px solid rgba(255,244,230,.6); padding:5px 13px; border-radius:20px; margin-bottom:20px;}
+header.hero h1{font-family:var(--f-display); font-size:clamp(24px,3.5vw,44px); font-weight:800; text-transform:uppercase; line-height:1.08; letter-spacing:-.01em; margin:0;}
+header.hero .hand{color:#FFF4E6; font-size:clamp(24px,2.6vw,34px); margin-top:12px; display:block;}
+header.hero p.sub{color:rgba(255,244,230,.88); max-width:640px; font-size:16.5px; margin:14px 0 24px; line-height:1.6;}
+.hero-meta{display:flex; flex-wrap:wrap; gap:10px;}
+header.hero .chip{display:inline-flex; align-items:baseline; gap:8px; background:rgba(255,244,230,.12); border:1px solid rgba(255,244,230,.3); color:#FFF4E6; padding:8px 14px; border-radius:999px; font-size:13.5px; font-weight:600;}
+header.hero .chip b{font-family:var(--f-display); font-size:16px;}
+.plate-wrap{position:relative; width:min(420px,100%); aspect-ratio:1; margin-left:auto;}
+.plate{position:absolute; inset:7%; border-radius:50%; background:#FFF6EA; box-shadow:0 30px 60px rgba(90,20,5,.35), inset 0 0 0 14px #FBEBD8, inset 0 0 0 16px #F3DAC0;}
+.food{position:absolute;} .food svg{width:100%; height:100%; display:block; overflow:visible;}
+@media(max-width:760px){ header.hero{grid-template-columns:minmax(0,1fr);} .plate-wrap{width:min(300px,80%); margin:6px auto 0;} }
+
+/* ---------- вкладки ---------- */
+nav.tabs{position:sticky; top:calc(env(safe-area-inset-top,0px) + 8px); z-index:50; display:flex; gap:4px; overflow-x:auto; background:var(--nav-bg);
+  backdrop-filter:blur(14px) saturate(1.3); -webkit-backdrop-filter:blur(14px) saturate(1.3); border:1px solid var(--line); border-radius:18px; padding:6px; margin-bottom:20px; box-shadow:var(--shadow); scrollbar-width:none;}
+nav.tabs::-webkit-scrollbar{display:none;}
+nav.tabs button{flex:0 0 auto; font-family:var(--f-body); font-weight:700; font-size:13.5px; background:transparent; color:var(--ink-soft); border:1px solid transparent; padding:9px 15px; border-radius:12px; cursor:pointer; transition:.18s; white-space:nowrap; display:inline-flex; align-items:center; gap:8px;}
+nav.tabs button i{width:9px; height:9px; border-radius:50%; flex:none;}
+nav.tabs button:hover{background:var(--bg-soft); color:var(--ink);}
+nav.tabs button.active{background:var(--acc); color:var(--on-acc); box-shadow:0 6px 16px color-mix(in srgb, var(--acc) 35%, transparent);}
+nav.tabs button.active i{background:var(--on-acc) !important;}
+.nav-progress{position:absolute; left:16px; right:16px; bottom:0; height:3px; border-radius:2px; overflow:hidden; pointer-events:none;}
+.nav-progress i{display:block; height:100%; width:0; background:var(--acc); transition:width .12s linear;}
+button:focus-visible, .opt:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible{outline:2px solid var(--acc); outline-offset:2px;}
+
+/* ---------- панель-розділ ---------- */
+section.panel{display:none; margin-bottom:22px;}
+section.panel.active{display:grid; grid-template-columns:minmax(0,1fr) 262px; gap:20px 24px; align-items:start; animation:fadeIn .4s ease;}
+section.panel.plain.active{display:block;}
+@keyframes fadeIn{from{opacity:.3; transform:translateY(8px);} to{opacity:1; transform:none;}}
+.sec-head{grid-column:1 / -1; position:relative; overflow:hidden; isolation:isolate; display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(14px,3vw,30px); align-items:start;
+  background:var(--bg-panel); border:1px solid var(--line); border-radius:24px; padding:clamp(20px,3.4vw,34px); padding-right:clamp(20px,22vw,250px); box-shadow:var(--shadow);}
+section.panel.plain .sec-head{margin-bottom:18px; padding-right:clamp(20px,3.4vw,34px);}
+.sec-head::before{content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:var(--acc);}
+.sec-deco{position:absolute; right:-40px; top:50%; translate:0 -50%; width:clamp(150px,22vw,270px); aspect-ratio:1; z-index:-1; pointer-events:none;
+  --sa:color-mix(in srgb, var(--acc) 85%, #000 0%); --sb:var(--bg-panel);}
+.sec-deco svg{width:100%; height:100%; overflow:visible;}
+.sec-idx{font-family:var(--f-display); font-weight:800; font-size:clamp(46px,7vw,84px); line-height:.9; letter-spacing:-.05em; color:var(--acc); min-width:1.2em;}
+.sec-kicker{font-family:var(--f-mono); font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--acc); font-weight:700;}
+.sec-head h2{font-family:var(--f-display); font-weight:700; font-size:clamp(19px,2.4vw,27px); line-height:1.25; letter-spacing:-.01em; margin:8px 0 6px;}
+.sec-head .hand{display:block; margin-bottom:10px;}
+.sec-head .lede{margin:0; max-width:76ch;}
+.sec-meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+.sec-meta:empty{display:none;}
+.sec-meta span{font-size:12.5px; font-weight:600; padding:5px 11px; border-radius:999px; background:var(--bg-soft); border:1px solid var(--line); color:var(--ink-soft);}
+.sec-meta span b{font-family:var(--f-display); color:var(--ink); margin-right:3px;}
+.sec-main{min-width:0; grid-column:1; grid-row:2;}
+.sec-head, .sec-toc{min-width:0;}
+@media(max-width:760px){ .sec-head{padding-right:clamp(20px,3.4vw,34px);} .sec-deco{opacity:.25; right:-60px;} }
+@media(max-width:640px){ .sec-head{grid-template-columns:minmax(0,1fr); gap:4px;} }
+
+/* ---------- зміст розділу + scroll-spy ---------- */
+.sec-toc{grid-column:2; grid-row:2; position:sticky; top:84px; max-height:calc(100vh - 104px); overflow:auto; scrollbar-width:thin;
+  background:var(--bg-panel); border:1px solid var(--line); border-radius:20px; padding:16px 12px 14px; box-shadow:var(--shadow);}
+.toc-title{font-family:var(--f-mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); padding:0 8px 6px;}
+.toc-list{display:flex; flex-direction:column; gap:1px;}
+.toc-group{font-size:11.5px; font-weight:800; color:var(--ink); padding:12px 8px 4px; display:flex; gap:8px; align-items:center;}
+.toc-group i{font-style:normal; font-family:var(--f-display); font-size:10.5px; color:var(--on-acc); background:var(--acc); width:20px; height:20px; border-radius:50%; display:grid; place-items:center; flex:none;}
+.toc-list a{--k:var(--acc); --kt:var(--acc-t); display:flex; gap:8px; padding:6px 8px; border-radius:10px; font-size:13px; line-height:1.38; color:var(--ink-soft); text-decoration:none; transition:.15s;}
+.toc-list a[data-kind="sim"]{--k:var(--sim); --kt:var(--tint-sim);}
+.toc-list a[data-kind="data"]{--k:var(--ok); --kt:var(--tint-ok);}
+.toc-list a[data-kind="extra"]{--k:var(--ink-soft); --kt:var(--bg-soft);}
+.toc-list a[data-kind="end"]{--k:var(--acc); margin-top:8px; border-top:1px dashed var(--line); padding-top:10px; border-radius:0 0 10px 10px;}
+.toc-list a .toc-no{font-family:var(--f-mono); font-size:11px; font-weight:700; color:var(--k); min-width:30px; padding-top:1px;}
+.toc-list a:hover{background:var(--bg-soft); color:var(--ink);}
+.toc-list a.on{background:var(--kt); color:var(--ink); font-weight:700; box-shadow:inset 3px 0 0 var(--k);}
+.toc-legend{display:flex; flex-wrap:wrap; gap:6px 12px; margin:12px 8px 0; padding-top:12px; border-top:1px solid var(--line); font-size:11px; color:var(--ink-soft);}
+.toc-legend span::before{content:""; display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; background:var(--k);}
+@media(max-width:1020px){
+  section.panel.active{grid-template-columns:minmax(0,1fr);}
+  .sec-toc{grid-column:1; grid-row:auto; position:sticky; top:72px; z-index:40; max-height:none; overflow:visible; padding:8px; border-radius:16px; background:var(--nav-bg); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);}
+  .sec-main{grid-row:auto;}
+  .toc-title, .toc-group, .toc-legend{display:none;}
+  .toc-list{flex-direction:row; overflow-x:auto; gap:4px; scrollbar-width:none;}
+  .toc-list::-webkit-scrollbar{display:none;}
+  .toc-list a{flex:0 0 auto; white-space:nowrap; max-width:240px; overflow:hidden; text-overflow:ellipsis; border:1px solid var(--line); background:var(--bg-panel);}
+  .toc-list a[data-kind="end"]{margin-top:0; border-top:1px solid var(--line); padding-top:6px; border-radius:10px;}
+}
+
+/* ---------- тематичні групи ---------- */
+.group-label{display:flex; align-items:center; gap:12px; margin:32px 2px 14px; font-weight:800; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft);}
+.sec-main > .group-label:first-child{margin-top:4px;}
+.group-label b{font-family:var(--f-display); font-size:12.5px; color:var(--on-acc); background:var(--acc); width:32px; height:32px; border-radius:50%; display:grid; place-items:center; letter-spacing:0; flex:none; rotate:-6deg;}
+.group-label::after{content:""; flex:1; height:0; border-top:2px dashed var(--line-strong);}
+
+/* ---------- блоки ---------- */
+article.block{--k:var(--acc); --kt:var(--acc-t); position:relative; background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius);
+  padding:22px clamp(16px,2.6vw,28px) 24px; box-shadow:var(--shadow); margin-bottom:16px; scroll-margin-top:90px; min-width:0;}
+@media(max-width:1020px){ article.block{scroll-margin-top:136px;} }
+article.block::before{content:""; position:absolute; left:-1px; top:24px; height:44px; width:5px; border-radius:0 5px 5px 0; background:var(--k);}
+article.block[data-kind="sim"]{--k:var(--sim); --kt:var(--tint-sim);}
+article.block[data-kind="data"]{--k:var(--ok); --kt:var(--tint-ok);}
+article.block[data-kind="extra"]{--k:var(--ink-soft); --kt:var(--bg-soft);}
+.block-head{display:flex; gap:14px; align-items:center; margin-bottom:14px;}
+.block-no{flex:none; min-width:50px; height:50px; padding:0 8px; border-radius:50%; display:grid; place-items:center; rotate:-5deg;
+  font-family:var(--f-display); font-weight:700; font-size:14px; color:var(--k); background:var(--kt); border:1.5px solid color-mix(in srgb, var(--k) 35%, transparent);}
+.kind{display:block; font-family:var(--f-mono); font-size:10.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--k);}
+.block[data-kind="theory"] .kind::before{content:"◆  Теорія";}
+.block[data-kind="sim"] .kind::before{content:"▶  Симулятор";}
+.block[data-kind="data"] .kind::before{content:"▦  Схема · таблиця";}
+.block[data-kind="extra"] .kind::before{content:"＋  Поглиблення";}
+.block-head h3{margin:3px 0 0; font-size:clamp(17px,1.9vw,19.5px); line-height:1.3;}
+
+/* ---------- текст ---------- */
+.lede{color:var(--ink-soft); font-size:16px; max-width:78ch;}
+.prose{max-width:80ch;}
+.muted{color:var(--ink-soft);}
+.mini-title{display:block; font-family:var(--f-mono); font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); margin:20px 0 10px;}
+.mini-title:first-child{margin-top:4px;}
+.tag-sim{display:inline-block; font-family:var(--f-mono); font-size:10.5px; font-weight:700; letter-spacing:.1em; color:var(--sim); background:var(--tint-sim); border:1px solid color-mix(in srgb, var(--sim) 40%, transparent); border-radius:6px; padding:1px 7px; margin:0 2px; vertical-align:middle;}
+.definition{position:relative; padding:20px 22px 20px 24px; border-radius:18px; background:linear-gradient(135deg, var(--acc-t), transparent 80%); border:1px solid color-mix(in srgb, var(--acc) 28%, transparent); margin-bottom:12px;}
+.definition .term{display:block; font-family:var(--f-display); font-weight:700; font-size:17px; color:var(--acc); margin-bottom:4px;}
+.definition p{margin:0; font-size:16.5px;}
+.points{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:14px 0;}
+.point{padding:14px 16px; border-radius:16px; background:var(--bg-soft); border:1px solid var(--line); border-top:4px solid var(--acc);}
+.point.warn{border-top-color:var(--red);} .point.ok{border-top-color:var(--ok);}
+.point b{display:block; font-weight:800; margin-bottom:4px;}
+.point p{margin:0; color:var(--ink-soft); font-size:15px; line-height:1.6;}
+.checklist{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:8px;}
+.checklist li{display:flex; gap:10px; align-items:flex-start; padding:10px 14px; border-radius:12px; background:var(--tint-ok); border:1px solid color-mix(in srgb,var(--ok) 25%,transparent); font-weight:600; font-size:15px; line-height:1.45;}
+.checklist li::before{content:"✓"; color:var(--ok); font-weight:800;}
+.chip{display:inline-block; font-size:13px; font-weight:700; padding:5px 12px; border-radius:999px; background:var(--acc-t); color:var(--ink); margin:0 6px 7px 0; line-height:1.4;}
+.equation{display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; margin:6px 0 4px;}
+.eq-main{background:var(--acc); color:var(--on-acc); border-radius:18px; padding:14px 20px; font-family:var(--f-display); font-weight:600; font-size:17px; line-height:1.2; rotate:-1.5deg;}
+.eq-op{font-family:var(--f-display); font-weight:800; font-size:28px; color:var(--acc);}
+.eq-item{display:flex; align-items:center; gap:10px; font-weight:800; font-size:15px; line-height:1.25;}
+.stk{width:46px; height:46px; border-radius:50%; background:var(--acc); display:grid; place-items:center; rotate:-6deg; flex-shrink:0; box-shadow:0 6px 14px rgba(0,0,0,.12);}
+.stk svg{width:24px; height:24px; fill:none; stroke:var(--on-acc); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
+.ic{width:26px; height:26px; fill:none; stroke:var(--acc); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;}
+
+/* ---------- висновок ---------- */
+.takeaway{position:relative; overflow:hidden; display:grid; grid-template-columns:auto minmax(0,1fr); gap:18px; align-items:start; padding:24px clamp(18px,3vw,28px);
+  border-radius:22px; margin:26px 0 6px; color:#FFF4E6; scroll-margin-top:90px;
+  background:radial-gradient(420px 220px at 100% 0%, color-mix(in srgb, var(--acc) 55%, transparent), transparent 65%), linear-gradient(135deg, #3A2418, #24160F); box-shadow:var(--shadow-lg);}
+.tk-icon{width:48px; height:48px; border-radius:50%; background:var(--acc); display:grid; place-items:center; font-size:20px; font-weight:800; color:var(--on-acc); rotate:-6deg;}
+.tk-label{font-family:var(--f-hand); font-size:28px; font-weight:700; color:#FFD9A8; line-height:1;}
+.takeaway p{margin:8px 0 0; color:rgba(255,244,230,.92); font-size:16.5px; line-height:1.65; max-width:84ch;}
+
+/* ---------- акордеони ---------- */
+details.acc{border:1px solid var(--line); border-radius:16px; margin-bottom:10px; overflow:hidden; background:var(--bg-panel); transition:border-color .2s, box-shadow .2s;}
+details.acc[open]{border-color:color-mix(in srgb, var(--acc) 40%, var(--line)); box-shadow:0 6px 20px rgba(60,30,10,.07);}
+details.acc summary{cursor:pointer; list-style:none; padding:14px 16px 14px 18px; display:flex; justify-content:space-between; gap:12px; align-items:center; font-weight:700; font-size:15.5px; line-height:1.4; transition:background .15s;}
+details.acc summary::-webkit-details-marker{display:none;}
+details.acc summary:hover{background:var(--bg-soft); color:var(--acc);}
+details.acc summary .arrow{flex:0 0 auto; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-size:9px; color:var(--acc); background:var(--acc-t); transition:transform .25s;}
+details.acc[open] summary .arrow{transform:rotate(90deg);}
+details.acc .acc-body{padding:14px 20px 8px; max-width:86ch; border-top:1px dashed var(--line);}
+
+/* ---------- сітки й картки ---------- */
+.grid2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;}
+.grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;}
+.grid4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px;}
+.grid5{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px;}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:800px){.grid2,.grid3{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:480px){.grid4{grid-template-columns:minmax(0,1fr);}}
+.card{background:var(--bg-soft); border:1px solid var(--line); border-radius:16px; padding:16px 18px; min-width:0; line-height:1.55;}
+.card h4{color:var(--acc); font-size:15.5px; margin-bottom:6px;}
+.card p:last-child{margin-bottom:0;}
+.card .k{font-family:var(--f-mono); font-size:11.5px; color:var(--ink-soft);}
+a.card{color:inherit; text-decoration:none; cursor:pointer; transition:.2s;}
+a.card:hover{transform:translateY(-4px) rotate(-.4deg); box-shadow:var(--shadow-lg);}
+.plan-card{display:flex; flex-direction:column; gap:4px; color:#FFF6EA !important; border:0; position:relative; overflow:hidden; min-height:200px;}
+.plan-card .plan-n{font-family:var(--f-display); font-weight:800; font-size:42px; line-height:1; margin-bottom:8px;}
+.plan-card h4{color:inherit !important; font-size:17px;}
+.plan-card p{font-size:14px; flex:1; opacity:.9;}
+.plan-card .k{color:inherit !important; font-weight:700; opacity:.9;}
+.plan-card .ghost{position:absolute; right:-24px; top:16px; width:120px; height:120px; opacity:.22;}
+.plan-card .ghost svg{width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:.8;}
+
+/* ---------- кнопки ---------- */
+.btn{font-family:var(--f-body); font-weight:700; font-size:13.5px; cursor:pointer; border:1.5px solid var(--acc); background:var(--acc); color:var(--on-acc); padding:9px 16px; border-radius:999px; transition:.18s; line-height:1.3;}
+.btn:hover{filter:brightness(1.07); transform:translateY(-1px);}
+.btn.ghost{background:var(--bg-panel); color:var(--ink); border-color:var(--line-strong);}
+.btn.ghost:hover{border-color:var(--acc); color:var(--acc); background:var(--acc-t); filter:none;}
+.btn.warn{background:var(--bg-panel); color:var(--red); border-color:color-mix(in srgb, var(--red) 45%, transparent);}
+.btn.warn:hover{background:var(--tint-red);}
+.btn.small{padding:6px 13px; font-size:12.5px;}
+.btn.active{background:var(--acc); border-color:var(--acc); color:var(--on-acc); box-shadow:0 4px 12px color-mix(in srgb, var(--acc) 30%, transparent);}
+.btn:disabled{opacity:.5; cursor:default; transform:none;}
+.btn.active:disabled{opacity:1;}
+.btnrow{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; align-items:center;}
+
+/* ---------- сцени ---------- */
+.mindmap-wrap{background:radial-gradient(color-mix(in srgb, var(--acc) 18%, transparent) 1px, transparent 1.2px) 0 0/18px 18px, var(--bg-soft); border:1px solid var(--line); border-radius:18px; padding:14px; margin:14px 0; overflow-x:auto;}
+.mindmap-wrap svg{width:100%; min-width:560px; height:auto; display:block;}
+.sim-stage{background:var(--bg-soft); border:1px solid var(--line); border-radius:18px; padding:12px; overflow-x:auto;}
+.sim-stage svg{width:100%; height:auto; display:block;}
+.sim-log{position:relative; background:var(--bg-soft); border:1px solid var(--line); border-radius:14px; padding:11px 16px 11px 34px; font-size:14.5px; line-height:1.55; min-height:46px; margin-top:10px; color:var(--ink);}
+.sim-log::before{content:"›"; position:absolute; left:14px; top:8px; font-family:var(--f-mono); font-weight:700; font-size:18px; color:var(--sim);}
+.result-box{background:linear-gradient(135deg, var(--acc-t), transparent 85%), var(--bg-panel); border:1px solid color-mix(in srgb, var(--acc) 35%, var(--line)); border-radius:16px; padding:16px 20px; margin-top:10px;}
+.result-box .big{font-size:22px; line-height:1.3; color:var(--acc); font-family:var(--f-display); font-weight:700; margin:2px 0;}
+
+/* svg-токени */
+.sv-bg{fill:var(--bg-soft);} .sv-node{fill:var(--bg-panel); stroke:var(--line-strong); stroke-width:2;}
+.sv-core{fill:var(--core);} .sv-core-t{fill:#FFF4E6;} .sv-core-t2{fill:#FFD9A8;}
+.sv-t{fill:var(--ink); font-family:var(--f-body); font-size:13px;} .sv-ts{fill:var(--ink-soft); font-family:var(--f-mono); font-size:10.5px;}
+.sv-line{stroke:var(--line-strong); stroke-width:2; fill:none;} .sv-arrow{fill:var(--ink-soft);}
+.st-tomato{stroke:var(--tomato);} .st-herb{stroke:var(--herb);} .st-saffron{stroke:var(--saffron);} .st-plum{stroke:var(--plum);} .st-acc{stroke:var(--acc);}
+.sv-node.on{fill:var(--acc-t); stroke:var(--acc); stroke-width:3;}
+
+/* ---------- поля, калькулятори, kv ---------- */
+.field{display:flex; flex-direction:column; gap:5px; font-size:12px; font-weight:700; color:var(--ink-soft);}
+.field input, .field select{font-family:var(--f-mono); font-size:15px; padding:9px 11px; border:1px solid var(--line-strong); border-radius:12px; background:var(--bg-panel); color:var(--ink); width:100%;}
+.field input[type=range]{padding:0; accent-color:var(--acc); border:0; background:none;}
+.field input:focus, .field select:focus, .field textarea:focus{outline:none; border-color:var(--acc); box-shadow:0 0 0 3px var(--acc-t);}
+.calc{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:12px 0; padding:16px; border-radius:16px; background:var(--bg-soft); border:1px solid var(--line);}
+.kv{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-top:10px;}
+.kv > div{background:var(--bg-panel); border:1px solid var(--line); border-radius:16px; padding:12px 14px; min-width:0;}
+.kv .l{font-family:var(--f-mono); font-size:10.5px; font-weight:700; color:var(--ink-soft); letter-spacing:.08em;}
+.kv .v{font-family:var(--f-display); font-weight:700; font-size:20px; line-height:1.35;}
+.kv .v.red{color:var(--red);} .kv .v.ok{color:var(--ok);} .kv .v.acc{color:var(--acc);}
+.kv .k{font-size:12px; color:var(--ink-soft);}
+
+/* класифікатор */
+.cls-item{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; justify-content:space-between; padding:11px 14px; border:1px solid var(--line); border-radius:14px; background:var(--bg-panel); margin-bottom:8px; transition:.2s;}
+.cls-item .txt{flex:1 1 240px; min-width:0; font-weight:600;}
+.cls-item .opts{display:flex; gap:6px; flex-wrap:wrap;}
+.cls-item.right{border-color:var(--ok); background:var(--tint-ok);}
+.cls-item.wrong{border-color:var(--red); background:var(--tint-red);}
+.cls-item .fb{flex-basis:100%; font-size:14px; color:var(--ink-soft);}
+.badge{display:inline-block; font-family:var(--f-mono); font-size:11px; font-weight:700; padding:2px 9px; border-radius:20px; border:1px solid currentColor;}
+.badge.ok{color:var(--ok);} .badge.red{color:var(--red);} .badge.acc{color:var(--acc);}
+
+/* ---------- спецелементи теми ---------- */
+/* цикл: кнопки-стадії */
+.stage-tg{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:12px 0;}
+.stage-tg button{font:inherit; font-size:13.5px; font-weight:700; text-align:left; cursor:pointer; padding:10px 12px; border-radius:14px; border:1.5px solid var(--acc); background:var(--acc-t); color:var(--ink); display:flex; gap:10px; align-items:center; transition:.18s;}
+.stage-tg button b{font-family:var(--f-display); color:var(--acc); font-size:15px;}
+.stage-tg button.off{border-style:dashed; border-color:var(--line-strong); background:var(--bg-panel); color:var(--ink-soft); text-decoration:line-through;}
+.cyc-row{display:grid; grid-template-columns:200px minmax(0,1fr); gap:20px; align-items:center;}
+@media(max-width:560px){ .cyc-row{grid-template-columns:minmax(0,1fr);} .cyc-row svg{max-width:200px;} }
+/* шеврони */
+.chevrons{display:grid; grid-template-columns:repeat(3,1fr); margin:6px 0 14px;}
+.chev{min-height:96px; display:flex; align-items:center; gap:14px; padding:0 26px 0 56px; color:var(--on-acc); margin-right:-22px;
+  clip-path:polygon(0 0, calc(100% - 36px) 0, 100% 50%, calc(100% - 36px) 100%, 0 100%, 36px 50%);}
+.chev:first-child{padding-left:24px; clip-path:polygon(0 0, calc(100% - 36px) 0, 100% 50%, calc(100% - 36px) 100%, 0 100%); border-radius:18px 0 0 18px;}
+.chev:last-child{margin-right:0;}
+.chev .r{font-family:var(--f-display); font-weight:800; font-size:34px; line-height:1;}
+.chev h4{margin:0; font-family:var(--f-display); font-size:16px; font-weight:700; color:inherit;}
+@media(max-width:700px){ .chevrons{grid-template-columns:1fr; gap:6px;} .chev,.chev:first-child{clip-path:none; border-radius:14px; margin:0; padding:14px 18px; min-height:0;} }
+/* чек кулінарної готовності */
+.ticket{position:relative; background:var(--bg-panel); border:1px solid var(--line); border-radius:6px; padding:22px 24px 40px; margin:12px 0 30px; box-shadow:var(--shadow);}
+.check-row{display:flex; gap:12px; align-items:center; padding:9px 0; border-bottom:1.5px dashed var(--line); font-weight:700;}
+.check-row:last-of-type{border:0;}
+.check-row i{width:24px; height:24px; border-radius:7px; background:var(--acc); display:grid; place-items:center; flex-shrink:0; color:var(--on-acc); font-style:normal; font-size:13px; font-weight:800;}
+.stamp{position:absolute; right:-6px; bottom:-20px; rotate:-10deg; border:3.5px solid var(--acc); color:var(--acc); border-radius:12px; padding:8px 14px; font-family:var(--f-display); font-weight:800; font-size:12.5px; line-height:1.2; text-align:center; background:var(--bg-panel);}
+/* Венн */
+.venn-grid{display:grid; grid-template-columns:minmax(0,440px) minmax(0,1fr); gap:20px; align-items:center;}
+.venn svg{width:100%; height:auto; display:block; overflow:visible;}
+.venn .blend{mix-blend-mode:multiply;}
+:root[data-theme="dark"] .venn .blend{mix-blend-mode:normal;}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .venn .blend{mix-blend-mode:normal;} }
+@media(max-width:860px){ .venn-grid{grid-template-columns:minmax(0,1fr);} .venn{max-width:420px; margin:0 auto;} }
+/* органи чуття */
+.senses{display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:12px 0;}
+.sense{text-align:center; padding:12px 6px; border-radius:16px; border:1.5px dashed var(--line-strong); color:var(--ink-soft); font-size:12.5px; font-weight:700; transition:.25s;}
+.sense .ic{display:block; margin:0 auto 6px; stroke:var(--ink-soft); width:30px; height:30px;}
+.sense.on{border-style:solid; border-color:var(--acc); background:var(--acc-t); color:var(--ink);}
+.sense.on .ic{stroke:var(--acc);}
+@media(max-width:480px){ .senses{grid-template-columns:repeat(3,1fr);} }
+/* ризик-шкала */
+.risk{display:grid; gap:8px; margin-top:10px;}
+.risk div{font-size:14px; font-weight:700;}
+.risk i{display:block; height:10px; border-radius:5px; margin-top:3px;}
+/* кубики */
+.dice-row{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; align-items:center;}
+@media(max-width:700px){ .dice-row{grid-template-columns:minmax(0,1fr);} }
+.speed{height:16px; border-radius:8px; background:var(--bg-panel); border:1px solid var(--line); overflow:hidden; margin-top:6px;}
+.speed i{display:block; height:100%; background:linear-gradient(90deg, var(--acc), var(--sim)); width:0; transition:width .5s cubic-bezier(.2,.8,.2,1);}
+/* віяло документів */
+.docs-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,460px); gap:20px; align-items:center;}
+@media(max-width:860px){ .docs-grid{grid-template-columns:minmax(0,1fr);} }
+.doc-list{list-style:none; padding:0; margin:0;}
+.doc-list li{display:grid; grid-template-columns:72px 1fr; gap:10px; padding:9px 0; border-bottom:1.5px dashed var(--line); font-weight:600; align-items:center;}
+.doc-list b{font-family:var(--f-display); color:var(--acc); font-size:14px;}
+.fan{position:relative; aspect-ratio:1.3; container-type:inline-size;}
+.fan-card{position:absolute; left:34%; bottom:3%; width:32%; height:66%; border-radius:16px; background:var(--bg-panel); border:1px solid var(--line); box-shadow:0 16px 40px rgba(60,20,60,.16); transform-origin:50% 230%; padding:5cqw 4cqw; transition:translate .35s cubic-bezier(.3,1.5,.6,1);}
+.fan-card:hover{translate:0 -5cqw;}
+.fan-card .ab{font-family:var(--f-display); font-weight:800; font-size:5cqw; color:var(--acc); line-height:1; white-space:nowrap;}
+.fan-card .lines{margin-top:4cqw;}
+.fan-card .lines i{display:block; height:1.2cqw; border-radius:1cqw; background:var(--acc-t); margin-bottom:1.8cqw;}
+/* закладки збірника */
+.tabs3{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:50px 14px; margin-top:50px;}
+.tabcard{position:relative; border-top-left-radius:0;}
+.tabcard .tab{position:absolute; top:-38px; left:-1px; height:38px; padding:0 16px; border-radius:14px 14px 0 0; background:var(--acc); color:var(--on-acc); font-family:var(--f-display); font-weight:600; font-size:13px; display:flex; align-items:center;}
+/* аркуш ГСТ */
+.paper{background:var(--bg-panel); border:1px solid var(--line); border-radius:6px; padding:26px 26px 18px; rotate:1deg; box-shadow:var(--shadow-lg); position:relative; margin-top:14px;}
+.paper::before{content:""; position:absolute; top:-13px; left:50%; width:110px; height:26px; margin-left:-55px; background:color-mix(in srgb, var(--acc) 30%, transparent); rotate:-3deg;}
+.paper .ph{display:flex; justify-content:space-between; align-items:baseline; border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:6px;}
+.paper .ph b{font-family:var(--f-display); font-size:22px;}
+.paper .ph span{font-family:var(--f-mono); font-size:11px; font-weight:700; letter-spacing:.14em; color:var(--ink-soft);}
+.paper ul{list-style:none; padding:0; margin:0;}
+.paper li{display:grid; grid-template-columns:24px 1fr; gap:8px; padding:7px 0; border-bottom:1px solid var(--line); font-size:14.5px; line-height:1.45; font-weight:600;}
+.paper li:last-child{border:0;}
+.paper li::before{content:"✓"; color:var(--acc); font-weight:800;}
+/* вибір пунктів ГСТ */
+.pick{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:8px;}
+.pick button{font:inherit; font-size:14.5px; font-weight:600; text-align:left; cursor:pointer; padding:10px 14px; border-radius:14px; border:1.5px solid var(--line-strong); background:var(--bg-panel); color:var(--ink); transition:.15s; display:flex; gap:10px; align-items:flex-start;}
+.pick button::before{content:""; flex:none; width:18px; height:18px; margin-top:2px; border-radius:6px; border:2px solid var(--line-strong);}
+.pick button.on{border-color:var(--acc); background:var(--acc-t);}
+.pick button.on::before{background:var(--acc); border-color:var(--acc);}
+.pick button.right{border-color:var(--ok); background:var(--tint-ok);}
+.pick button.wrong{border-color:var(--red); background:var(--tint-red);}
+
+/* ---------- практика й тест ---------- */
+.quiz-q{border:1px solid var(--line); border-radius:var(--radius); padding:20px clamp(16px,2.6vw,24px); margin-bottom:14px; background:var(--bg-panel); box-shadow:var(--shadow);}
+.quiz-q h4{font-size:16.5px; margin-bottom:12px; display:flex; gap:10px; align-items:baseline;}
+.quiz-q textarea{font-family:var(--f-body); font-size:15px; padding:9px 11px; border:1px solid var(--line-strong); border-radius:12px; background:var(--bg-panel); color:var(--ink); width:100%;}
+.opt{display:block; width:100%; text-align:left; margin-bottom:8px; padding:11px 14px; border-radius:14px; border:1px solid var(--line-strong); background:var(--bg-soft); color:var(--ink); cursor:pointer; font-family:var(--f-body); font-size:15px; font-weight:600; transition:.15s;}
+.opt:hover:not(:disabled){border-color:var(--acc); background:var(--acc-t);}
+.opt:disabled{cursor:default;}
+.opt.correct{background:var(--tint-ok); border-color:var(--ok);}
+.opt.correct::after{content:"  ✓"; color:var(--ok); font-weight:800;}
+.opt.wrong{background:var(--tint-red); border-color:var(--red);}
+.quiz-fb{font-size:14.5px; margin-top:8px; color:var(--ink-soft); padding:10px 14px; border-radius:12px; background:var(--bg-soft);}
+#quizScoreBar{position:sticky; bottom:calc(env(safe-area-inset-bottom,0px) + 12px); background:linear-gradient(135deg, #3A2418, #24160F); color:#FFF4E6; padding:12px 14px 12px 20px; border-radius:999px; font-weight:700; display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; box-shadow:var(--shadow-lg);}
+#quizScore{font-family:var(--f-display);}
+#quizScoreBar .btn{background:#FFF4E6; color:#3A2418; border-color:#FFF4E6;}
+.idx{font-family:var(--f-mono); font-size:12px; color:#fff; background:linear-gradient(135deg, var(--sim), var(--tomato)); padding:3px 10px; border-radius:999px; font-weight:700; flex:0 0 auto;}
+.callout{--c:var(--red); --ct:var(--tint-red); position:relative; border:1px solid color-mix(in srgb, var(--c) 26%, transparent); border-left:4px solid var(--c); background:var(--ct);
+  padding:13px 18px; border-radius:6px 16px 16px 6px; margin:14px 0; max-width:88ch; line-height:1.6;}
+.callout.acc{--c:var(--acc); --ct:var(--acc-t);} .callout.ok{--c:var(--ok); --ct:var(--tint-ok);}
+.callout > b:first-child{display:block; color:var(--c); font-weight:800; margin-bottom:2px;}
+
+/* ---------- глосарій ---------- */
+.gloss{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:0;}
+@media(max-width:800px){.gloss{grid-template-columns:minmax(0,1fr);}}
+.gloss div{padding:14px 16px; border:1px solid var(--line); border-radius:16px; background:var(--bg-panel); border-left:4px solid var(--c, var(--acc));}
+.gloss dt{font-weight:800; color:var(--c, var(--acc)); font-size:15.5px;}
+.gloss dd{margin:4px 0 0; color:var(--ink-soft); font-size:15px; line-height:1.55;}
+footer{text-align:center; color:var(--ink-soft); font-family:var(--f-mono); font-size:11.5px; padding:24px 0 0;}
+
+/* ---------- поява під час прокручування ---------- */
+.rv{opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .8s cubic-bezier(.16,1,.3,1); transition-delay:calc(var(--i,0) * 70ms);}
+.rv.from-top{transform:translateY(-26px);}
+.rv.in{opacity:1; transform:none;}
+
+/* ---------- ментальні карти ---------- */
+.mindmap-wrap svg, .sim-stage svg{overflow:visible;}
+.mm-node .mm-in{transform-box:fill-box; transform-origin:center;}
+.mm-node rect{transition:stroke-width .2s, filter .25s;}
+.mm-node.mm-hot rect{stroke-width:3; filter:drop-shadow(0 8px 16px rgba(90,40,10,.25));}
+.mm-wait .mm-in, .mm-wait .mm-link{opacity:0;}
+.mm-anim .mm-in{animation:mmPop .75s cubic-bezier(.2,1.35,.4,1) both; animation-delay:calc(var(--i,0) * 95ms + 80ms);}
+@keyframes mmPop{from{opacity:0; transform:translateY(14px) scale(.8);} to{opacity:1; transform:none;}}
+
+/* ---------- картки-перевертні ---------- */
+.fcard{position:relative; perspective:1100px; cursor:pointer; outline:none; min-width:0; -webkit-tap-highlight-color:transparent;}
+.fcard-inner{display:grid; height:100%; transform-style:preserve-3d; transition:transform .8s cubic-bezier(.3,1.3,.45,1);}
+.fcard:hover .fcard-inner{transform:rotateY(-8deg) rotateX(3deg);}
+.fcard.flipped .fcard-inner{transform:rotateY(180deg);}
+.fcard.flipped:hover .fcard-inner{transform:rotateY(172deg) rotateX(3deg);}
+.fcard:focus-visible .fcard-face{outline:2px solid var(--acc); outline-offset:2px;}
+.fcard-face{grid-area:1 / 1; position:relative; overflow:hidden; display:flex; flex-direction:column; min-height:140px; padding:16px 18px; border-radius:18px; border:1px solid var(--line); -webkit-backface-visibility:hidden; backface-visibility:hidden;}
+.fcard-face.front{background:linear-gradient(155deg, var(--bg-panel) 30%, var(--bg-soft)); box-shadow:var(--shadow);}
+.fcard-face.front::after{content:""; position:absolute; right:-36px; top:-36px; width:120px; height:120px; border-radius:50%; background:var(--acc-t); pointer-events:none;}
+.fcard-face.front h4{margin:auto 0 0; padding-top:14px; font-size:16.5px; line-height:1.3; color:var(--ink);}
+.fnum{font-family:var(--f-display); font-weight:800; font-size:13px; color:var(--acc);}
+.fic{width:54px; height:54px; margin-top:16px; fill:none; stroke:var(--acc); stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round; position:relative; z-index:1;}
+.fhint{margin-top:10px; font-family:var(--f-hand); font-size:19px; color:var(--ink-soft); transition:color .2s;}
+.fcard:hover .fhint{color:var(--acc);}
+.fcard-face.back{transform:rotateY(180deg); font-size:14.5px; line-height:1.55; color:var(--ink); background:linear-gradient(155deg, var(--acc-t), transparent 75%), var(--bg-panel); border-color:color-mix(in srgb, var(--acc) 40%, var(--line)); box-shadow:var(--shadow);}
+.fback-t{font-family:var(--f-mono); font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--acc); margin-bottom:8px;}
+.fcard-face.back p{margin:6px 0 0;}
+.fcard-face.back .ex{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line-strong); font-size:14px; color:var(--ink-soft);}
+.fcard.lvl .lvl-n{position:absolute; right:14px; top:2px; font-family:var(--f-display); font-weight:800; font-size:58px; line-height:1; color:var(--acc); opacity:.16;}
+
+@media (prefers-reduced-motion: reduce){ .rv{opacity:1; transform:none;} *{animation:none !important; transition:none !important;} html{scroll-behavior:auto;} }
+
+/* ---------- граф понять ---------- */
+.cg{margin-top:4px;}
+.cg-bar{display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; margin-bottom:12px;}
+.cg-search{flex:1 1 200px; min-width:0; max-width:300px; font-family:var(--f-body); font-size:14px; padding:8px 14px; border:1px solid var(--line-strong); border-radius:999px; background:var(--bg-panel); color:var(--ink);}
+.cg-search:focus{outline:none; border-color:var(--acc); box-shadow:0 0 0 3px var(--acc-t);}
+.cg-chips{display:flex; flex-wrap:wrap; gap:6px;}
+.cg-chip{font-family:var(--f-body); font-size:12.5px; font-weight:700; cursor:pointer; padding:6px 11px; border-radius:999px; border:1px solid var(--line-strong); background:var(--bg-panel); color:var(--ink-soft); display:inline-flex; align-items:center; gap:7px; transition:.2s;}
+.cg-chip i{width:10px; height:10px; border-radius:50%; background:var(--c, var(--ink-soft)); display:inline-block;}
+.cg-chip:hover{border-color:var(--c, var(--acc)); color:var(--ink);}
+.cg-chip.on{border-color:var(--c, var(--acc)); background:color-mix(in srgb, var(--c, var(--acc)) 14%, var(--bg-panel)); color:var(--ink);}
+.cg-body{display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:14px; align-items:stretch;}
+.cg-stage{background:var(--bg-soft); border:1px solid var(--line); border-radius:18px; overflow-x:auto; overflow-y:hidden;}
+.cg-stage svg{display:block; width:100%; min-width:720px; height:auto; user-select:none; -webkit-user-select:none;}
+.cg .s1{--c:var(--tomato);} .cg .s2{--c:var(--herb);} .cg .s3{--c:var(--saffron);} .cg .s4{--c:var(--plum);}
+.cg-zone{fill:none; stroke:var(--c); stroke-opacity:.25; stroke-width:1.5; stroke-dasharray:5 7;}
+.cg-zt{fill:var(--c); opacity:.8; font-family:var(--f-mono); font-size:12px; font-weight:700; letter-spacing:.12em;}
+.cg-e{stroke:var(--line-strong); stroke-width:1.4; opacity:.8; transition:opacity .25s, stroke .25s, stroke-width .25s;}
+.cg-e.on{stroke:var(--ink-soft); stroke-width:2.6; opacity:1;}
+.cg-e.dim{opacity:.1;}
+.cg-n{cursor:pointer; outline:none; transition:opacity .25s;}
+.cg-n circle{fill:color-mix(in srgb, var(--c) 24%, var(--bg-panel)); stroke:var(--c); stroke-width:2; transition:stroke-width .2s, fill .2s;}
+.cg-n text{fill:var(--ink); font-family:var(--f-body); font-size:13px; font-weight:700; paint-order:stroke; stroke:var(--bg-soft); stroke-width:4px; stroke-linejoin:round;}
+.cg-n:hover circle, .cg-n:focus-visible circle, .cg-n.focus circle{stroke-width:3.5; fill:color-mix(in srgb, var(--c) 45%, var(--bg-panel));}
+.cg-n.sel circle{fill:var(--c); stroke:var(--ink); stroke-width:3;}
+.cg-n.dim{opacity:.16;}
+.cg-panel{background:var(--bg-panel); border:1px solid var(--line); border-radius:18px; padding:16px 18px; min-width:0; max-height:560px; overflow:auto;}
+.cg-tag{display:inline-flex; align-items:center; gap:7px; font-family:var(--f-mono); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--c);}
+.cg-tag i{width:9px; height:9px; border-radius:50%; background:var(--c);}
+.cg-title{font-family:var(--f-display); font-size:18px; font-weight:700; line-height:1.25; margin:8px 0 6px; color:var(--ink);}
+.cg-def{margin:0 0 12px; font-size:15px; line-height:1.6;}
+.cg-sub{font-family:var(--f-mono); font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); margin:12px 0 8px;}
+.cg-links{list-style:none; padding:0; margin:0; display:grid; gap:6px;}
+.cg-links button{width:100%; text-align:left; cursor:pointer; display:grid; grid-template-columns:auto minmax(0,1fr); gap:2px 9px; align-items:center; padding:8px 10px; border-radius:12px; border:1px solid var(--line); background:var(--bg-soft); color:var(--ink); font-family:var(--f-body); transition:.2s;}
+.cg-links button:hover, .cg-links button:focus-visible{border-color:var(--c); background:color-mix(in srgb, var(--c) 10%, var(--bg-soft)); outline:none;}
+.cg-links i{grid-row:span 2; width:10px; height:10px; border-radius:50%; background:var(--c);}
+.cg-links b{font-size:14px;} .cg-links small{font-size:12px; color:var(--ink-soft);}
+.cg-go{margin-top:14px; width:100%;}
+.cg-hint{font-size:14px; color:var(--ink-soft); line-height:1.55; margin:0 0 10px;}
+.cg-stat{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 4px;}
+.cg-stat span{font-family:var(--f-mono); font-size:12px; padding:4px 9px; border-radius:999px; background:var(--bg-soft); border:1px solid var(--line); color:var(--ink-soft);}
+.cg-stat b{color:var(--ink);}
+.cg-flash{animation:cgFlash 1.8s ease;}
+@keyframes cgFlash{0%,100%{box-shadow:var(--shadow);} 25%,60%{box-shadow:0 0 0 3px var(--acc), var(--shadow-lg);}}
+@media (max-width:860px){ .cg-body{grid-template-columns:minmax(0,1fr);} .cg-panel{max-height:none;} }
+.cg-swipe{display:none; font-family:var(--f-hand); font-size:18px; color:var(--ink-soft); text-align:center; margin:6px 0 0;}
+@media (max-width:760px){ .cg-swipe{display:block;} }
+
+@media print{ .px-bg, nav.tabs, .hud-bar, .sec-toc, body::after{display:none !important;} section.panel{display:block !important;} .rv{opacity:1 !important; transform:none !important;} }
+
+/* =========================================================
+   ТЕМА 2 — додаткові компоненти
+   ========================================================= */
+/* сковорідка в hero */
+.plate.pan{background:radial-gradient(circle at 42% 38%, #4B3428, #24160F 72%); box-shadow:0 30px 60px rgba(90,20,5,.42), inset 0 0 0 12px #3A2720, inset 0 0 0 15px #5A3B2D;}
+.pan-handle{position:absolute; left:84%; top:56%; width:34%; height:9%; border-radius:999px; background:linear-gradient(#3A2720,#1E120C); rotate:-14deg; transform-origin:0 50%; box-shadow:0 14px 26px rgba(90,20,5,.35);}
+.pan-handle::after{content:""; position:absolute; right:12%; top:32%; width:20%; height:36%; border-radius:999px; background:#E14B31;}
+.hero-steam{position:absolute; left:24%; top:-4%; width:52%; height:26%; overflow:visible;}
+.hero-steam path{fill:none; stroke:#FFF4E6; stroke-width:3.5; stroke-linecap:round; opacity:0; animation:k2steam 3.2s ease-in-out infinite;}
+.hero-steam path:nth-child(2){animation-delay:1s;} .hero-steam path:nth-child(3){animation-delay:2s;}
+@keyframes k2steam{0%{transform:translateY(14px); opacity:0;} 40%{opacity:.8;} 100%{transform:translateY(-24px); opacity:0;}}
+
+/* схеми нагрівання */
+.heat3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;}
+.heat3 > div{background:var(--bg-soft); border:1px solid var(--line); border-radius:18px; padding:14px; text-align:center;}
+.heat3 svg{width:140px; height:140px; display:block; margin:0 auto 6px; overflow:visible;}
+.heat3 b{display:block; font-family:var(--f-display); font-size:15px; color:var(--acc);}
+.heat3 p{margin:4px 0 0; font-size:14px; color:var(--ink-soft); line-height:1.5;}
+@media(max-width:700px){ .heat3{grid-template-columns:minmax(0,1fr);} }
+
+/* симулятор способу нагрівання */
+.heat-sim{display:grid; grid-template-columns:220px minmax(0,1fr); gap:20px; align-items:center;}
+.heat-sim svg{width:100%; max-width:220px; display:block; margin:0 auto; overflow:visible;}
+@media(max-width:640px){ .heat-sim{grid-template-columns:minmax(0,1fr);} }
+
+/* індукційна плита */
+.ind-sim{display:grid; grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:20px; align-items:center;}
+.ind-sim svg{width:100%; display:block; overflow:visible;}
+.ind-sim .lamp{display:inline-flex; align-items:center; gap:10px; font-family:var(--f-display); font-weight:700; font-size:20px;}
+.ind-sim .lamp i{width:18px; height:18px; border-radius:50%; background:var(--line-strong); box-shadow:0 0 0 5px var(--bg-soft);}
+.ind-sim .lamp.on i{background:var(--ok); box-shadow:0 0 0 5px var(--tint-ok), 0 0 18px var(--ok);}
+.toggle{display:flex; gap:10px; align-items:center; font-weight:700; font-size:14.5px; cursor:pointer; margin:6px 0;}
+.toggle input{width:20px; height:20px; accent-color:var(--acc);}
+@media(max-width:700px){ .ind-sim{grid-template-columns:minmax(0,1fr);} }
+
+/* температурні шкали */
+.tchart svg{display:block; width:100%; min-width:760px; height:auto; overflow:visible;}
+@media(max-width:800px){ .tchart::after{content:"← гортайте шкалу вбік →"; display:block; text-align:center; font-family:var(--f-hand); font-size:18px; color:var(--ink-soft); margin-top:4px; position:sticky; left:0;} }
+.tchart .tc-grid{stroke:var(--line); stroke-width:1;}
+.tchart .tc-ax{font-family:var(--f-display); font-size:13px; fill:var(--ink-soft);}
+.tchart .tc-t{font-family:var(--f-body); font-weight:800; font-size:16px; fill:var(--ink);}
+.tchart .tc-s{font-family:var(--f-body); font-weight:600; font-size:13px; fill:var(--ink-soft);}
+.tchart .tc-v{font-family:var(--f-display); font-weight:600; font-size:14px; fill:var(--ink);}
+.tchart .tc-mark{stroke:var(--acc); stroke-width:2; stroke-dasharray:6 6;}
+.tchart .tc-mk{font-family:var(--f-hand); font-weight:700; font-size:20px; fill:var(--acc);}
+.tchart .row{cursor:pointer;}
+.tchart .row rect.bg{fill:transparent;}
+.tchart .row.on rect.bg{fill:var(--acc-t);}
+.tchart .row.dim .bar{opacity:.3;}
+
+/* гідромодуль */
+.hm-row{display:grid; grid-template-columns:minmax(0,280px) minmax(0,1fr); gap:20px; align-items:center;}
+.hm-row svg{width:100%; display:block;}
+@media(max-width:640px){ .hm-row{grid-template-columns:minmax(0,1fr);} }
+
+/* етапи запікання */
+.steps-v{display:grid; gap:8px; counter-reset:sv;}
+.steps-v div{display:flex; gap:12px; align-items:flex-start; padding:11px 14px; border-radius:14px; border:1.5px solid var(--line); background:var(--bg-panel); color:var(--ink-soft); font-weight:600; transition:.25s;}
+.steps-v div::before{counter-increment:sv; content:counter(sv); flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-family:var(--f-display); font-size:12px; background:var(--bg-soft); color:var(--ink-soft);}
+.steps-v div.on{border-color:var(--acc); background:var(--acc-t); color:var(--ink);}
+.steps-v div.on::before{background:var(--acc); color:var(--on-acc);}
+.steps-v div.done{color:var(--ink);}
+.steps-v div.done::before{background:color-mix(in srgb, var(--acc) 40%, var(--bg-soft)); color:var(--ink);}
+
+/* плитки коптіння */
+.tiles3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:12px 0;}
+.tiles3 div{border-radius:18px; padding:16px 18px; color:#FFF6EA; font-family:var(--f-display); font-weight:700; font-size:17px; min-height:92px; display:flex; flex-direction:column; justify-content:space-between;}
+.tiles3 div span{font-size:28px; font-weight:800;}
+@media(max-width:560px){ .tiles3{grid-template-columns:minmax(0,1fr);} }
+.grid5 .card.keep{font-size:13.5px; line-height:1.45; padding:14px; overflow-wrap:anywhere;}
+.stat-big{font-family:var(--f-display); font-weight:800; font-size:30px; line-height:1.05; color:var(--acc); white-space:nowrap;}
+
+
+/* =========================================================
+   ТЕМА 3 — п'ять розділів: додано колір «лід» для зберігання сировини
+   s1 приймання — томат · s2 зберігання — лід · s3 мех. обробка — зелень
+   s4 теплова — шафран · s5 готова продукція — баклажан
+   ========================================================= */
+:root{ --ice:#2E6F95; }
+:root[data-theme="dark"]{ --ice:#6FB2D8; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --ice:#6FB2D8; } }
+[data-sec="s2"]{ --acc:var(--ice); }
+[data-sec="s3"]{ --acc:var(--herb); }
+[data-sec="s4"]{ --acc:var(--saffron); }
+[data-sec="s5"]{ --acc:var(--plum); }
+.cg .s2{--c:var(--ice);} .cg .s3{--c:var(--herb);} .cg .s4{--c:var(--saffron);} .cg .s5{--c:var(--plum);}
+.grid5f{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px;}
+@media(max-width:1000px){ .grid5f{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(max-width:480px){ .grid5f{grid-template-columns:minmax(0,1fr);} }
+.grid5f .plan-card{min-height:220px; padding:18px;}
+.grid5f .plan-card h4{font-size:16px;}
+.grid5f .plan-card p{font-size:13.5px;}
+
+.grid5 .card.keep h4{font-size:13.5px; overflow-wrap:normal; word-break:normal;}
+/* hero: ящик з продуктами й накладна */
+.crate-k{position:absolute; left:6%; top:14%; width:80%; height:62%; border-radius:16px;
+  background:repeating-linear-gradient(90deg, #C98A4E 0 22%, #A8692F 22% 23.6%);
+  border:12px solid #8A5328; box-shadow:0 30px 56px rgba(90,20,5,.42);}
+.crate-k::after{content:""; position:absolute; left:-12px; right:-12px; top:44%; height:12px; background:#8A5328;}
+.waybill-k{position:absolute; left:60%; top:52%; width:36%; height:44%; border-radius:6px; background:#FFFDF8; rotate:8deg; box-shadow:0 18px 36px rgba(90,20,5,.35); padding:6% 5%;}
+.waybill-k b{display:block; font-family:var(--f-display); font-size:clamp(11px,1.2vw,15px); color:#2A1A12; margin-bottom:10%;}
+.waybill-k i{display:block; height:6px; border-radius:4px; background:#EBDCC7; margin-bottom:9%;}
+.waybill-k span{position:absolute; right:8%; bottom:8%; rotate:-14deg; border:3px solid #2F7A4A; color:#2F7A4A; border-radius:9px; padding:3px 7px; font-family:var(--f-display); font-weight:800; font-size:clamp(9px,1vw,12px);}
+
+/* шкали й діаграми (як у темі 2) */
+.tchart svg{display:block; width:100%; min-width:720px; height:auto; overflow:visible;}
+.tchart .tc-grid{stroke:var(--line); stroke-width:1;}
+.tchart .tc-ax{font-family:var(--f-display); font-size:13px; fill:var(--ink-soft);}
+.tchart .tc-t{font-family:var(--f-body); font-weight:800; font-size:16px; fill:var(--ink);}
+.tchart .tc-s{font-family:var(--f-body); font-weight:600; font-size:13px; fill:var(--ink-soft);}
+.tchart .tc-v{font-family:var(--f-display); font-weight:600; font-size:14px; fill:var(--ink);}
+.tchart .tc-mark{stroke:var(--acc); stroke-width:2; stroke-dasharray:6 6;}
+.tchart .tc-mk{font-family:var(--f-hand); font-weight:700; font-size:20px; fill:var(--acc);}
+.tchart .row{cursor:pointer;}
+.tchart .row rect.bg{fill:transparent;}
+.tchart .row.on rect.bg{fill:var(--acc-t);}
+.tchart .row.dim .bar{opacity:.3;}
+@media(max-width:800px){ .tchart::after{content:"← гортайте шкалу вбік →"; display:block; text-align:center; font-family:var(--f-hand); font-size:18px; color:var(--ink-soft); margin-top:4px; position:sticky; left:0;} }
+
+/* шкала-прогрес */
+.meter{height:18px; border-radius:9px; background:var(--bg-soft); border:1px solid var(--line); overflow:hidden; margin-top:8px; position:relative;}
+.meter i{display:block; height:100%; border-radius:9px; transition:width .4s cubic-bezier(.2,.8,.2,1), background .3s;}
+.status{display:inline-flex; align-items:center; gap:10px; font-family:var(--f-display); font-weight:700; font-size:19px;}
+.status i{width:16px; height:16px; border-radius:50%; flex:none;}
+
+/* стоп-лист */
+.stop-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:8px;}
+.stop{background:var(--bg-soft); border:1px solid var(--line); border-radius:14px; padding:10px 12px; display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.45; font-weight:600;}
+.stop i{flex:none; width:22px; height:22px; border-radius:50%; background:var(--red); color:#fff; display:grid; place-items:center; font-style:normal; font-weight:800; font-size:12px; margin-top:1px;}
+
+/* термометр подачі */
+.serve-row{display:grid; grid-template-columns:150px minmax(0,1fr); gap:20px; align-items:center;}
+.serve-row svg{width:100%; max-width:150px; display:block; overflow:visible;}
+@media(max-width:560px){ .serve-row{grid-template-columns:minmax(0,1fr);} .serve-row svg{margin:0 auto;} }
+
+/* потік кроків */
+.steps-v{display:grid; gap:8px; counter-reset:sv;}
+.steps-v div{display:flex; gap:12px; align-items:flex-start; padding:11px 14px; border-radius:14px; border:1.5px solid var(--line); background:var(--bg-panel); color:var(--ink-soft); font-weight:600; transition:.25s;}
+.steps-v div::before{counter-increment:sv; content:counter(sv); flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-family:var(--f-display); font-size:12px; background:var(--bg-soft); color:var(--ink-soft);}
+.steps-v div.on{border-color:var(--acc); background:var(--acc-t); color:var(--ink);}
+.steps-v div.on::before{background:var(--acc); color:var(--on-acc);}
+.steps-v div.done{color:var(--ink);}
+.steps-v div.done::before{background:color-mix(in srgb, var(--acc) 40%, var(--bg-soft)); color:var(--ink);}
+.journal{font-family:var(--f-mono); font-size:13px; line-height:1.7; background:var(--bg-panel); border:1px dashed var(--line-strong); border-radius:12px; padding:12px 14px; min-height:120px;}
+.journal div{border-bottom:1px dashed var(--line); padding:2px 0;}
+.chip.no{background:var(--tint-red);}
+.chip.no::before{content:"✕ "; color:var(--red); font-weight:800;}
+
+/* ГСТ-подібний вибір (дефекти) */
+.pick{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:8px;}
+.pick button{font:inherit; font-size:14.5px; font-weight:600; text-align:left; cursor:pointer; padding:10px 14px; border-radius:14px; border:1.5px solid var(--line-strong); background:var(--bg-panel); color:var(--ink); transition:.15s; display:flex; gap:10px; align-items:flex-start;}
+.pick button::before{content:""; flex:none; width:18px; height:18px; margin-top:2px; border-radius:6px; border:2px solid var(--line-strong);}
+.pick button.on{border-color:var(--acc); background:var(--acc-t);}
+.pick button.on::before{background:var(--acc); border-color:var(--acc);}
+.pick button.right{border-color:var(--ok); background:var(--tint-ok);}
+.pick button.wrong{border-color:var(--red); background:var(--tint-red);}
+/* значки заголовків розділів: цілком у панелі, хвостики видно в обох темах */
+.sec-deco{ right:-8px; }
+@media(max-width:760px){ .sec-deco{ right:-40px; } }
+.sec-deco{ --sc:color-mix(in srgb, var(--acc) 55%, #000); }
+[data-theme="dark"] .sec-deco{ --sc:color-mix(in srgb, var(--acc) 55%, #fff); }
+
+</style>
+<style>
+/* ========== СТОРІНКА ЗАВДАНЬ ========== */
+[data-sec="practice"]{ --acc:var(--plum); }
+section.panel.plain.task .sec-head{padding-right:clamp(20px,22vw,250px);}
+@media(max-width:760px){ section.panel.plain.task .sec-head{padding-right:clamp(20px,3.4vw,34px);} }
+.task-q{position:relative; font-family:var(--f-display); font-weight:700; font-size:clamp(18px,2.1vw,23px); line-height:1.4; padding:22px 24px 22px 64px; border-radius:20px;
+  background:linear-gradient(135deg, var(--acc-t), transparent 85%), var(--bg-panel); border:1.5px solid color-mix(in srgb, var(--acc) 40%, var(--line)); margin:0 0 6px;}
+.task-q::before{content:"“"; position:absolute; left:18px; top:2px; font-size:72px; line-height:1; color:var(--acc); font-family:Georgia, serif;}
+.task-q small{display:block; margin-top:10px; font-family:var(--f-mono); font-weight:700; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft);}
+.task .steps-v div{color:var(--ink); font-weight:500;}
+.task .steps-v div b{color:var(--acc); font-weight:800;}
+.fact{display:flex; flex-direction:column; gap:6px;}
+.fact .src{margin-top:auto; font-family:var(--f-mono); font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--acc); text-decoration:none; text-transform:uppercase;}
+.fact .src:hover{text-decoration:underline;}
+.gap-note{--c:var(--saffron); --ct:color-mix(in srgb, var(--saffron) 12%, transparent);}
+.prompts{display:grid; gap:8px; margin:10px 0 0; padding:0; list-style:none; counter-reset:pq;}
+.prompts li{position:relative; padding:10px 14px 10px 46px; border-radius:14px; background:var(--bg-panel); border:1px dashed var(--line-strong); font-weight:600;}
+.prompts li::before{counter-increment:pq; content:"?" ; position:absolute; left:12px; top:9px; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; background:var(--acc-t); color:var(--acc); font-family:var(--f-display); font-weight:800; font-size:13px;}
+.deliver{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+.deliver span{font-size:13px; font-weight:700; padding:6px 12px; border-radius:999px; background:var(--bg-panel); border:1px solid var(--line); color:var(--ink-soft);}
+.deliver b{color:var(--acc); margin-right:4px;}
+/* бланк технологічної карти */
+.tk-tabs{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; align-items:center;}
+.tk-tabs .btn i{font-style:normal; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--line-strong); margin-right:6px; vertical-align:1px;}
+.tk-tabs .btn.filled i{background:var(--ok);}
+.tk-prog{margin-left:auto; font-family:var(--f-mono); font-size:12px; font-weight:700; color:var(--ink-soft);}
+.tk-prog b{color:var(--acc); font-size:15px;}
+.tk-form{display:grid; gap:14px; grid-template-columns:minmax(0,1fr);}
+.tk-form > *, .tk-cards, .tk-row > *{min-width:0;}
+.tk-row{display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px;}
+@media(max-width:700px){ .tk-row{grid-template-columns:1fr 1fr;} .tk-row > :first-child{grid-column:1 / -1;} }
+.field textarea{font-family:var(--f-body); font-size:15px; line-height:1.5; padding:9px 11px; border:1px solid var(--line-strong); border-radius:12px; background:var(--bg-panel); color:var(--ink); width:100%; resize:vertical; min-height:74px;}
+.field input::placeholder, .field textarea::placeholder{color:color-mix(in srgb, var(--ink-soft) 70%, transparent); font-weight:400;}
+.rec-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:16px; background:var(--bg-panel);}
+table.rec{width:100%; border-collapse:collapse; min-width:620px; font-size:14px;}
+table.rec th{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); text-align:left; padding:10px 8px; border-bottom:1.5px solid var(--line-strong); background:var(--bg-soft); vertical-align:bottom;}
+table.rec td{padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:middle;}
+table.rec td.n{font-family:var(--f-mono); color:var(--ink-soft); width:30px;}
+table.rec td.sum{font-family:var(--f-mono); font-weight:700; text-align:right; white-space:nowrap; color:var(--ink);}
+table.rec th.r{text-align:right;}
+table.rec input{font-family:var(--f-body); font-size:14px; padding:7px 9px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); width:100%;}
+table.rec input.num{font-family:var(--f-mono); text-align:right; width:92px;}
+table.rec input:focus{outline:none; border-color:var(--acc); box-shadow:0 0 0 3px var(--acc-t);}
+table.rec tr.bad input.nt{border-color:var(--red); background:var(--tint-red);}
+table.rec tfoot td{font-weight:800; background:var(--bg-soft); border-bottom:0;}
+table.rec .del{border:0; background:none; color:var(--ink-soft); cursor:pointer; font-size:16px; padding:4px 8px; border-radius:8px;}
+table.rec .del:hover{color:var(--red); background:var(--tint-red);}
+.q5{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px;}
+@media(max-width:900px){ .q5{grid-template-columns:repeat(2,minmax(0,1fr));} }
+.q5 textarea{min-height:64px;}
+.tk-msg{font-size:13.5px; color:var(--ink-soft); margin:8px 2px 0;}
+.tk-msg.bad{color:var(--red); font-weight:700;}
+/* таблиця порівняння */
+.cmp-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:18px; background:var(--bg-panel);}
+table.cmp{width:100%; border-collapse:collapse; min-width:820px;}
+table.cmp th, table.cmp td{padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; font-size:14.5px; line-height:1.5;}
+table.cmp thead th{font-family:var(--f-display); font-size:15px; background:var(--bg-soft); border-bottom:2px solid var(--line-strong);}
+table.cmp thead th small{display:block; font-family:var(--f-mono); font-size:10.5px; letter-spacing:.08em; color:var(--ink-soft); font-weight:700; text-transform:uppercase; margin-top:2px;}
+table.cmp tbody th{width:210px; font-weight:800; background:var(--bg-soft);}
+table.cmp td.lec{background:color-mix(in srgb, var(--acc) 7%, transparent); width:28%;}
+table.cmp td.lec .src{display:block; margin-top:6px; font-family:var(--f-mono); font-size:10.5px; font-weight:700; color:var(--acc); text-decoration:none; text-transform:uppercase;}
+table.cmp td.none{color:var(--ink-soft); font-style:italic;}
+table.cmp textarea{width:100%; min-height:72px; font-family:var(--f-body); font-size:14px; line-height:1.45; padding:8px 10px; border:1px dashed var(--line-strong); border-radius:12px; background:var(--bg); color:var(--ink); resize:vertical;}
+table.cmp textarea:focus{outline:none; border-style:solid; border-color:var(--acc); box-shadow:0 0 0 3px var(--acc-t);}
+/* самоперевірка */
+.chk{display:grid; gap:8px;}
+.chk label{display:flex; gap:12px; align-items:flex-start; padding:11px 14px; border-radius:14px; border:1.5px solid var(--line); background:var(--bg-panel); font-weight:600; cursor:pointer; line-height:1.45;}
+.chk input{width:20px; height:20px; accent-color:var(--acc); flex:none; margin-top:1px;}
+.chk label:has(input:checked){border-color:var(--acc); background:var(--acc-t);}
+.chk-bar{height:10px; border-radius:99px; background:var(--bg-soft); border:1px solid var(--line); overflow:hidden; margin:6px 0 14px;}
+.chk-bar i{display:block; height:100%; width:0; background:var(--acc); transition:width .3s;}
+.links{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;}
+.links a{text-decoration:none;}
+/* друк */
+#printOut{display:none;}
+@media print{
+  body.print-cards > *:not(#printOut){display:none !important;}
+  body.print-cards, html:has(body.print-cards){background:#fff !important; background-image:none !important;}
+  body.print-cards::before, body.print-cards::after{display:none !important;}
+  body.print-cards #printOut{display:block; color:#000; font-family:var(--f-body); font-size:11pt;}
+  .pc{page-break-after:always; break-after:page;}
+  .pc:last-child{page-break-after:auto; break-after:auto;}
+  .pc h1{font-size:15pt; margin:0 0 4pt; font-family:var(--f-display);}
+  .pc .meta{font-size:9.5pt; color:#444; margin-bottom:10pt;}
+  .pc table{width:100%; border-collapse:collapse; margin:6pt 0 10pt;}
+  .pc th, .pc td{border:1px solid #555; padding:4pt 6pt; font-size:10pt; text-align:left; vertical-align:top;}
+  .pc th{background:#eee;}
+  .pc td.r, .pc th.r{text-align:right;}
+  .pc h2{font-size:11.5pt; margin:10pt 0 3pt;}
+  .pc p{margin:0 0 4pt; white-space:pre-wrap;}
+  @page{size:A4; margin:16mm 14mm;}
+}
+</style>
+</head><body>
+
+<!-- SVG-спрайт: i-* — іконки, f-* — продукти (кольори через --sa / --sb) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></symbol>
+  <symbol id="i-knife" viewBox="0 0 24 24"><path d="M20.5 3.5 7 17l-3.5.5.5-3.5L17.5 3.5c1-1 2-1 3 0z"/><path d="M7 17l3 3-2 1.5L5.5 19"/></symbol>
+  <symbol id="i-pot" viewBox="0 0 24 24"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 10h20M9 7c0-1.2 1-1.2 1-2.5M14 7c0-1.2 1-1.2 1-2.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20.5 20.5 15.2 15.2M7.8 10.6l2 2 3.6-3.6"/></symbol>
+  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M2.5 18.5h19M4.5 18.5a7.5 7.5 0 0 1 15 0M12 11V9M10.5 9h3"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.5c2 4 6.5 6.2 6.5 11.5a6.5 6.5 0 0 1-13 0c0-3.2 2-5.3 3.2-6.3 0 2 1 3.3 2.3 3.3 0-3.4-1.2-5.5 1-8.5z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 12.5h7M9 16.5h7"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.2-1.6-1.2-2.8 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+  <symbol id="i-nose" viewBox="0 0 24 24"><path d="M5 9c2-1 3-1 4 0M15 9c1-1 2-1 4 0"/><path d="M5 15c3 0 4-1.5 7-6.5 3 5 4 6.5 7 6.5"/><path d="M8 19c1.4 1 2.6 1.5 4 1.5s2.6-.5 4-1.5"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5M14 10.5V5.5a1.5 1.5 0 0 1 3 0v8c0 4-2.5 7-6.5 7-3 0-4.5-1.6-6-4.4l-1.4-2.6a1.5 1.5 0 0 1 2.5-1.6L8 14"/></symbol>
+  <symbol id="i-tongue" viewBox="0 0 24 24"><path d="M3 9c3 2 15 2 18 0"/><path d="M7 10.5v3.5a5 5 0 0 0 10 0v-3.5"/><path d="M12 11v4"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.2L4.2 19.3A1.2 1.2 0 0 0 5.3 21h13.4a1.2 1.2 0 0 0 1.1-1.7L14 9.2V3"/><path d="M7 15h10"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6.5 7.2 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10.2 12 3 12 3z"/><path d="M9 15a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-bio" viewBox="0 0 24 24"><circle cx="8" cy="9" r="3.5"/><circle cx="16" cy="15.5" r="4"/><circle cx="16.5" cy="5.5" r="1.6"/><circle cx="6.5" cy="17.5" r="1.4"/></symbol>
+  <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21V8"/><path d="M12 8C9 8 8 5.5 8 3c3 0 4 2.5 4 5zM12 8c3 0 4-2.5 4-5-3 0-4 2.5-4 5zM12 13.5c-3 0-4-2.5-4-5 3 0 4 2.5 4 5zM12 13.5c3 0 4-2.5 4-5-3 0-4 2.5-4 5zM12 19c-3 0-4-2.5-4-5 3 0 4 2.5 4 5zM12 19c3 0 4-2.5 4-5-3 0-4 2.5-4 5z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 2M10 2.5h4M12 2.5V5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 7.5c-2-2-7.5-2-7.5 4.5 0 5.2 3 9.5 5.2 9.5 1 0 1.5-.6 2.3-.6s1.3.6 2.3.6c2.2 0 5.2-4.3 5.2-9.5 0-6.5-5.5-6.5-7.5-4.5z"/><path d="M12 7.5c0-2.2 1-4 3-4.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></symbol>
+  <symbol id="i-hat" viewBox="0 0 24 24"><path d="M6.5 14.5a4 4 0 1 1 1.8-7.6 4.2 4.2 0 0 1 7.4 0 4 4 0 1 1 1.8 7.6V20h-11z"/><path d="M6.5 17h11"/></symbol>
+  <symbol id="i-micro" viewBox="0 0 24 24"><path d="M5 21h14M8 17.5h8"/><path d="M9.5 3.5h3l.8 7h-4.6z"/><path d="M11 10.5v2.5M14.5 8a6.5 6.5 0 0 1 .5 9.5"/></symbol>
+
+  <symbol id="f-citrus" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" style="fill:var(--sa)"/><circle cx="50" cy="50" r="39" style="fill:none;stroke:var(--sb);stroke-width:2.5"/><path d="M50 50L50 14M50 50L75.5 24.5M50 50L86 50M50 50L75.5 75.5M50 50L50 86M50 50L24.5 75.5M50 50L14 50M50 50L24.5 24.5" style="stroke:var(--sb);stroke-width:2.5;stroke-linecap:round"/><circle cx="50" cy="50" r="4" style="fill:var(--sb)"/></symbol>
+  <symbol id="f-tomato" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" style="fill:var(--sa)"/><circle cx="50" cy="50" r="40" style="fill:none;stroke:var(--sb);stroke-width:2"/><g style="fill:none;stroke:var(--sb);stroke-width:2.2"><ellipse cx="50" cy="29" rx="12" ry="15"/><ellipse cx="50" cy="29" rx="12" ry="15" transform="rotate(120 50 50)"/><ellipse cx="50" cy="29" rx="12" ry="15" transform="rotate(240 50 50)"/></g><g style="fill:var(--sb)"><circle cx="46" cy="26" r="2.2"/><circle cx="54" cy="32" r="2.2"/><circle cx="46" cy="26" r="2.2" transform="rotate(120 50 50)"/><circle cx="54" cy="32" r="2.2" transform="rotate(120 50 50)"/><circle cx="46" cy="26" r="2.2" transform="rotate(240 50 50)"/><circle cx="54" cy="32" r="2.2" transform="rotate(240 50 50)"/></g></symbol>
+  <symbol id="f-leaf" viewBox="0 0 100 100"><path d="M50 3C82 25 84 70 50 97C16 70 18 25 50 3Z" style="fill:var(--sa)"/><path d="M50 10L50 92M50 30L65 21M50 45L69 35M50 60L67 51M50 75L62 68M50 30L35 21M50 45L31 35M50 60L33 51M50 75L38 68" style="fill:none;stroke:var(--sb);stroke-width:2.2;stroke-linecap:round"/></symbol>
+  <symbol id="f-anise" viewBox="0 0 100 100"><g style="fill:var(--sa)"><ellipse cx="50" cy="25" rx="9" ry="22"/><ellipse cx="50" cy="25" rx="9" ry="22" transform="rotate(45 50 50)"/><ellipse cx="50" cy="25" rx="9" ry="22" transform="rotate(90 50 50)"/><ellipse cx="50" cy="25" rx="9" ry="22" transform="rotate(135 50 50)"/><ellipse cx="50" cy="25" rx="9" ry="22" transform="rotate(180 50 50)"/><ellipse cx="50" cy="25" rx="9" ry="22" transform="rotate(225 50 50)"/><ellipse cx="50" cy="25" rx="9" ry="22" transform="rotate(270 50 50)"/><ellipse cx="50" cy="25" rx="9" ry="22" transform="rotate(315 50 50)"/></g><g style="fill:var(--sb)"><ellipse cx="50" cy="27" rx="3.2" ry="6"/><ellipse cx="50" cy="27" rx="3.2" ry="6" transform="rotate(90 50 50)"/><ellipse cx="50" cy="27" rx="3.2" ry="6" transform="rotate(180 50 50)"/><ellipse cx="50" cy="27" rx="3.2" ry="6" transform="rotate(270 50 50)"/><circle cx="50" cy="50" r="6"/></g></symbol>
+  <symbol id="f-pepper" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" style="fill:var(--sa)"/><path d="M28 40A25 25 0 0 1 48 24" style="fill:none;stroke:var(--sb);stroke-width:7;stroke-linecap:round"/></symbol>
+  <symbol id="f-chili" viewBox="0 0 100 100"><path d="M22 28C30 68 58 90 92 86C70 80 46 60 36 24Z" style="fill:var(--sa)"/><path d="M27 28C23 18 29 9 39 7M24 27C30 22 36 22 40 26" style="fill:none;stroke:var(--sb);stroke-width:5;stroke-linecap:round"/></symbol>
+  <symbol id="f-mushroom" viewBox="0 0 100 100"><path d="M8 52C8 18 92 18 92 52Z" style="fill:var(--sa)"/><path d="M38 52L35 88C35 93 65 93 65 88L62 52Z" style="fill:var(--sa)"/><path d="M20 52L30 40M35 52L40 38M50 52L50 37M65 52L60 38M80 52L70 40" style="fill:none;stroke:var(--sb);stroke-width:2.4;stroke-linecap:round"/></symbol>
+  <symbol id="f-carrot" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" style="fill:var(--sa)"/><circle cx="50" cy="50" r="28" style="fill:none;stroke:var(--sb);stroke-width:2.5;stroke-dasharray:4 6"/><circle cx="50" cy="50" r="11" style="fill:none;stroke:var(--sb);stroke-width:3"/></symbol>
+  <symbol id="i-fish" viewBox="0 0 24 24"><path d="M2.5 12c3-4.5 7-6 11-6 3.5 0 6 2.5 7.5 6-1.5 3.5-4 6-7.5 6-4 0-8-1.5-11-6z"/><path d="M2.5 12 1 8.5M2.5 12 1 15.5"/><circle cx="16" cy="10.5" r=".8"/></symbol>
+    <!-- Тема 2: додаткові іконки -->
+    <symbol id="i-steam" viewBox="0 0 24 24"><path d="M7 21c-2-3 2-5 0-8s2-5 0-8M12 21c-2-3 2-5 0-8s2-5 0-8M17 21c-2-3 2-5 0-8s2-5 0-8"/></symbol>
+    <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 14.5V5a2 2 0 0 0-4 0v9.5a4 4 0 1 0 4 0z"/><path d="M12 9v7.5"/></symbol>
+    <symbol id="i-pan" viewBox="0 0 24 24"><circle cx="9.5" cy="12" r="7"/><path d="M16.5 12h6"/><circle cx="9.5" cy="12" r="2.6"/></symbol>
+    <symbol id="i-magnet" viewBox="0 0 24 24"><path d="M5 3v9a7 7 0 0 0 14 0V3h-4.5v9a2.5 2.5 0 0 1-5 0V3z"/><path d="M5 7.5h4.5M14.5 7.5H19"/></symbol>
+    <symbol id="i-rays" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M5.5 10c1-1.4 2-1.4 3 0s2 1.4 3 0M5.5 14c1-1.4 2-1.4 3 0s2 1.4 3 0M15.5 8v8M18.5 9.5v1M18.5 13.5v1"/></symbol>
+    <symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8"/><path d="M12 10.2C12 6 13 3 15.8 3c2 0 2.1 3-1.2 5.2M13.8 12c4.2 0 7.2 1 7.2 3.8 0 2-3 2.1-5.2-1.2M12 13.8c0 4.2-1 7.2-3.8 7.2-2 0-2.1-3 1.2-5.2M10.2 12C6 12 3 11 3 8.2c0-2 3-2.1 5.2 1.2"/></symbol>
+    <symbol id="i-smoke" viewBox="0 0 24 24"><path d="M8 21c-2.5-2 0-4 2-5.5s2-4-.5-5.5M14 21c-2.5-2 0-4 2-5.5s2-4-.5-5.5M12 6.5c1.5-1 2.5-2.5 1.5-4"/></symbol>
+    <symbol id="i-oven" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="2.5"/><rect x="6" y="9" width="12" height="8.5" rx="1.2"/><path d="M6.5 6.2h1.5M10 6.2h1.5M15 6.2h3"/></symbol>
+    <symbol id="i-grill" viewBox="0 0 24 24"><path d="M3.5 10h17a8.5 8 0 0 1-17 0z"/><path d="M8 17.5l-2 4M16 17.5l2 4M8 6.5c0-1.2 1-1.2 1-2.5M12 6.5c0-1.2 1-1.2 1-2.5M16 6.5c0-1.2 1-1.2 1-2.5"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17l4.2-5.2"/><circle cx="12" cy="17" r="1.3"/><path d="M6 13.5l1 .6M8.6 9.8l.6 1M12 8.5v1.2"/></symbol>
+    <symbol id="i-wok" viewBox="0 0 24 24"><path d="M2.5 10.5h19a9.5 6.5 0 0 1-19 0z"/><path d="M21.5 10.5l1.5-1.5M7 7l.8-2M12 6.5V3.5M17 7l-.8-2"/></symbol>
+    <symbol id="i-air" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/></symbol>
+    <symbol id="i-oil" viewBox="0 0 24 24"><path d="M9 3h6M10 3v3.5c-3 1.3-5 4.3-5 7.8a7 7 0 0 0 14 0c0-3.5-2-6.5-5-7.8V3"/><path d="M8.5 15.5c.6 1.6 2 2.6 3.5 2.6"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></symbol>
+    <symbol id="i-lid" viewBox="0 0 24 24"><path d="M3 13h18M5 13a7 7 0 0 1 14 0M10.5 6h3M12 6v-2"/><path d="M5 16h14v3a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/></symbol>
+
+    <!-- Тема 2: яйце для сковорідки -->
+    <symbol id="f-egg" viewBox="0 0 100 100">
+      <path d="M50 6C70 4 90 18 89 40C97 62 80 92 54 90C28 97 6 78 10 54C3 30 26 8 50 6Z" style="fill:var(--sa)"/>
+      <circle cx="47" cy="47" r="17" style="fill:var(--sb)"/>
+      <circle cx="41" cy="41" r="4.5" style="fill:#FFF8EE;opacity:.7"/>
+    </symbol>
+
+    <!-- Тема 3: додаткові іконки -->
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6h11v10h-11zM13.5 9.5h4l3 3.5V16h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v15M7 20h10M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/><circle cx="12" cy="4" r="1.2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-fridge" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 10h14M8.5 6v1.5M8.5 13v3"/></symbol>
+    <symbol id="i-sieve" viewBox="0 0 24 24"><path d="M3 9h18l-7 7v5l-4-2v-3z"/><path d="M7 5.5h.01M11 4h.01M15 5.5h.01"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6 8v3M9.5 8v4.5M13 8v3M16.5 8v4.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6.5h16M9.5 6.5V4h5v2.5M6 6.5l1 14h10l1-14M10 10.5v6M14 10.5v6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></symbol>
+    <symbol id="i-hook" viewBox="0 0 24 24"><path d="M12 2.5v6M12 8.5a4 4 0 1 1-4 4"/><path d="M8 3h8"/></symbol>
+    <symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 20.5h16V13a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2zM4 15.5c2 1.5 4 1.5 5.3 0 1.4 1.5 4 1.5 5.4 0 1.3 1.5 3.3 1.5 5.3 0M12 11V8"/><path d="M12 8c-1 0-1.5-.8-1.5-1.6S12 4 12 4s1.5 1.6 1.5 2.4S13 8 12 8z"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 7 0 0 1-18 0zM8 21h8"/><path d="M9 8c0-1.2 1-1.2 1-2.5M14 8c0-1.2 1-1.2 1-2.5"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4.5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM16.5 11h1.5a2.5 2.5 0 0 1 0 5h-1.6"/><path d="M8.5 6c0-1.2 1-1.2 1-2.5M12.5 6c0-1.2 1-1.2 1-2.5"/></symbol>
+    <symbol id="i-jar" viewBox="0 0 24 24"><path d="M7.5 3h9M8 3v2.5c-1.6.9-2.5 2.5-2.5 4.3V19a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V9.8c0-1.8-.9-3.4-2.5-4.3V3"/><path d="M5.5 12.5h13"/></symbol>
+    <symbol id="i-bread" viewBox="0 0 24 24"><path d="M4 11a4 4 0 0 1 3-6.5h10A4 4 0 0 1 20 11v8.5H4z"/><path d="M9 9.5l1.5-2M13 9.5l1.5-2"/></symbol>
+
+    <symbol id="f-potato" viewBox="0 0 100 100">
+      <path d="M18 34C30 12 70 8 86 28C98 44 92 72 72 84C50 96 20 88 10 66C4 54 10 44 18 34Z" style="fill:var(--sa)"/>
+      <g style="fill:var(--sb)"><circle cx="34" cy="38" r="3.2"/><circle cx="62" cy="30" r="2.6"/><circle cx="70" cy="60" r="3.2"/><circle cx="40" cy="68" r="2.6"/><circle cx="52" cy="50" r="2.2"/></g>
+    </symbol>
+  <symbol id="i-meat" viewBox="0 0 24 24"><path d="M14.5 3.5c3.5 0 6 2.5 6 6 0 5-6 9-11 9-2 0-3-1-3-3 0-5 3-12 8-12z"/><circle cx="14.5" cy="9.5" r="2"/><path d="M6.5 15.5 3 19a1.5 1.5 0 0 0 2 2l3.5-3.5"/></symbol>
+  <symbol id="i-bird" viewBox="0 0 24 24"><path d="M7 7.5a3 3 0 1 1 5.5 1.7L14 11c3 0 6.5 1.5 7 4.5-2.5 0-4 1-5.5 3S11.5 21 9 21c-3 0-5-2.5-5-5.5 0-2 1-3.6 2.4-4.5L7 7.5z"/><path d="M4.5 6 7 7.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2.5 5.5c3-1.2 6.7-1 9.5 1 2.8-2 6.5-2.2 9.5-1v13.5c-3-1.2-6.7-1-9.5 1-2.8-2-6.5-2.2-9.5-1z"/><path d="M12 6.5V20"/></symbol>
+
+  <symbol id="d-pot" viewBox="0 0 100 100"><path d="M8 47L20 47M80 47L92 47" style="fill:none;stroke:var(--sc);stroke-width:7;stroke-linecap:round;stroke-linejoin:round"/><path d="M19 42L81 42L78 84C77 90 72 94 66 94L34 94C28 94 23 90 22 84Z" style="fill:var(--sa)"/><rect x="13" y="36" width="74" height="9" rx="4.5" style="fill:var(--sc)"/><path d="M22 62L78 62" style="fill:none;stroke:var(--sb);stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/><path d="M29 70C29 78 31 84 35 88" style="fill:none;stroke:var(--sb);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;opacity:0.6"/><path d="M36 28C30 22 42 16 36 8" style="fill:none;stroke:var(--sc);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/><path d="M50 28C44 22 56 16 50 8" style="fill:none;stroke:var(--sc);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/><path d="M64 28C58 22 70 16 64 8" style="fill:none;stroke:var(--sc);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/></symbol>
+  <symbol id="d-tomato" viewBox="0 0 100 100"><path d="M50 30C30 24 9 36 9 60C9 82 28 94 50 94C72 94 91 82 91 60C91 36 70 24 50 30Z" style="fill:var(--sa)"/><path d="M38 34C40 44 42 52 44 58M62 34C60 44 58 52 56 58" style="fill:none;stroke:var(--sb);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0.6"/><path d="M50 32L36 22L44 34L26 34L42 40L36 50L50 40L64 50L58 40L74 34L56 34L64 22Z" style="fill:var(--sc)"/><path d="M50 34C50 24 52 16 58 10" style="fill:none;stroke:var(--sc);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round"/><path d="M22 58C22 50 25 45 30 42" style="fill:none;stroke:var(--sb);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;opacity:0.7"/></symbol>
+  <symbol id="d-lunchbox" viewBox="0 0 100 100"><path d="M36 30L36 18C36 13 40 11 44 11L56 11C60 11 64 13 64 18L64 30" style="fill:none;stroke:var(--sc);stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/><rect x="10" y="28" width="80" height="62" rx="10" style="fill:var(--sa)"/><path d="M10 46L90 46" style="fill:none;stroke:var(--sb);stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/><rect x="42" y="40" width="16" height="13" rx="3" style="fill:var(--sc)"/><path d="M18 36L18 40M82 36L82 40" style="fill:none;stroke:var(--sb);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0.7"/><path d="M22 58C22 70 26 78 32 82" style="fill:none;stroke:var(--sb);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;opacity:0.6"/></symbol>
+  <symbol id="d-milk" viewBox="0 0 100 100"><path d="M38 13L62 13L62 24C62 30 76 34 76 48L76 88C76 92 72 96 68 96L32 96C28 96 24 92 24 88L24 48C24 34 38 30 38 24Z" style="fill:var(--sa)"/><rect x="35" y="4" width="30" height="12" rx="3" style="fill:var(--sc)"/><rect x="30" y="52" width="40" height="28" rx="5" style="fill:var(--sb)"/><path d="M50 57C46 63 43 67 43 71C43 75 46 77 50 77C54 77 57 75 57 71C57 67 54 63 50 57Z" style="fill:var(--sa)"/><path d="M30 40C34 34 40 32 44 30" style="fill:none;stroke:var(--sb);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;opacity:0.6"/></symbol>
+</defs></svg>
+
+<!-- паралакс-фон -->
+<div class="px-bg" id="pxBg" aria-hidden="true"></div>
+
+<div class="frame">
+  <div class="hud-bar">
+    <span><span class="dot"></span>SYSTEM: STEAM‑HUB / FOOD‑TECH.LAB — ОНЛАЙН · ЗАВДАННЯ: 03</span>
+    <button class="theme-btn" id="themeBtn" type="button">☾ Темна тема</button>
+  </div>
+
+  <header class="hero">
+    <span class="hero-num" aria-hidden="true">03</span>
+    <div class="hero-shape" data-speed=".25" style="right:-60px;top:-70px;width:240px;height:240px"><svg viewBox="0 0 100 100"><use href="#f-citrus"/></svg></div>
+    <div class="hero-shape" data-speed=".45" style="left:38%;bottom:-110px;width:230px;height:230px"><svg viewBox="0 0 100 100"><use href="#f-potato"/></svg></div>
+    <div>
+      <span class="hero-tag">// TASKS_03 · STORAGE</span>
+      <h1>Завдання до теми 3</h1>
+      <span class="hand">Стадії технологічного процесу</span>
+      <p class="sub">Два завдання до теми 3: процеси та умови зберігання молочної сировини і зберігання других м’ясних страв у нових форматах закладів — street-food кафе та кухнях-привидах.</p>
+      <div class="hero-meta"><span class="chip"><b>2</b> завдання</span><span class="chip"><b>Лекція 3</b> основа</span><span class="chip"><b>▦</b> таблиця порівняння</span></div>
+    </div>
+    <div class="plate-wrap" id="plate" aria-hidden="true">
+      <div class="crate-k" data-depth="0.4"></div>
+      <div class="food" data-depth="1.0" style="left:12%;top:20%;width:30%;height:30%;--sa:#E14B31;--sb:#FFD2C2"><svg viewBox="0 0 100 100"><use href="#f-tomato"/></svg></div>
+      <div class="food" data-depth="1.3" style="left:44%;top:18%;width:28%;height:24%;rotate:-14deg;--sa:#C99A5B;--sb:#8A5F33"><svg viewBox="0 0 100 100"><use href="#f-potato"/></svg></div>
+      <div class="food" data-depth="1.6" style="left:16%;top:50%;width:22%;height:22%;rotate:30deg;--sa:#3E7A4A;--sb:#9CCB98"><svg viewBox="0 0 100 100"><use href="#f-leaf"/></svg></div>
+      <div class="food" data-depth="1.2" style="left:38%;top:46%;width:20%;height:20%;--sa:#E8742A;--sb:#FFD2A6"><svg viewBox="0 0 100 100"><use href="#f-carrot"/></svg></div>
+      <div class="food" data-depth="1.7" style="left:64%;top:26%;width:18%;height:18%;--sa:#B97A4E;--sb:#F2D2B0"><svg viewBox="0 0 100 100"><use href="#f-mushroom"/></svg></div>
+      <div class="waybill-k" data-depth="2.2"><b>Накладна</b><i></i><i style="width:80%"></i><i style="width:90%"></i><i style="width:60%"></i><span>ПРИЙНЯТО</span></div>
+      <div class="food" data-depth="2.6" style="left:76%;top:0;width:24%;height:24%;rotate:-22deg;--sa:#B8261A;--sb:#3E7A4A"><svg viewBox="0 0 100 100"><use href="#f-chili"/></svg></div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabsNav" aria-label="Завдання"><button data-t="map" class="active">🗺 Огляд</button><button data-t="s1"><i style="background:var(--tomato)"></i>1 · Молочна сировина</button><button data-t="s2"><i style="background:var(--ice)"></i>2 · Street-food і dark kitchen</button><button data-t="practice">✅ Самоперевірка</button><div class="nav-progress" aria-hidden="true"><i id="navProgress"></i></div></nav>
+
+  <section class="panel plain active" id="map">
+    <header class="sec-head">
+      <div class="sec-idx">03</div>
+      <div>
+        <span class="sec-kicker">Огляд завдань</span>
+        <h2>Тема 3. Основні стадії технологічного процесу виробництва продукції в ресторанах</h2>
+        <span class="hand">від зберігання сировини — до зберігання готової страви</span>
+        <p class="lede"><b>Дисципліна:</b> Технологія продукції ресторанного господарства (ХТІ), 1 семестр. Завдань: <b>2</b>. Кожне завдання — на окремій вкладці: формулювання, план виконання, опорні факти з лекції 3 з посиланнями на розділи і робочою таблицею порівняння.</p>
+        <div class="deliver"><span><b>1</b>Процеси й умови</span><span><b>2</b>Таблиця порівняння</span></div>
+      </div>
+    </header>
+    <div class="sec-main">
+      <article class="block" data-kind="data" id="map-1">
+        <header class="block-head"><span class="block-no">◎</span><div><span class="kind"></span><h3>Завдання до теми 3</h3></div></header>
+        <div class="grid2" style="gap:14px"><a class="card plan-card" href="#s1" data-go="s1" style="background:var(--tomato)"><span class="ghost"><svg viewBox="0 0 24 24"><use href="#i-fridge"/></svg></span>
+        <span class="plan-n">1</span><h4>Зберігання молочної сировини</h4><p>Описати які процеси відбуваються при зберіганні молочної сировини, зазначити умови зберігання в закладах ресторанного господарства.</p><span class="k">Процеси й умови →</span></a><a class="card plan-card" href="#s2" data-go="s2" style="background:var(--ice)"><span class="ghost"><svg viewBox="0 0 24 24"><use href="#i-truck"/></svg></span>
+        <span class="plan-n">2</span><h4>Другі м’ясні страви: street-food і кухні-привиди</h4><p>Навести відмінні особливості зберігання других м'ясних страв в street-food кафе і кухнях-привидах.</p><span class="k">Таблиця порівняння →</span></a></div>
+      </article>
+      <article class="block" data-kind="theory" id="map-2">
+        <header class="block-head"><span class="block-no">i</span><div><span class="kind"></span><h3>Як працювати зі сторінкою</h3></div></header>
+        <div class="callout acc"><b>Підказки — з лекції, відповіді — ваші.</b> На вкладках завдань зібрано лише те, що є в лекції 3 (і суміжних лекціях курсу), з посиланням на розділ. Де лекція не дає матеріалу, це позначено жовтою приміткою — для цієї частини потрібне власне джерело (підручник, збірник рецептур, нормативний документ), яке варто вказати у відповіді.</div>
+        
+        <div class="links"><a class="btn" href="../Лекції/Lec3.html">📖 Лекція 3</a><a class="btn ghost" href="../Презентації/pres3.html">▶ Презентація 3</a></div>
+      </article>
+    </div>
+  </section>
+  <section class="panel plain task" id="s1">
+    <header class="sec-head">
+      <div class="sec-deco" data-rot="1"><svg viewBox="0 0 100 100"><use href="#d-milk"/></svg></div>
+      <div class="sec-idx">1</div>
+      <div>
+        <span class="sec-kicker">Завдання 1 / 2</span>
+        <h2>Зберігання молочної сировини</h2>
+        <span class="hand">що відбувається з продуктом у камері</span>
+        <div class="deliver"><span><b>Результат:</b>письмова відповідь: процеси + умови зберігання</span></div>
+      </div>
+    </header>
+    <div class="sec-main">
+      <article class="block" data-kind="theory" id="s1-1">
+        <header class="block-head"><span class="block-no">1</span><div><span class="kind"></span><h3>Формулювання завдання</h3></div></header>
+        <blockquote class="task-q">Описати які процеси відбуваються при зберіганні молочної сировини, зазначити умови зберігання в закладах ресторанного господарства.<small>Тема 3 · Технологія продукції ресторанного господарства (ХТІ), 1 семестр</small></blockquote>
+      </article>
+      <article class="block" data-kind="theory" id="s1-2">
+        <header class="block-head"><span class="block-no">→</span><div><span class="kind"></span><h3>Як виконати</h3></div></header>
+        <div class="steps-v"><div><span><b>Визначте асортимент.</b> Яка молочна сировина надходить у заклад (молоко, вершки, кисломолочні продукти, сир кисломолочний, тверді сири, вершкове масло тощо).</span></div><div><span><b>Опишіть процеси.</b> Які зміни відбуваються під час зберігання — мікробіологічні, біохімічні (ферментативні), фізико-хімічні (окиснення жиру, зміна вологості), а також поглинання сторонніх запахів.</span></div><div><span><b>Пов’яжіть процеси з умовами.</b> Для кожного процесу — який чинник його прискорює (температура, світло, вологість, сусідство продуктів) і як цьому запобігають.</span></div><div><span><b>Зазначте умови в ЗРГ.</b> Камера, температура, відносна вологість, тара, розміщення, терміни зберігання.</span></div></div>
+      </article>
+      <article class="block" data-kind="data" id="s1-3">
+        <header class="block-head"><span class="block-no">✓</span><div><span class="kind"></span><h3>Опорні факти з лекції</h3></div></header>
+        <p class="lede">Те, що про зберігання молочних продуктів є в лекції 3. Решту процесів опишіть за підручником (див. жовту примітку нижче).</p>
+        <div class="grid3"><div class="card fact"><b style="color:var(--acc)">Молочно-жирова камера</b><span>Молочні продукти, жири, яйця, сири, гастрономію зберігають у молочно-жировій камері за <b>5 °C</b>, відносна вологість <b>85…90 %</b>.</span><a class="src" href="../Лекції/Lec3.html#s2">→ Лекція 3, розділ 2</a></div><div class="card fact"><b style="color:var(--acc)">Гострий запах — окремо</b><span>Продукти з гострим запахом (зокрема сир) зберігають <b>на окремих стелажах у тарі</b>, подалі від інших продуктів.</span><a class="src" href="../Лекції/Lec3.html#s2">→ Лекція 3, розділ 2</a></div><div class="card fact"><b style="color:var(--acc)">Світло</b><span>Світло — каталізатор окиснювальних процесів у продуктах під час зберігання; тому природного освітлення в коморах не передбачають, продукти зберігають у темряві.</span><a class="src" href="../Лекції/Lec3.html#s2">→ Лекція 3, розділ 2</a></div><div class="card fact"><b style="color:var(--acc)">Група сировини</b><span>Молоко й молочні продукти належать до <b>другої групи</b> сировини — пройшли переробку на підприємствах харчової промисловості.</span><a class="src" href="../Лекції/Lec3.html#s1">→ Лекція 3, розділ 1</a></div><div class="card fact"><b style="color:var(--acc)">Приймання</b><span>Продукцію домашнього виготовлення, зокрема <b>молочні продукти</b>, приймати заборонено; тара має бути цілою, а продукти — з документами про якість і безпеку.</span><a class="src" href="../Лекції/Lec3.html#s1">→ Лекція 3, розділ 1</a></div><div class="card fact"><b style="color:var(--acc)">Вироби з кремом</b><span>Вироби з кремом — у холодильних шафах за <b>0…5 °C</b> від 12 до 24 год; із заварним кремом — не більше <b>6 год</b>.</span><a class="src" href="../Лекції/Lec3.html#s2">→ Лекція 3, розділ 2</a></div></div>
+      </article>
+      <article class="block" data-kind="extra" id="s1-gap">
+        <header class="block-head"><span class="block-no">?</span><div><span class="kind"></span><h3>Чого немає в лекції — шукайте в підручнику</h3></div></header>
+        <div class="callout gap-note"><b>Потрібне власне джерело</b>Лекція 3 не описує, які саме мікробіологічні та біохімічні процеси відбуваються в молоці, вершках, сирі й маслі під час зберігання, і не наводить терміни зберігання для окремих молочних продуктів. Цю частину відповіді підготуйте за підручником з технології продукції ресторанного господарства або товарознавства та чинними санітарними нормами — і вкажіть джерело.</div>
+        <ul class="prompts"><li>Що відбувається з молочною кислотою та білками молока при підвищенні температури зберігання?</li><li>Чому вершкове масло може гіркнути і жовтіти на поверхні («штаф») — який процес це спричиняє?</li><li>Як змінюються тверді сири при надто низькій або надто високій вологості повітря?</li><li>Які терміни зберігання молока, вершків, сметани, сиру кисломолочного встановлено нормативами?</li></ul>
+      </article><article class="block" data-kind="theory" id="s1-plan">
+        <header class="block-head"><span class="block-no">≡</span><div><span class="kind"></span><h3>Рекомендована структура відповіді</h3></div></header>
+        <div class="points"><div class="point"><b>1. Вступ</b><p>Значення молочної сировини в ЗРГ, її група і вимоги при прийманні.</p></div><div class="point"><b>2. Процеси під час зберігання</b><p>Мікробіологічні, біохімічні, фізико-хімічні; поглинання запахів. Для кожного — приклад продукту і зовнішні ознаки змін.</p></div><div class="point"><b>3. Умови зберігання в ЗРГ</b><p>Камера, температура, вологість, освітлення, тара й розміщення, товарне сусідство, терміни — краще таблицею.</p></div><div class="point"><b>4. Висновок</b><p>Як умови зберігання гальмують кожен із процесів. Список джерел.</p></div></div>
+      </article>
+    </div>
+  </section>
+  <section class="panel plain task" id="s2">
+    <header class="sec-head">
+      <div class="sec-deco" data-rot="1"><svg viewBox="0 0 100 100"><use href="#d-lunchbox"/></svg></div>
+      <div class="sec-idx">2</div>
+      <div>
+        <span class="sec-kicker">Завдання 2 / 2</span>
+        <h2>Другі м’ясні страви: street-food і кухні-привиди</h2>
+        <span class="hand">гаряче — гарячим, навіть у коробці</span>
+        <div class="deliver"><span><b>Результат:</b>таблиця порівняння + висновок</span></div>
+      </div>
+    </header>
+    <div class="sec-main">
+      <article class="block" data-kind="theory" id="s2-1">
+        <header class="block-head"><span class="block-no">2</span><div><span class="kind"></span><h3>Формулювання завдання</h3></div></header>
+        <blockquote class="task-q">Навести відмінні особливості зберігання других м'ясних страв в street-food кафе і кухнях-привидах.<small>Тема 3 · Технологія продукції ресторанного господарства (ХТІ), 1 семестр</small></blockquote>
+      </article>
+      <article class="block" data-kind="theory" id="s2-2">
+        <header class="block-head"><span class="block-no">→</span><div><span class="kind"></span><h3>Як виконати</h3></div></header>
+        <div class="steps-v"><div><span><b>Візьміть базу з лекції.</b> Температура, терміни, обладнання й заборони для гарячих страв у звичайному ресторані — перший стовпець таблиці вже заповнено.</span></div><div><span><b>Опишіть формати.</b> Що таке street-food кафе і кухня-привид (dark kitchen): як готують, де і скільки часу страва чекає на гостя, хто її доставляє.</span></div><div><span><b>Заповніть таблицю.</b> За кожним критерієм — чим відрізняється зберігання другої м’ясної страви в кожному форматі.</span></div><div><span><b>Зробіть висновок.</b> Які ризики для безпечності й якості виникають у кожному форматі і як їх контролюють.</span></div></div>
+      </article>
+      <article class="block" data-kind="data" id="s2-3">
+        <header class="block-head"><span class="block-no">✓</span><div><span class="kind"></span><h3>Опорні факти з лекції</h3></div></header>
+        <p class="lede">Загальні правила зберігання готових гарячих страв з лекцій 3 і 7 — це точка відліку для порівняння.</p>
+        <div class="grid3"><div class="card fact"><b style="color:var(--acc)">Температура</b><span>Гарячі страви (м’ясні, рибні, овочеві) зберігають за <b>65 °C</b>; супи й напої — 75 °C.</span><a class="src" href="../Лекції/Lec3.html#s5">→ Лекція 3, розділ 5</a></div><div class="card fact"><b style="color:var(--acc)">Небезпечна зона</b><span>Найсприятливіша температура для розвитку мікроорганізмів у готовій їжі — <b>25…50 °C</b>.</span><a class="src" href="../Лекції/Lec3.html#s5">→ Лекція 3, розділ 5</a></div><div class="card fact"><b style="color:var(--acc)">Терміни</b><span>Гарячі страви — <b>до 2 год</b>; їжа після вторинної теплової обробки — до 1 год. Найменш стійкі — натуральне смажене м’ясо, смажена риба.</span><a class="src" href="../Лекції/Lec3.html#s5">→ Лекція 3, розділ 5</a></div><div class="card fact"><b style="color:var(--acc)">Залишки</b><span>Нереалізовану їжу лише у виняткових випадках швидко охолоджують і зберігають за <b>2…4 °C до 18 год</b>, двічі дегустують і повторно прогрівають; реалізують не пізніше ніж за 1 год.</span><a class="src" href="../Лекції/Lec3.html#s5">→ Лекція 3, розділ 5</a></div><div class="card fact"><b style="color:var(--acc)">Подавання</b><span>М’ясні страви й гарячі закуски подають за <b>60–65 °C</b>: гарнір, поряд м’ясо, соус — окремо.</span><a class="src" href="../Лекції/Lec7.html#s6">→ Лекція 7, розділ 6</a></div><div class="card fact"><b style="color:var(--acc)">Принцип</b><span>«Гаряче — гарячим, холодне — холодним»: охолоджувати гарячу страву до температури холодної заборонено.</span><a class="src" href="../Лекції/Lec3.html#s5">→ Лекція 3, розділ 5</a></div></div>
+      </article>
+      <article class="block" data-kind="extra" id="s2-gap">
+        <header class="block-head"><span class="block-no">?</span><div><span class="kind"></span><h3>Чого немає в лекції — шукайте самостійно</h3></div></header>
+        <div class="callout gap-note"><b>Потрібне власне джерело</b>Лекція 3 не розглядає street-food кафе і кухні-привиди (dark kitchen). Особливості цих форматів — доставка, пакування, час від видачі до гостя, умови на точці продажу — опишіть за сучасними джерелами (фахові видання, вимоги HACCP, санітарні норми) і вкажіть їх.</div>
+        <ul class="prompts"><li>Скільки часу проходить від приготування до споживання в кожному форматі і як це впливає на допустимий термін?</li><li>Яке обладнання підтримує 65 °C на вуличній точці і в службі доставки (термобокси, термосумки, мармити)?</li><li>Яке пакування зберігає температуру і не робить скоринку м’якою — і чому соус пакують окремо?</li><li>Як фіксують температуру і час (маркування, журнали, датчики) — що вимагає система HACCP?</li></ul>
+      </article><article class="block" data-kind="sim" id="s2-cmp">
+        <header class="block-head"><span class="block-no">▦</span><div><span class="kind"></span><h3>Порівняння зберігання других м’ясних страв</h3></div></header>
+        <p class="lede">Перший стовпець — база з лекції. Заповніть два інші: поля зберігаються в браузері, таблицю можна надрукувати.</p>
+        <div class="cmp-wrap"><table class="cmp"><thead><tr><th>Критерій</th><th>Ресторан (база з лекції)<small>лекції 3, 7</small></th><th>Street-food кафе<small>ваша відповідь</small></th><th>Кухня-привид<small>ваша відповідь</small></th></tr></thead><tbody><tr><th>Температура зберігання</th><td class="lec">Гарячі страви — 65 °C; подають за 60–65 °C.<a class="src" href="../Лекції/Lec3.html#s5">→ Лекція 3, розділ 5</a></td><td><textarea data-c="s2-0-0" aria-label="Температура зберігання — Street-food кафе" placeholder="ваша відповідь…"></textarea></td><td><textarea data-c="s2-0-1" aria-label="Температура зберігання — Кухня-привид" placeholder="ваша відповідь…"></textarea></td></tr><tr><th>Допустимий час</th><td class="lec">До 2 год гарячими; після вторинної теплової обробки — до 1 год.<a class="src" href="../Лекції/Lec3.html#s5">→ Лекція 3, розділ 5</a></td><td><textarea data-c="s2-1-0" aria-label="Допустимий час — Street-food кафе" placeholder="ваша відповідь…"></textarea></td><td><textarea data-c="s2-1-1" aria-label="Допустимий час — Кухня-привид" placeholder="ваша відповідь…"></textarea></td></tr><tr><th>Обладнання</th><td class="lec">Марміти — водяні або повітряні підігрівачі; гарячі напої — у термостатах.<a class="src" href="../Лекції/Lec3.html#s5">→ Лекція 3, розділ 5</a></td><td><textarea data-c="s2-2-0" aria-label="Обладнання — Street-food кафе" placeholder="ваша відповідь…"></textarea></td><td><textarea data-c="s2-2-1" aria-label="Обладнання — Кухня-привид" placeholder="ваша відповідь…"></textarea></td></tr><tr><th>Пакування й подавання</th><td class="lec">На тарілці: гарнір, поряд м’ясо, соус — окремо.<a class="src" href="../Лекції/Lec7.html#s6">→ Лекція 7, розділ 6</a></td><td><textarea data-c="s2-3-0" aria-label="Пакування й подавання — Street-food кафе" placeholder="ваша відповідь…"></textarea></td><td><textarea data-c="s2-3-1" aria-label="Пакування й подавання — Кухня-привид" placeholder="ваша відповідь…"></textarea></td></tr><tr><th>Шлях до гостя</th><td class="lec none">лекція не розглядає</td><td><textarea data-c="s2-4-0" aria-label="Шлях до гостя — Street-food кафе" placeholder="ваша відповідь…"></textarea></td><td><textarea data-c="s2-4-1" aria-label="Шлях до гостя — Кухня-привид" placeholder="ваша відповідь…"></textarea></td></tr><tr><th>Нереалізовані залишки</th><td class="lec">Як виняток: 2…4 °C до 18 год, дві дегустації, повторне прогрівання.<a class="src" href="../Лекції/Lec3.html#s5">→ Лекція 3, розділ 5</a></td><td><textarea data-c="s2-5-0" aria-label="Нереалізовані залишки — Street-food кафе" placeholder="ваша відповідь…"></textarea></td><td><textarea data-c="s2-5-1" aria-label="Нереалізовані залишки — Кухня-привид" placeholder="ваша відповідь…"></textarea></td></tr><tr><th>Контроль і документи</th><td class="lec">Бракеражний журнал, дегустація перед реалізацією.<a class="src" href="../Лекції/Lec3.html#s5">→ Лекція 3, розділ 5</a></td><td><textarea data-c="s2-6-0" aria-label="Контроль і документи — Street-food кафе" placeholder="ваша відповідь…"></textarea></td><td><textarea data-c="s2-6-1" aria-label="Контроль і документи — Кухня-привид" placeholder="ваша відповідь…"></textarea></td></tr></tbody></table></div>
+        <div class="btnrow" style="margin-top:12px"><button class="btn" type="button" data-a="printCmp" data-title="Порівняння зберігання других м’ясних страв">🖨 Друк / PDF таблиці</button></div>
+      </article>
+    </div>
+  </section>
+  <section class="panel plain" id="practice">
+    <header class="sec-head">
+      <div class="sec-idx">✓</div>
+      <div><span class="sec-kicker">Перед здаванням</span><h2>Самоперевірка</h2><span class="hand">відмітьте, що вже зроблено</span>
+      <p class="lede">Позначки зберігаються в цьому браузері. Виконано: <b id="chkTxt">0 / 0</b></p></div>
+    </header>
+    <div class="sec-main"><article class="block" data-kind="data" id="practice-1">
+      <header class="block-head"><span class="block-no">✓</span><div><span class="kind"></span><h3>Чек-лист виконання</h3></div></header>
+      <div class="chk-bar"><i id="chkBar"></i></div><div class="group-label"><b>1</b>Завдання 1 · Зберігання молочної сировини</div><div class="chk"><label><input type="checkbox" data-c="s1-0">Названо групи процесів (мікробіологічні, біохімічні, фізико-хімічні) з прикладами</label><label><input type="checkbox" data-c="s1-1">Указано камеру, температуру і вологість зберігання</label><label><input type="checkbox" data-c="s1-2">Пояснено, чому сири зберігають окремо, а продукти — без світла</label><label><input type="checkbox" data-c="s1-3">Наведено терміни зберігання з посиланням на джерело</label></div><div class="group-label"><b>2</b>Завдання 2 · Другі м’ясні страви: street-food і кухні-привиди</div><div class="chk"><label><input type="checkbox" data-c="s2-0">Пояснено, чим street-food кафе і кухня-привид відрізняються від ресторану</label><label><input type="checkbox" data-c="s2-1">Таблицю заповнено за всіма критеріями для обох форматів</label><label><input type="checkbox" data-c="s2-2">Указано температуру й допустимий час для кожного формату</label><label><input type="checkbox" data-c="s2-3">Зроблено висновок про ризики і способи контролю; названо джерела</label></div>
+    </article></div>
+  </section>
+
+  <footer>STEAM-HUB · ПУЕТ — завдання до теми · Тема 3 «Основні стадії технологічного процесу виробництва продукції в ресторанах»</footer>
+</div>
+<div id="printOut" aria-hidden="true"></div>
+
+<script>
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const root = document.documentElement;
+const PAGE = {"num": 3, "disc": "Технологія продукції ресторанного господарства (ХТІ), 1 семестр", "tasks": [{"id": "s1", "no": "1"}, {"id": "s2", "no": "2"}]};
+const KEY = 'zav' + PAGE.num + '-v1';
+const fmt = n => (Math.round(n * 10) / 10).toLocaleString('uk-UA', {maximumFractionDigits:1});
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+let ST = {}; try{ ST = JSON.parse(localStorage.getItem(KEY) || '{}'); }catch(e){ ST = {}; }
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} };
+
+/* ---------- тема (спільна з лекціями) ---------- */
+function curTheme(){ const t = root.getAttribute('data-theme'); if(t) return t; return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+function paintThemeBtn(){ $('#themeBtn').textContent = curTheme()==='dark' ? '☀ Світла тема' : '☾ Темна тема'; }
+try{ const s = localStorage.getItem('food01-theme'); if(s) root.setAttribute('data-theme', s); }catch(e){}
+{ const m = location.search.match(/theme=(light|dark)/); if(m) root.setAttribute('data-theme', m[1]); }
+$('#themeBtn').addEventListener('click', ()=>{
+  const next = curTheme()==='dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  try{ localStorage.setItem('food01-theme', next); }catch(e){}
+  paintThemeBtn();
+});
+paintThemeBtn();
+
+/* ---------- фон і герой (з лекції) ---------- */
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches || location.search.includes('static');
+const FOODS = ['f-citrus','f-tomato','f-leaf','f-anise','f-pepper','f-chili','f-mushroom','f-carrot'];
+function seeded(seed){ return ()=>{ seed = (seed*16807) % 2147483647; return (seed-1)/2147483646; }; }
+const pxBg = $('#pxBg'); let LAYERS = [];
+function buildLayers(){
+  if(still) return;
+  pxBg.innerHTML = ''; LAYERS = [];
+  const rnd = seeded(4242), W = innerWidth, H = innerHeight, maxScroll = Math.max(0, document.documentElement.scrollHeight - H), mobile = W < 700;
+  [[0.15, 2.2, 40, 80, 2.5], [0.35, 1.4, 80, 150, 0], [0.6, 0.8, 150, 260, 0]].forEach(([speed, dens, smin, smax, blur])=>{
+    const layerH = H + maxScroll*speed + 200, layer = document.createElement('div');
+    layer.className = 'px-layer'; layer.style.height = layerH + 'px';
+    const count = Math.round(layerH/1000 * dens * (mobile ? 2 : 4));
+    for(let k=0;k<count;k++){
+      const id = FOODS[Math.floor(rnd()*FOODS.length)], s = (smin + rnd()*(smax-smin)) * (id==='f-pepper' ? .4 : 1) * (mobile ? .6 : 1);
+      const side = rnd() < .5, x = side ? -s*.4 + rnd()*W*.14 : W*.86 + rnd()*W*.14 - s*.6, y = (k + rnd()) * (layerH/count) - 100;
+      const d = document.createElement('div'); d.className = 'px-shape';
+      d.style.cssText = `left:${x}px;top:${y}px;width:${s}px;height:${s}px;rotate:${Math.floor(rnd()*360)}deg;` + (blur ? `filter:blur(${blur}px);` : '');
+      d.innerHTML = `<svg viewBox="0 0 100 100"><use href="#${id}"/></svg>`;
+      layer.appendChild(d);
+    }
+    pxBg.appendChild(layer); LAYERS.push({el:layer, speed});
+  });
+}
+const heroShapes = $$('.hero-shape'), plateFoods = $$('#plate [data-depth]');
+function onScroll(){
+  const y = scrollY, H = innerHeight, max = document.documentElement.scrollHeight - H;
+  $('#navProgress').style.width = (max > 0 ? Math.min(100, y/max*100) : 0) + '%';
+  if(still) return;
+  LAYERS.forEach(({el, speed})=>{ el.style.transform = `translate3d(0, ${(-y*speed).toFixed(1)}px, 0)`; });
+  if(y < H*1.5) heroShapes.forEach(s=>{ s.style.transform = `translateY(${(y*+s.dataset.speed).toFixed(1)}px) rotate(${(y*.05).toFixed(1)}deg)`; });
+  $$('section.panel.active .sec-deco').forEach(s=>{ const r = s.getBoundingClientRect(); if(r.bottom < -100 || r.top > H+100) return; const off = r.top + r.height/2 - H/2; s.style.transform = `translateY(${(off*-.12).toFixed(1)}px) rotate(${(off*.1*+s.dataset.rot).toFixed(1)}deg)`; });
+}
+let ticking = false;
+addEventListener('scroll', ()=>{ if(ticking) return; ticking = true; requestAnimationFrame(()=>{ onScroll(); ticking = false; }); }, {passive:true});
+let rz; addEventListener('resize', ()=>{ clearTimeout(rz); rz = setTimeout(()=>{ buildLayers(); onScroll(); }, 200); });
+if(!still){
+  let tx = 0, ty = 0, cx = 0, cy = 0;
+  addEventListener('mousemove', e=>{ tx = (e.clientX/innerWidth - .5)*2; ty = (e.clientY/innerHeight - .5)*2; }, {passive:true});
+  (function tick(){
+    cx += (tx-cx)*.06; cy += (ty-cy)*.06;
+    if(scrollY < innerHeight) plateFoods.forEach(el=>{ const d = +el.dataset.depth; el.style.translate = `${(-cx*9*d).toFixed(2)}px ${(-cy*9*d).toFixed(2)}px`; });
+    LAYERS.forEach(({el, speed})=>{ el.style.translate = `${(-cx*40*speed).toFixed(1)}px ${(-cy*30*speed).toFixed(1)}px`; });
+    requestAnimationFrame(tick);
+  })();
+}
+
+addEventListener('load', ()=>{ buildLayers(); onScroll(); });
+
+/* ---------- вкладки ---------- */
+function openTab(id, scroll=true, upd=true){
+  if(!document.getElementById(id)) return;
+  root.dataset.sec = id;
+  $$('#tabsNav button').forEach(b=>b.classList.toggle('active', b.dataset.t===id));
+  $$('section.panel').forEach(p=>p.classList.toggle('active', p.id===id));
+  if(scroll){ const y = document.getElementById(id).getBoundingClientRect().top + scrollY - $('#tabsNav').offsetHeight - 22; scrollTo({top:Math.max(0,y), behavior:'auto'}); }
+  if(upd) history.replaceState(null, '', '#' + id);
+  setTimeout(()=>{ buildLayers(); onScroll(); }, 30);
+}
+$$('#tabsNav button').forEach(b=>b.addEventListener('click', ()=>openTab(b.dataset.t)));
+$$('[data-go]').forEach(c=>c.addEventListener('click', e=>{ e.preventDefault(); openTab(c.dataset.go); }));
+
+/* ---------- бланк технологічних карт ---------- */
+const QL = [['look','Зовнішній вигляд'],['color','Колір'],['cons','Консистенція'],['smell','Запах'],['taste','Смак']];
+const blank = () => ({name:'', out:'', por:10, rows:[{s:'',b:'',n:''},{s:'',b:'',n:''},{s:'',b:'',n:''}], tech:'', serve:'', q:{}, store:'', src:''});
+const filled = c => c && c.name.trim() && c.rows.filter(r=>r.s.trim() && +r.n > 0).length >= 2 && c.tech.trim().length > 10;
+function cardsOf(t){ ST.cards = ST.cards || {}; const a = ST.cards[t] = ST.cards[t] || []; for(let i=0;i<5;i++) if(!a[i]) a[i] = blank(); return a; }
+
+function mountCards(box){
+  const t = box.dataset.task, cards = cardsOf(t); let cur = 0;
+  box.innerHTML = `<div class="tk-tabs">${[0,1,2,3,4].map(i=>`<button class="btn small ghost" type="button" data-i="${i}"><i></i>Картка ${i+1}</button>`).join('')}
+      <span class="tk-prog">заповнено <b>0</b> / 5</span></div>
+    <div class="tk-form"></div>`;
+  const form = box.querySelector('.tk-form');
+  const paintTabs = () => {
+    box.querySelectorAll('.tk-tabs .btn').forEach(b=>{ const i = +b.dataset.i; b.classList.toggle('active', i===cur); b.classList.toggle('ghost', i!==cur); b.classList.toggle('filled', !!filled(cards[i])); });
+    box.querySelector('.tk-prog b').textContent = cards.filter(filled).length;
+  };
+  const rowsHtml = c => c.rows.map((r,i)=>`<tr data-r="${i}"><td class="n">${i+1}</td>
+      <td><input data-f="s" value="${esc(r.s)}" placeholder="Назва сировини" aria-label="Сировина ${i+1}"></td>
+      <td><input class="num" data-f="b" type="number" min="0" step="0.1" value="${esc(r.b)}" aria-label="Брутто, г"></td>
+      <td><input class="num nt" data-f="n" type="number" min="0" step="0.1" value="${esc(r.n)}" aria-label="Нетто, г"></td>
+      <td class="sum" data-c="b"></td><td class="sum" data-c="n"></td>
+      <td><button class="del" type="button" title="Видалити рядок" aria-label="Видалити рядок">✕</button></td></tr>`).join('');
+  function recalc(){
+    const c = cards[cur], N = Math.max(1, Math.round(+c.por || 1));
+    let sb = 0, sn = 0, bad = 0;
+    form.querySelectorAll('tbody tr').forEach(tr=>{
+      const r = c.rows[+tr.dataset.r], b = +r.b || 0, n = +r.n || 0; sb += b; sn += n;
+      tr.querySelector('[data-c="b"]').textContent = b ? fmt(b * N) : '—';
+      tr.querySelector('[data-c="n"]').textContent = n ? fmt(n * N) : '—';
+      const isBad = n > 0 && b > 0 && n > b; tr.classList.toggle('bad', isBad); if(isBad) bad++;
+    });
+    form.querySelector('[data-t="sb1"]').textContent = fmt(sb); form.querySelector('[data-t="sn1"]').textContent = fmt(sn);
+    form.querySelector('[data-t="sbN"]').textContent = fmt(sb * N); form.querySelector('[data-t="snN"]').textContent = fmt(sn * N);
+    form.querySelectorAll('.nN').forEach(e=>e.textContent = N);
+    const out = +c.out || 0, msg = form.querySelector('.tk-msg');
+    if(bad){ msg.className = 'tk-msg bad'; msg.textContent = `Нетто не може бути більшим за брутто (рядків: ${bad}) — перевірте відходи при обробленні.`; }
+    else if(out && sn){ msg.className = 'tk-msg'; msg.textContent = `Сума нетто на 1 порцію — ${fmt(sn)} г, вихід — ${fmt(out)} г. Різниця (${fmt(sn - out)} г) — це втрати й приварювання під час теплової обробки; звірте її зі збірником рецептур.`; }
+    else { msg.className = 'tk-msg'; msg.textContent = 'Вкажіть вихід порції і нетто сировини — тут з’явиться їх порівняння.'; }
+    paintTabs();
+  }
+  function render(){
+    const c = cards[cur];
+    form.innerHTML = `
+      <div class="tk-row">
+        <label class="field">Назва страви<input data-k="name" value="${esc(c.name)}" placeholder="як у збірнику рецептур"></label>
+        <label class="field">Вихід 1 порції, г<input data-k="out" type="number" min="0" step="1" value="${esc(c.out)}" placeholder="г"></label>
+        <label class="field">Кількість порцій (N)<input data-k="por" type="number" min="1" step="1" value="${esc(c.por)}"></label>
+      </div>
+      <label class="field">Джерело рецептури<input data-k="src" value="${esc(c.src)}" placeholder="збірник рецептур, номер рецептури / власна розробка"></label>
+      <div>
+        <div class="field" style="margin-bottom:6px">Рецептура: витрата сировини, г</div>
+        <div class="rec-wrap"><table class="rec">
+          <thead><tr><th>№</th><th>Сировина</th><th>Брутто<br>1 порція</th><th>Нетто<br>1 порція</th><th class="r">Брутто<br>на <span class="nN"></span> п.</th><th class="r">Нетто<br>на <span class="nN"></span> п.</th><th></th></tr></thead>
+          <tbody>${rowsHtml(c)}</tbody>
+          <tfoot><tr><td></td><td>Разом</td><td class="sum" data-t="sb1"></td><td class="sum" data-t="sn1"></td><td class="sum" data-t="sbN"></td><td class="sum" data-t="snN"></td><td></td></tr></tfoot>
+        </table></div>
+        <div class="btnrow" style="margin-top:10px"><button class="btn small ghost" type="button" data-a="add">＋ Додати рядок</button></div>
+        <p class="tk-msg"></p>
+      </div>
+      <label class="field">Технологія приготування<textarea data-k="tech" rows="5" placeholder="Послідовність операцій: підготовка сировини, теплова обробка (спосіб, температура, тривалість), ознаки готовності">${esc(c.tech)}</textarea></label>
+      <label class="field">Оформлення і подавання<textarea data-k="serve" rows="3" placeholder="Посуд, гарнір, соус, температура подавання">${esc(c.serve)}</textarea></label>
+      <div><div class="field" style="margin-bottom:6px">Вимоги до якості (органолептичні показники)</div>
+        <div class="q5">${QL.map(([k,l])=>`<label class="field">${l}<textarea data-q="${k}" rows="3">${esc(c.q[k] || '')}</textarea></label>`).join('')}</div></div>
+      <label class="field">Умови і терміни зберігання та реалізації<textarea data-k="store" rows="2" placeholder="Температура і час зберігання готової страви">${esc(c.store)}</textarea></label>
+      <div class="btnrow">
+        <button class="btn" type="button" data-a="print1">🖨 Друк / PDF цієї картки</button>
+        <button class="btn ghost" type="button" data-a="printAll">🖨 Друк усіх заповнених</button>
+        <button class="btn warn" type="button" data-a="clear">Очистити картку</button>
+      </div>`;
+    recalc();
+  }
+  form.addEventListener('input', e=>{
+    const el = e.target, c = cards[cur];
+    if(el.dataset.k) c[el.dataset.k] = el.value;
+    else if(el.dataset.q) c.q[el.dataset.q] = el.value;
+    else if(el.dataset.f){ c.rows[+el.closest('tr').dataset.r][el.dataset.f] = el.value; }
+    save(); recalc();
+  });
+  form.addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return; const c = cards[cur];
+    if(b.classList.contains('del')){ c.rows.splice(+b.closest('tr').dataset.r, 1); if(!c.rows.length) c.rows.push({s:'',b:'',n:''}); save(); render(); }
+    else if(b.dataset.a==='add'){ c.rows.push({s:'',b:'',n:''}); save(); render(); const ins = form.querySelectorAll('tbody tr:last-child input'); if(ins[0]) ins[0].focus(); }
+    else if(b.dataset.a==='clear'){ if(confirm('Очистити картку ' + (cur+1) + '?')){ cards[cur] = blank(); save(); render(); } }
+    else if(b.dataset.a==='print1') printCards(t, [cur]);
+    else if(b.dataset.a==='printAll'){ const idx = [0,1,2,3,4].filter(i=>filled(cards[i])); if(!idx.length){ alert('Немає заповнених карток: потрібні назва, щонайменше 2 рядки рецептури з нетто і технологія.'); return; } printCards(t, idx); }
+  });
+  box.querySelector('.tk-tabs').addEventListener('click', e=>{ const b = e.target.closest('[data-i]'); if(!b) return; cur = +b.dataset.i; render(); });
+  render();
+}
+
+function doPrint(){ document.body.classList.add('print-cards'); setTimeout(()=>print(), 50); }
+addEventListener('afterprint', ()=>document.body.classList.remove('print-cards'));
+function printCards(t, idx){
+  const cards = cardsOf(t), task = PAGE.tasks.find(x=>x.id===t);
+  $('#printOut').innerHTML = idx.map(i=>{
+    const c = cards[i], N = Math.max(1, Math.round(+c.por || 1));
+    let sb = 0, sn = 0;
+    const rows = c.rows.filter(r=>r.s.trim() || r.b || r.n).map((r,j)=>{ const b = +r.b||0, n = +r.n||0; sb += b; sn += n;
+      return `<tr><td>${j+1}</td><td>${esc(r.s)}</td><td class="r">${b?fmt(b):''}</td><td class="r">${n?fmt(n):''}</td><td class="r">${b?fmt(b*N):''}</td><td class="r">${n?fmt(n*N):''}</td></tr>`; }).join('');
+    const sec = (h, v) => v && v.trim() ? `<h2>${h}</h2><p>${esc(v)}</p>` : '';
+    return `<div class="pc"><h1>Технологічна карта № ${i+1}: ${esc(c.name || '—')}</h1>
+      <div class="meta">Завдання ${esc(task.no)} до теми ${PAGE.num} · ${esc(PAGE.disc)}${c.src ? ' · Джерело: ' + esc(c.src) : ''}</div>
+      <table><thead><tr><th>№</th><th>Сировина</th><th class="r">Брутто, г (1 п.)</th><th class="r">Нетто, г (1 п.)</th><th class="r">Брутто, г (${N} п.)</th><th class="r">Нетто, г (${N} п.)</th></tr></thead>
+      <tbody>${rows}<tr><th></th><th>Разом</th><th class="r">${fmt(sb)}</th><th class="r">${fmt(sn)}</th><th class="r">${fmt(sb*N)}</th><th class="r">${fmt(sn*N)}</th></tr>
+      <tr><th></th><th>Вихід</th><th></th><th class="r">${c.out ? fmt(+c.out) : '—'}</th><th></th><th class="r">${c.out ? fmt(c.out*N) : '—'}</th></tr></tbody></table>
+      ${sec('Технологія приготування', c.tech)}${sec('Оформлення і подавання', c.serve)}
+      ${QL.some(([k])=>(c.q[k]||'').trim()) ? '<h2>Вимоги до якості</h2><table><tbody>' + QL.map(([k,l])=>`<tr><th style="width:28%">${l}</th><td>${esc(c.q[k]||'')}</td></tr>`).join('') + '</tbody></table>' : ''}
+      ${sec('Умови і терміни зберігання та реалізації', c.store)}</div>`;
+  }).join('');
+  doPrint();
+}
+$$('.tk-cards').forEach(mountCards);
+
+/* ---------- таблиця порівняння ---------- */
+ST.cmp = ST.cmp || {};
+$$('table.cmp textarea').forEach(a=>{ a.value = ST.cmp[a.dataset.c] || ''; a.addEventListener('input', ()=>{ ST.cmp[a.dataset.c] = a.value; save(); }); });
+$$('[data-a="printCmp"]').forEach(b=>b.addEventListener('click', ()=>{
+  const tb = b.closest('.block').querySelector('table.cmp').cloneNode(true);
+  tb.querySelectorAll('textarea').forEach(a=>{ const p = document.createElement('p'); p.textContent = a.value || '—'; a.replaceWith(p); });
+  tb.querySelectorAll('.src').forEach(s=>s.remove());
+  $('#printOut').innerHTML = `<div class="pc"><h1>${esc(b.dataset.title)}</h1><div class="meta">Тема ${PAGE.num} · ${esc(PAGE.disc)}</div>${tb.outerHTML}</div>`;
+  doPrint();
+}));
+
+/* ---------- самоперевірка ---------- */
+ST.chk = ST.chk || {};
+function paintChk(){ const all = $$('.chk input'), on = all.filter(i=>i.checked).length; $('#chkBar').style.width = (all.length ? on / all.length * 100 : 0) + '%'; $('#chkTxt').textContent = `${on} / ${all.length}`; }
+$$('.chk input').forEach(i=>{ i.checked = !!ST.chk[i.dataset.c]; i.addEventListener('change', ()=>{ ST.chk[i.dataset.c] = i.checked; save(); paintChk(); }); });
+if($('#chkBar')) paintChk();
+
+{ const q = location.search.match(/[?&]tab=([\w-]+)/); if(q && document.getElementById(q[1])) openTab(q[1], false, false); }
+if(location.hash){ const h = location.hash.slice(1); if(document.getElementById(h)) openTab(h, false); }
+else if(!root.dataset.sec || !document.getElementById(root.dataset.sec)) root.dataset.sec = 'map';
+
+</script>
+</body>
+</html>
